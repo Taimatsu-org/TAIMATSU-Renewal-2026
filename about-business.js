@@ -1,0 +1,1265 @@
+/* TAIMATSU corporate site: the About Us and Business sections. Built 2026-12-08 23:09 from the project's preview
+   (worklog/corporate-site-briefing/mockups-v2, build-webflow.py); change it there and rebuild, not here.
+   Each page has an empty slot in Webflow (<div data-v2-slot="about"> or "business"); the section goes there. The old
+   blocks it stands in for stay in Webflow: on About Us our script hides them, on Business they carry data-v2-old.
+   English pages (/en/...) keep their old sections until the English text is written. */
+(function () {
+  var me = document.currentScript, src = me && me.src ? me.src.split('?')[0] : '';
+  var base = src.replace(/[^\/]*$/, ''), sheet = (src.split('/').pop() || 'about-business.js').replace(/\.js$/, '.css');
+  window.__v2card = true;
+  var HTML = {"about": "\n<div class=\"v2 v2-about\" data-v2=\"about\" data-skin=\"dark\" lang=\"ja\">\n<section class=\"v2-a\" aria-label=\"Mission, Vision, Philosophy, Policy\">\n<div class=\"v2-a-text\"><article class=\"v2-st\" data-en=\"Mission\"><header class=\"v2-rowhead\"><span class=\"v2-rl\"><b class=\"hero-caption\"><span class=\"v2-n\">01</span></b><i></i><span class=\"v2-jp hero-caption\">果たすべき<wbr>使命</span></span><span class=\"v2-re hero-caption\">Mission</span></header><div class=\"v2-stpn\" aria-hidden=\"true\"><canvas data-v2-st-dots></canvas></div><div class=\"v2-st-body\"><div class=\"v2-hd\"><em class=\"v2-mk\" aria-hidden=\"true\"></em><div class=\"v2-hd-w\" aria-hidden=\"true\"><span>Mission</span></div><h2 class=\"v2-hd-j service-title vision-and-mission\" aria-label=\"伝統を、未来の産業へ。\"><span style=\"--i:0\"><span>伝統を、</span></span><span style=\"--i:1\"><span>未来の産業へ。</span></span></h2></div><div class=\"v2-tx v2-jp\"><p class=\"rich-text-blog japanese\" style=\"--i:0\">長い歴史の中で磨かれてきた技術や美意識が、時代の変化とともに失われようとしている。</p><p class=\"rich-text-blog japanese\" style=\"--i:1\">しかし、伝統は守るだけでは残らない。人々に求められ、経済的な価値を生み出し、次の世代へと受け継がれてこそ、その命をつなぐことができる。</p><p class=\"rich-text-blog japanese\" style=\"--i:2\">私たちは、職人の技と現代の感性、革新的なビジネスモデルを掛け合わせ、伝統文化に新たな市場と可能性を生み出していく。</p><p class=\"rich-text-blog japanese\" style=\"--i:3\">職人が正当に評価され、若い世代がその仕事に憧れ、伝統産業が世界を舞台に成長し続ける。</p><p class=\"rich-text-blog japanese\" style=\"--i:4\">守るために、変える。</p><p class=\"rich-text-blog japanese\" style=\"--i:5\">文化を過去の遺産にとどめず、未来を切り拓く産業へと進化させること。それが、私たちTAIMATSUの使命である。</p></div></div></article><article class=\"v2-st\" data-en=\"Vision\"><header class=\"v2-rowhead\"><span class=\"v2-rl\"><b class=\"hero-caption\"><span class=\"v2-n\">02</span></b><i></i><span class=\"v2-jp hero-caption\">実現したい<wbr>未来</span></span><span class=\"v2-re hero-caption\">Vision</span></header><div class=\"v2-stpn\" aria-hidden=\"true\"><canvas data-v2-st-dots></canvas></div><div class=\"v2-st-body\"><div class=\"v2-hd\"><em class=\"v2-mk\" aria-hidden=\"true\"></em><div class=\"v2-hd-w\" aria-hidden=\"true\"><span>Vision</span></div><h2 class=\"v2-hd-j service-title vision-and-mission\" aria-label=\"伝統が、世界の日常になる。\"><span style=\"--i:0\"><span>伝統が、</span></span><span style=\"--i:1\"><span>世界の日常になる。</span></span></h2></div><div class=\"v2-tx v2-jp\"><p class=\"rich-text-blog japanese\" style=\"--i:0\">職人技や美意識が、国境を越え、世界中の人々の暮らしに息づく未来。</p><p class=\"rich-text-blog japanese\" style=\"--i:1\">伝統工芸が特別な人だけのものではなく、日々の生活を豊かにする身近な存在となり、世界中から選ばれ続ける。</p><p class=\"rich-text-blog japanese\" style=\"--i:2\">私たちは、ものづくり、ブランド、販売、体験を一つにつなぎ、世界規模の伝統工芸経済圏を築いていく。</p><p class=\"rich-text-blog japanese\" style=\"--i:3\">そこでは、職人の技術が正当な価値を生み、地域の産業に新たな雇用が生まれ、次の世代が誇りを持って伝統を受け継いでいく。</p><p class=\"rich-text-blog japanese\" style=\"--i:4\">日本から始まった挑戦を、やがて世界中の文化や技術へ。</p><p class=\"rich-text-blog japanese\" style=\"--i:5\">伝統が衰退していく世界ではなく、時代とともに進化し、100年先も新しい価値を生み続ける世界を実現する。</p></div></div></article><article class=\"v2-st\" data-en=\"Philosophy\"><header class=\"v2-rowhead\"><span class=\"v2-rl\"><b class=\"hero-caption\"><span class=\"v2-n\">03</span></b><i></i><span class=\"v2-jp hero-caption\">大切に<wbr>すべき<wbr>精神</span></span><span class=\"v2-re hero-caption\">Philosophy</span></header><div class=\"v2-stpn\" aria-hidden=\"true\"><canvas data-v2-st-dots></canvas></div><div class=\"v2-st-body\"><div class=\"v2-hd\"><em class=\"v2-mk\" aria-hidden=\"true\"></em><div class=\"v2-hd-w\" aria-hidden=\"true\"><span>Philosophy</span></div><h2 class=\"v2-hd-j service-title vision-and-mission\" aria-label=\"伝統の価値を、選ばれる理由に変える。\"><span style=\"--i:0\"><span>伝統の価値を、</span></span><span style=\"--i:1\"><span>選ばれる理由に変える。</span></span></h2></div><div class=\"v2-tx v2-jp\"><p class=\"rich-text-blog japanese\" style=\"--i:0\">どれほど優れた職人技も、その価値が伝わらなければ、社会から選ばれ続けることはできない。</p><p class=\"rich-text-blog japanese\" style=\"--i:1\">私たちは、伝統があるという理由だけで、その価値を押しつけることはしない。</p><p class=\"rich-text-blog japanese\" style=\"--i:2\">職人が大切にしてきた技術や美意識と、現代の人々が求めるもの。その間にある隔たりを埋めることに向き合ってきた。</p><p class=\"rich-text-blog japanese\" style=\"--i:3\">日本の常識だけで考えず、世界の顧客の声に耳を傾け、商品、体験、届け方を変えていく。</p><p class=\"rich-text-blog japanese\" style=\"--i:4\">安さだけで選ばれることも、歴史や希少性だけで評価されることも、私たちの目指す価値ではない。</p><p class=\"rich-text-blog japanese\" style=\"--i:5\">使う人が自らの意思で選び、その背景にある技術や文化まで大切にしたくなる。そのような関係を生み出すことに意味がある。</p><p class=\"rich-text-blog japanese\" style=\"--i:6\">つくり手の誇りを、使い手が実感できる価値へ。</p><p class=\"rich-text-blog japanese\" style=\"--i:7\">その積み重ねによって、伝統産業が世界で必要とされ続ける理由をつくる。</p></div></div></article><article class=\"v2-st\" data-en=\"Policy\"><header class=\"v2-rowhead\"><span class=\"v2-rl\"><b class=\"hero-caption\"><span class=\"v2-n\">04</span></b><i></i><span class=\"v2-jp hero-caption\">理想の<wbr>組織<wbr>状態</span></span><span class=\"v2-re hero-caption\">Policy</span></header><div class=\"v2-stpn\" aria-hidden=\"true\"><canvas data-v2-st-dots></canvas></div><div class=\"v2-st-body\"><div class=\"v2-hd\"><em class=\"v2-mk\" aria-hidden=\"true\"></em><div class=\"v2-hd-w\" aria-hidden=\"true\"><span>Policy</span></div><h2 class=\"v2-hd-j service-title vision-and-mission\" aria-label=\"違いを力に、責任を自ら引き受ける挑戦者集団へ。\"><span style=\"--i:0\"><span>違いを力に、</span></span><span style=\"--i:1\"><span>責任を自ら引き受ける</span></span><span style=\"--i:2\"><span>挑戦者集団へ。</span></span></h2></div><div class=\"v2-tx v2-jp\"><p class=\"rich-text-blog japanese\" style=\"--i:0\">国籍、年齢、経験、役職の違いを越え、多様な価値観が交わることで、新しい可能性を生み出す組織でありたい。</p><p class=\"rich-text-blog japanese\" style=\"--i:1\">そこでは、誰もが当事者として課題に向き合い、自ら考え、行動し、立場に関係なく本質的な意見を交わすことができる。</p><p class=\"rich-text-blog japanese\" style=\"--i:2\">私たちは、問題が起きたとき、他人や環境のせいにして思考を止めない。上司、部下、他部署、店舗、本部など、誰かに責任を押しつけるのではなく、「自分には何ができるか」「どうすれば解決できるか」を常に問い続ける。</p><p class=\"rich-text-blog japanese\" style=\"--i:3\">課題を見つけた人が、解決に向けた最初の一歩を踏み出す。自分の担当範囲だけにとらわれず、組織全体の成果に責任を持つ。互いの立場を尊重しながら、必要な協力を惜しまない。</p><p class=\"rich-text-blog japanese\" style=\"--i:4\">私たちは、前例がないことを諦める理由にはしない。完璧な正解を待つのではなく、まず挑み、失敗から学び、何度でも進化していく。失敗を誰かの責任で終わらせず、組織全体の学びと次の成果につなげる。</p><p class=\"rich-text-blog japanese\" style=\"--i:5\">個人の成果だけでなく、仲間の挑戦を支え、部門や立場の垣根を越えて協力し、ともに大きな目標を実現する。</p><p class=\"rich-text-blog japanese\" style=\"--i:6\">一人ひとりが自分の仕事に誇りと責任を持ち、できない理由を探すよりも、できる方法を考え続ける。</p><p class=\"rich-text-blog japanese\" style=\"--i:7\">誰かが変えてくれるのを待つのではなく、自分たちの手で会社をより良くしていく。</p><p class=\"rich-text-blog japanese\" style=\"--i:8\">特定の誰かに依存することなく、一人ひとりの意思と行動によって、挑戦と進化が生まれ続ける組織をつくる。</p></div></div></article></div>\n<aside class=\"v2-a-rail\" aria-hidden=\"true\"><div class=\"v2-pn\"><canvas data-v2-dots></canvas></div></aside>\n</section>\n<section class=\"v2-values\" id=\"values\" aria-label=\"Values\">\n<header class=\"v2-rowhead\"><span class=\"v2-rl\"><b class=\"hero-caption\"><span class=\"v2-n\">05</span></b><i></i><span class=\"v2-jp hero-caption\">社会に<wbr>提供する<wbr>価値</span></span><span class=\"v2-re hero-caption\">Value</span></header>\n<div class=\"v2-vc-run\"><div class=\"v2-vc-pin\"><div class=\"v2-vc-view\"><div class=\"v2-vc-track\"><div class=\"v2-vc-head\"><h2 class=\"v2-vhead-en heading-small\"><span class=\"v2-roll\" data-v2-roll><span>Brand</span></span><span class=\"v2-roll\" data-v2-roll><span>Values</span></span></h2><p class=\"paragraph japanese\">私たちが大切にする<br>8つの行動原則</p></div><article class=\"v2-vc-card\"><em class=\"v2-mk\" aria-hidden=\"true\"></em><div class=\"v2-vnum\" aria-hidden=\"true\"><span class=\"v2-d\">ONE</span></div><h3 class=\"v2-jp\">指示を待たず<br>自分から動く</h3><p class=\"v2-vt paragraph japanese vw\"><span>目の前の課題を誰かの仕事と決めつけず、自ら考え、行動する。</span><span>小さな気づきや改善の機会を見逃さず、できることから実行する。</span><span>一人ひとりが当事者意識を持ち、自分の行動で組織を前に進める。</span></p><div class=\"v2-vslim\" aria-hidden=\"true\"><b>ONE</b><span class=\"v2-jp\">指示を待たず自分から動く</span></div></article><article class=\"v2-vc-card\"><em class=\"v2-mk\" aria-hidden=\"true\"></em><div class=\"v2-vnum\" aria-hidden=\"true\"><span class=\"v2-d\">TWO</span></div><h3 class=\"v2-jp\">お客様の期待を<br>一歩超える</h3><p class=\"v2-vt paragraph japanese vw\"><span>商品を販売することや、決められた業務をこなすことだけを目的にしない。</span><span>お客様一人ひとりの想いや期待を理解し、その先にある満足と感動を追求する。</span><span>一つひとつの行動が、TAIMATSUへの信頼とブランドの価値をつくる。</span></p><div class=\"v2-vslim\" aria-hidden=\"true\"><b>TWO</b><span class=\"v2-jp\">お客様の期待を一歩超える</span></div></article><article class=\"v2-vc-card\"><em class=\"v2-mk\" aria-hidden=\"true\"></em><div class=\"v2-vnum\" aria-hidden=\"true\"><span class=\"v2-d\">THREE</span></div><h3 class=\"v2-jp\">職人の想いまで<br>価値として届ける</h3><p class=\"v2-vt paragraph japanese vw\"><span>商品やサービスの背景にある技術、文化、つくり手の想いを大切にする。</span><span>その価値を自ら理解し、お客様に伝わる言葉や体験へと変えていく。</span><span>単に商品を届けるのではなく、日本のものづくりへの感動と誇りを届ける。</span></p><div class=\"v2-vslim\" aria-hidden=\"true\"><b>THREE</b><span class=\"v2-jp\">職人の想いまで価値として届ける</span></div></article><article class=\"v2-vc-card\"><em class=\"v2-mk\" aria-hidden=\"true\"></em><div class=\"v2-vnum\" aria-hidden=\"true\"><span class=\"v2-d\">FOUR</span></div><h3 class=\"v2-jp\">できない理由より<br>次の一手を探す</h3><p class=\"v2-vt paragraph japanese vw\"><span>困難や想定外の問題が起きても、できないという結論で終わらせない。</span><span>お客様や仲間との約束を大切にし、状況に応じた最善の方法を考える。</span><span>制約を言い訳にせず、目的を実現するための行動を選ぶ。</span></p><div class=\"v2-vslim\" aria-hidden=\"true\"><b>FOUR</b><span class=\"v2-jp\">できない理由より次の一手を探す</span></div></article><article class=\"v2-vc-card\"><em class=\"v2-mk\" aria-hidden=\"true\"></em><div class=\"v2-vnum\" aria-hidden=\"true\"><span class=\"v2-d\">FIVE</span></div><h3 class=\"v2-jp\">現場の声と数字で<br>判断を磨く</h3><p class=\"v2-vt paragraph japanese vw\"><span>経験や感覚だけに頼らず、お客様の声と事実に向き合う。</span><span>売上や成果の数字だけでなく、その背景にある理由や課題まで考える。</span><span>現場で得た気づきを改善につなげ、一つひとつの仕事の質を高める。</span></p><div class=\"v2-vslim\" aria-hidden=\"true\"><b>FIVE</b><span class=\"v2-jp\">現場の声と数字で判断を磨く</span></div></article><article class=\"v2-vc-card\"><em class=\"v2-mk\" aria-hidden=\"true\"></em><div class=\"v2-vnum\" aria-hidden=\"true\"><span class=\"v2-d\">SIX</span></div><h3 class=\"v2-jp\">立場を越えて<br>率直に伝え合う</h3><p class=\"v2-vt paragraph japanese vw\"><span>国籍、年齢、役職、経験の違いを尊重し、多様な視点を力に変える。</span><span>相手への敬意を忘れず、必要な意見は遠慮せずに伝える。</span><span>誰が正しいかではなく、何がお客様と会社にとって最善かを追求する。</span></p><div class=\"v2-vslim\" aria-hidden=\"true\"><b>SIX</b><span class=\"v2-jp\">立場を越えて率直に伝え合う</span></div></article><article class=\"v2-vc-card\"><em class=\"v2-mk\" aria-hidden=\"true\"></em><div class=\"v2-vnum\" aria-hidden=\"true\"><span class=\"v2-d\">SEVEN</span></div><h3 class=\"v2-jp\">仲間の仕事まで<br>想像して動く</h3><p class=\"v2-vt paragraph japanese vw\"><span>自分だけの成果ではなく、チーム全体の成果を大切にする。</span><span>店舗と本部、部門や役職の垣根を越え、互いの仕事を理解し、支え合う。</span><span>自分の行動が次の誰かにつながることを意識し、組織全体で価値を生み出す。</span></p><div class=\"v2-vslim\" aria-hidden=\"true\"><b>SEVEN</b><span class=\"v2-jp\">仲間の仕事まで想像して動く</span></div></article><article class=\"v2-vc-card\"><em class=\"v2-mk\" aria-hidden=\"true\"></em><div class=\"v2-vnum\" aria-hidden=\"true\"><span class=\"v2-d\">EIGHT</span></div><h3 class=\"v2-jp\">挑戦と失敗を<br>次の成果に変える</h3><p class=\"v2-vt paragraph japanese vw\"><span>前例がないことや、失敗する可能性を理由に行動を止めない。</span><span>まず行動し、結果を振り返り、より良い方法へと進化させる。</span><span>成功も失敗も仲間と共有し、一人ひとりの学びを次の成果につなげる。</span></p><div class=\"v2-vslim\" aria-hidden=\"true\"><b>EIGHT</b><span class=\"v2-jp\">挑戦と失敗を次の成果に変える</span></div></article></div></div></div></div>\n</section>\n<section class=\"v2-hist\" id=\"history\" aria-label=\"History\" style=\"--n:7\">\n<header class=\"v2-rowhead\"><span class=\"v2-rl\"><b class=\"hero-caption\"><span class=\"v2-n\">06</span></b><i></i><span class=\"v2-jp hero-caption\">沿革</span></span><span class=\"v2-re hero-caption\">History</span></header>\n<div class=\"hs-run\"><div class=\"hs-stage\"><canvas aria-hidden=\"true\"></canvas><div class=\"hs-rows\"><h2 class=\"hs-title heading-small\"><span class=\"v2-roll\" data-v2-roll><span>History of</span></span><span class=\"v2-roll\" data-v2-roll><span>TAIMATSU</span></span></h2><article class=\"hs-row hs-m\" data-k=\"6\" data-s=\"0\"><h3 class=\"hs-yr\">2026</h3><div class=\"hs-lists\"><ul class=\"hs-ev v2-jp\"><li><b>12月</b><div><span>Forbes JAPAN「時代を開く旗手たち 2027年注目の日本発スタートアップ100選」に選出</span></div></li><li><b>11月</b><div><span>FE 原宿店オープン</span></div></li><li><b>10月</b><div><span>複数の金融機関からの資金調達額が累計40億円に到達。</span><span>MUSASHI JAPAN ハワイ店オープン</span><span>YOKAI Perfume 京都三条店オープン</span><span>FE 京都祇園店オープン</span><span>FE 原宿竹下通り店オープン</span><span>ITTO 大阪・難波店オープン</span><span>東京タワーの「TOWER GALLERY」で期間限定ストアを開催。</span></div></li><li><b>9月</b><div><span>MUSASHI JAPAN EUサイトオープン</span></div></li><li><b>8月</b><div><span>YOKAI Perfume 京都一年坂店オープン</span><span>FE 大阪難波戎橋店オープン</span><span>ITTO 広島本通店オープン</span><span>MUSASHI EXPERIENCE 奈良店をオープン。刃とハンドルを選び、自分だけの一本をつくるナイフ製作体験を開始。</span></div></li><li><b>7月</b><div><span>東京に、和包丁の研ぎ技術の継承と職人育成を担う「TAIMATSU LAB」を設立。</span><span>サマーキャンペーン実施</span></div></li><li><b>6月</b><div><span>Footballキャンペーン実施</span></div></li><li><b>5月</b><div><span>MUSASHI JAPAN フランス赤店 オープン</span><span>YOKAI Perfume 浅草たぬき通り店オープン</span><span>ITTO 金沢店オープン</span></div></li><li><b>4月</b><div><span>MUSASHI JAPAN 金沢店オープン</span><span>MUSASHI JAPAN 大阪難波戎橋店オープン</span><span>MUSASHI JAPAN 渋谷本店オープン</span><span>MUSASHI JAPAN フランス青店オープン</span><span>免税手続き支援サービス「SAMURAI TAX」の提供を開始。</span></div></li><li><b>3月</b><div><span>京都支社立ち上げ</span><span>大規模キャンペーン「Road to SHOGUN」キャンペーンの実施</span><span>MUSASHI JAPAN フランス白店 オープン</span><span>MUSASHI JAPAN 渋谷センター街店オープン</span></div></li><li><b>2月</b><div><span>北砂工場立ち上げ 堺の熟練職人4名が参画</span><span>ドイツ海外展示会「Ambiente」への出展</span></div></li><li><b>1月</b><div><span>晴海オフィスへ本社完全移転</span></div></li><li><b></b><div><span>新たな包丁ブランド「FE」を立ち上げ、第一弾となる「ZAKU」を発表。</span><span>YOKAI JAPAN ブランド初のオードパルファムコレクションを発表。</span><span>和食ブランド「一刀（ITTO）」を立ち上げ。</span></div></li></ul></div></article><article class=\"hs-row hs-m\" data-k=\"5\" data-s=\"1\"><h3 class=\"hs-yr\">2025</h3><div class=\"hs-lists\"><ul class=\"hs-ev v2-jp\"><li><b>11月</b><div><span>MUSASHI JAPAN 世界7カ国認知No.1を獲得</span><span>SAMURAI TAX 自社内サービス開始</span><span>子会社 Taimatsu Studioを設立。</span></div></li><li><b>9月</b><div><span>メゾン・エ・オブジェ に出展。</span></div></li><li><b></b><div><span>京都河原町、河原町駅前、京都四条、京都三条、清水、渋谷、表参道、広島本通 に店舗をオープン。</span></div></li></ul></div></article><article class=\"hs-row\" data-k=\"4\" data-s=\"2\"><h3 class=\"hs-yr\">2024</h3><div class=\"hs-lists\"><ul class=\"hs-ev v2-jp\"><li><span>浅草・南合羽橋・対馬・京都三条に新店舗をオープン。</span></li><li><span>YOKAI JAPAN、FUJI JAPAN の2ブランドを京都・東京を拠点に新設。</span></li><li><span>住宅事業子会社 Taimatsu Homes を設立。</span></li><li><span>ベンチャー企業100選・おもてなしセレクション を受賞。</span></li></ul></div></article><article class=\"hs-row\" data-k=\"3\" data-s=\"3\"><h3 class=\"hs-yr\">2023</h3><div class=\"hs-lists\"><ul class=\"hs-ev v2-jp\"><li><span>東京・合羽橋に MUSASHI JAPAN 合羽橋店（初の旗艦店） をオープン。</span></li><li><span>11月に 株式会社TAIMATSU を設立。</span></li><li><span>東京ほか複数地域に店舗を新規オープンし小売事業を拡大。</span></li></ul></div></article><article class=\"hs-row\" data-k=\"2\" data-s=\"4\"><h3 class=\"hs-yr\">2022</h3><div class=\"hs-lists\"><ul class=\"hs-ev v2-jp\"><li><span>対馬市の SDGs公式パートナー に就任し、オーシャンナイフ の開発を開始。</span></li><li><span>海外輸出体制を強化。</span></li><li><span>BtoC輸出で 国内トップクラスを達成（自社調べ）。</span></li></ul></div></article><article class=\"hs-row\" data-k=\"1\" data-s=\"5\"><h3 class=\"hs-yr\">2021</h3><div class=\"hs-lists\"><ul class=\"hs-ev v2-jp\"><li><span>彫金ナイフシリーズ（Chokin Knife）を発売。</span></li><li><span>欧州（オランダ、ベルギー、ドイツ、オーストリア）へ販売拡大。</span></li><li><span>取扱商品が 160〜220点に増加、米国・オーストラリアを含む 世界120カ国へ販売。</span></li></ul></div></article><article class=\"hs-row\" data-k=\"0\" data-s=\"6\"><h3 class=\"hs-yr\">2020</h3><div class=\"hs-lists\"><ul class=\"hs-ev v2-jp\"><li><span>和包丁ブランド MUSASHI JAPAN を立ち上げ、海外輸出を開始。</span></li><li><span>日本語・英語版の公式オンラインストアを開設。</span></li><li><span>カナダに続き、英国・イタリア・フランスへ販路を拡大。商品ラインナップは 80点から130点へ 増加。</span></li></ul></div></article></div><div class=\"hs-view\" role=\"group\" aria-label=\"View\"><button type=\"button\" data-view=\"rock\" aria-pressed=\"true\">3D</button><i aria-hidden=\"true\">/</i><button type=\"button\" data-view=\"list\" aria-pressed=\"false\">List</button></div></div></div>\n</section>\n</div>\n", "business": "\n<div class=\"v2 v2-biz\" data-v2=\"business\" data-skin=\"white\">\n<div class=\"v2-introwrap\"><i class=\"v2-cols\" aria-hidden=\"true\"><i></i><i></i><i></i></i>\n<div class=\"v2-intro\"><p class=\"paragraph-large no-text-indent japanese\">TAIMATSU株式会社は、伝統工芸が持つ可能性を見つめ直し現代のライフスタイルに合った形で新たな価値を生み出しています。工芸の魅力を多角的に提案し、その文化を支える仕組みをつくることで、この理念を未来へつなぐブランドを育てています。</p></div></div>\n<section class=\"v2-sec\"><div class=\"section-title v2-bizhead\"><h2 class=\"section-title-text japanese\">和包丁事業</h2><div class=\"section-title-number\">01</div></div><i class=\"v2-cols\" aria-hidden=\"true\"><i></i><i></i><i></i></i><div class=\"v2-sechead\"><h2 class=\"heading-small\"><span class=\"v2-roll\" data-v2-roll><span>Knife</span></span></h2><p class=\"paragraph japanese v2-secline\">和包丁をつくり、届け、長く使い続けていただくための事業。</p></div><div class=\"container-fluid v2-cardwrap\"><div class=\"hover-components\"><a data-card-reveal-delay=\"0\" data-card-reveal=\"\" href=\"https://www.tai-matsu.jp/brands/musashi-japan\" class=\"vertical-cards w-inline-block\"><div class=\"hover_video_wrapper\"><div class=\"hover_video-cover\"><img loading=\"lazy\" src=\"https://cdn.prod.website-files.com/68edcfe95180e579dd4518d4/68edcfe95180e579dd4519df_taimatsu_musashi_logo.svg\" alt=\"\" class=\"brand--logo-thumbnail\"/></div><img loading=\"lazy\" src=\"https://cdn.prod.website-files.com/68edcfe95180e579dd4518d4/68edcfe95180e579dd4519df_taimatsu_musashi_logo.svg\" alt=\"\" class=\"brand--logo-thumbnail-mob left-10\"/><div class=\"hover_video-info\"><div class=\"project--initiative-subtitle\">Brand</div><div class=\"project--initiative-title\">MUSASHI JAPAN</div><p class=\"project--initiative-texts\">MUSASHI JAPAN は、単なる包丁ブランドではなく、日本の伝統的な職人技を現代の暮らしへとつなぐ架け橋となるブランドです。  これまでに 166カ国以上へ製品を届け、その体験は人々の思い出として、より深い価値をお客様にもたらしています。</p></div><div class=\"video-d w-embed\"><div class=\"hover_video_wrapper\">\n<video poster=\"https://cdn.prod.website-files.com/68edcfe95180e579dd4518d4/6b180ad6d00bce0e0f01da83_biz26-poster-musashi.webp\" class=\"project-video\" loop preload=\"none\" muted width=\"100%\">\n<source src=\"https://cdn.shopify.com/videos/c/o/v/cc1de12c6ea94abf872915eec287fcb6.mp4\" type=\"video/mp4\">\n</video>       \n</div></div><div class=\"video-m w-embed\"><div class=\"hover_video_wrapper\">\n<video poster=\"https://cdn.prod.website-files.com/68edcfe95180e579dd4518d4/6b180ad6d00bce0e0f01da83_biz26-poster-musashi.webp\" data-v2-play class=\"project-video-m\" loop preload=\"none\" muted width=\"100%\" playsinline webkit-playsinline>\n<source src=\"https://cdn.shopify.com/videos/c/o/v/cc1de12c6ea94abf872915eec287fcb6.mp4\" type=\"video/mp4\">\n</video>       \n</div></div><div class=\"project_number-container\"><div class=\"text-wrap\"><div class=\"project_number-1\">0</div><div class=\"project_number-1-ap\">0</div></div><div class=\"text-wrap\"><div class=\"project_number-2\">1</div><div class=\"project_number-2-ap\">1</div></div></div><div class=\"hover_caret\"><div class=\"svg-wrap\"><div class=\"caret-right w-embed\"><svg width=\"1rem\" height=\"1rem\" viewBox=\"0 0 137 113\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n  <path d=\"M0 56.4444H127.604M75.4025 108.646L101.503 82.5453L127.604 56.4444L75.4025 4.24268\" stroke-width=\"12\"/>\n</svg></div><div class=\"caret-right-ap w-embed\"><svg width=\"1rem\" height=\"1rem\" viewBox=\"0 0 137 113\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n  <path d=\"M0 56.4444H127.604M75.4025 108.646L101.503 82.5453L127.604 56.4444L75.4025 4.24268\" stroke-width=\"12\"/>\n</svg></div></div></div></div></a><a data-card-reveal-delay=\"0.13\" data-card-reveal=\"\" href=\"https://feproject.com\" target=\"_blank\" rel=\"noopener\" class=\"vertical-cards w-inline-block\"><div class=\"hover_video_wrapper\"><div class=\"hover_video-cover\"><img data-tmb-logo=\"fe\" loading=\"lazy\" src=\"https://cdn.prod.website-files.com/68edcfe95180e579dd4518d4/6b180a81a5cdbe3fbbf20f57_biz26-logo-fe.png\" alt=\"\" class=\"brand--logo-thumbnail\"/></div><img data-tmb-logo=\"fe\" loading=\"lazy\" src=\"https://cdn.prod.website-files.com/68edcfe95180e579dd4518d4/6b180a81a5cdbe3fbbf20f57_biz26-logo-fe.png\" alt=\"\" class=\"brand--logo-thumbnail-mob left-10\"/><div class=\"hover_video-info\"><div class=\"project--initiative-subtitle\">Brand</div><div class=\"project--initiative-title\">FE</div><p class=\"project--initiative-texts\">日本の刃物づくりの伝統と現代のテクノロジーを融合させたカスタム包丁ブランド。刃と柄を自由に組み合わせ、自分だけの一本をつくる体験を通じて、包丁の選び方とつくり方を再定義し、刃物の新たな可能性を切り拓きます。</p></div><div class=\"video-d w-embed\"><div class=\"hover_video_wrapper\">\n<video class=\"project-video\" poster=\"https://cdn.prod.website-files.com/68edcfe95180e579dd4518d4/6b180a7fb428c6158103c3d3_biz26-card-fe-poster.webp\" loop preload=\"none\" muted width=\"100%\">\n<source src=\"https://cdn.shopify.com/videos/c/o/v/da140615b271401eb2a3d2a7b152590d.mp4\" type=\"video/mp4\">\n</video>       \n</div></div><div class=\"video-m w-embed\"><div class=\"hover_video_wrapper\">\n<video data-v2-play class=\"project-video-m\" poster=\"https://cdn.prod.website-files.com/68edcfe95180e579dd4518d4/6b180a7fb428c6158103c3d3_biz26-card-fe-poster.webp\" loop preload=\"none\" muted width=\"100%\" playsinline webkit-playsinline>\n<source src=\"https://cdn.shopify.com/videos/c/o/v/da140615b271401eb2a3d2a7b152590d.mp4\" type=\"video/mp4\">\n</video>       \n</div></div><div class=\"project_number-container\"><div class=\"text-wrap\"><div class=\"project_number-1\">0</div><div class=\"project_number-1-ap\">0</div></div><div class=\"text-wrap\"><div class=\"project_number-2\">2</div><div class=\"project_number-2-ap\">2</div></div></div><div class=\"hover_caret\"><div class=\"svg-wrap\"><div class=\"caret-right w-embed\"><svg width=\"1rem\" height=\"1rem\" viewBox=\"0 0 137 113\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n  <path d=\"M0 56.4444H127.604M75.4025 108.646L101.503 82.5453L127.604 56.4444L75.4025 4.24268\" stroke-width=\"12\"/>\n</svg></div><div class=\"caret-right-ap w-embed\"><svg width=\"1rem\" height=\"1rem\" viewBox=\"0 0 137 113\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n  <path d=\"M0 56.4444H127.604M75.4025 108.646L101.503 82.5453L127.604 56.4444L75.4025 4.24268\" stroke-width=\"12\"/>\n</svg></div></div></div></div></a><a data-card-reveal-delay=\"0.26\" data-card-reveal=\"\" href=\"#\" class=\"vertical-cards tmb-nolink w-inline-block\"><div class=\"hover_video_wrapper\"><div class=\"hover_video-cover\"><img data-tmb-logo=\"lab\" loading=\"lazy\" src=\"https://cdn.prod.website-files.com/68edcfe95180e579dd4518d4/692f97e5bd62acfc3defe3e0_taimatsu_labo.svg\" alt=\"\" class=\"brand--logo-thumbnail blend-normal\"/></div><img data-tmb-logo=\"lab\" loading=\"lazy\" src=\"https://cdn.prod.website-files.com/68edcfe95180e579dd4518d4/692f97e5bd62acfc3defe3e0_taimatsu_labo.svg\" alt=\"\" class=\"brand--logo-thumbnail-mob left-10 blend-normal\"/><div class=\"hover_video-info\"><div class=\"project--initiative-subtitle\">Group</div><div class=\"project--initiative-title\">TAIMATSU LAB</div><p class=\"project--initiative-texts\">TAIMATSU LAB は、職人が培ってきた包丁づくりの技と知恵を次の世代へとつなぐ、東京の製造・研究開発拠点です。国内外のお客様の声を製品づくりに生かし、購入後もメンテナンスや修復を通じて、愛用の一本を長く使い続けられるよう支えています。</p></div><div class=\"video-d w-embed\"><div class=\"hover_video_wrapper\">\n<video class=\"project-video\" poster=\"https://cdn.prod.website-files.com/68edcfe95180e579dd4518d4/6b180a80e19babf6b283037f_biz26-card-lab-poster.webp\" loop preload=\"none\" muted width=\"100%\">\n<source src=\"https://cdn.shopify.com/videos/c/o/v/803853aba52844a18989bd3e0e070438.mp4\" type=\"video/mp4\">\n</video>       \n</div></div><div class=\"video-m w-embed\"><div class=\"hover_video_wrapper\">\n<video data-v2-play class=\"project-video-m\" poster=\"https://cdn.prod.website-files.com/68edcfe95180e579dd4518d4/6b180a80e19babf6b283037f_biz26-card-lab-poster.webp\" loop preload=\"none\" muted width=\"100%\" playsinline webkit-playsinline>\n<source src=\"https://cdn.shopify.com/videos/c/o/v/803853aba52844a18989bd3e0e070438.mp4\" type=\"video/mp4\">\n</video>       \n</div></div><div class=\"project_number-container\"><div class=\"text-wrap\"><div class=\"project_number-1\">0</div><div class=\"project_number-1-ap\">0</div></div><div class=\"text-wrap\"><div class=\"project_number-2\">3</div><div class=\"project_number-2-ap\">3</div></div></div><div class=\"hover_caret\"><div class=\"svg-wrap\"><div class=\"caret-right w-embed\"><svg width=\"1rem\" height=\"1rem\" viewBox=\"0 0 137 113\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n  <path d=\"M0 56.4444H127.604M75.4025 108.646L101.503 82.5453L127.604 56.4444L75.4025 4.24268\" stroke-width=\"12\"/>\n</svg></div><div class=\"caret-right-ap w-embed\"><svg width=\"1rem\" height=\"1rem\" viewBox=\"0 0 137 113\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n  <path d=\"M0 56.4444H127.604M75.4025 108.646L101.503 82.5453L127.604 56.4444L75.4025 4.24268\" stroke-width=\"12\"/>\n</svg></div></div></div></div></a></div></div></section>\n<section class=\"v2-sec\"><div class=\"section-title v2-bizhead\"><h2 class=\"section-title-text japanese\">文化・体験事業</h2><div class=\"section-title-number\">02</div></div><i class=\"v2-cols\" aria-hidden=\"true\"><i></i><i></i><i></i></i><div class=\"v2-sechead\"><h2 class=\"heading-small\"><span class=\"v2-roll\" data-v2-roll><span>Experience</span></span></h2><p class=\"paragraph japanese v2-secline\">日本の文化を、体験・香り・食を通じて届ける事業。</p></div><div class=\"container-fluid v2-cardwrap\"><div class=\"hover-components\"><a data-card-reveal-delay=\"0\" data-card-reveal=\"\" href=\"https://musashiexp.com\" target=\"_blank\" rel=\"noopener\" class=\"vertical-cards w-inline-block\"><div class=\"hover_video_wrapper\"><div class=\"hover_video-cover\"><img data-tmb-logo=\"exp\" loading=\"lazy\" alt=\"\" src=\"https://cdn.prod.website-files.com/68edcfe95180e579dd4518d4/6b180ad5cbf816b838c648fe_biz26-logo-musashi-experience.webp\" class=\"brand--logo-thumbnail\"/></div><img data-tmb-logo=\"exp\" loading=\"lazy\" src=\"https://cdn.prod.website-files.com/68edcfe95180e579dd4518d4/6b180ad5cbf816b838c648fe_biz26-logo-musashi-experience.webp\" alt=\"\" class=\"brand--logo-thumbnail-mob left-10\"/><div class=\"hover_video-info\"><div class=\"project--initiative-subtitle\">Brand</div><div class=\"project--initiative-title\">MUSASHI EXPERIENCE</div><p class=\"project--initiative-texts\">MUSASHI EXPERIENCE は、旅の思い出で終わらない文化体験ブランドです。“本物”にこだわり、ここでしか味わえない伝統文化体験を通じて、帰国後の暮らしにも息づく日本の技と精神をお届けしています。</p></div><div class=\"video-d w-embed\"><div class=\"hover_video_wrapper\">\n<video poster=\"https://cdn.prod.website-files.com/68edcfe95180e579dd4518d4/6b180ad670ff5bf8a4b18529_biz26-poster-b2f8.webp\" class=\"project-video\" loop preload=\"none\" muted width=\"100%\" >\n<source src=\"https://cdn.shopify.com/videos/c/o/v/b2f861c8988c4811954593da9a066c7b.mp4\" type=\"video/mp4\">\n</video>       \n</div></div><div class=\"video-m w-embed\"><div class=\"hover_video_wrapper\">\n<video poster=\"https://cdn.prod.website-files.com/68edcfe95180e579dd4518d4/6b180ad670ff5bf8a4b18529_biz26-poster-b2f8.webp\" data-v2-play class=\"project-video-m\" loop preload=\"none\" muted width=\"100%\" playsinline webkit-playsinline>\n<source src=\"https://cdn.shopify.com/videos/c/o/v/b2f861c8988c4811954593da9a066c7b.mp4\" type=\"video/mp4\">\n</video>       \n</div></div><div class=\"project_number-container\"><div class=\"text-wrap\"><div class=\"project_number-1\">0</div><div class=\"project_number-1-ap\">0</div></div><div class=\"text-wrap\"><div class=\"project_number-2\">4</div><div class=\"project_number-2-ap\">4</div></div></div><div class=\"hover_caret\"><div class=\"svg-wrap\"><div class=\"caret-right w-embed\"><svg width=\"1rem\" height=\"1rem\" viewBox=\"0 0 137 113\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n  <path d=\"M0 56.4444H127.604M75.4025 108.646L101.503 82.5453L127.604 56.4444L75.4025 4.24268\" stroke-width=\"12\"/>\n</svg></div><div class=\"caret-right-ap w-embed\"><svg width=\"1rem\" height=\"1rem\" viewBox=\"0 0 137 113\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n  <path d=\"M0 56.4444H127.604M75.4025 108.646L101.503 82.5453L127.604 56.4444L75.4025 4.24268\" stroke-width=\"12\"/>\n</svg></div></div></div></div></a><a data-card-reveal-delay=\"0.13\" data-card-reveal=\"\" href=\"https://www.tai-matsu.jp/brands/yokai-japan\" class=\"vertical-cards w-inline-block\"><div class=\"hover_video_wrapper\"><div class=\"hover_video-cover\"><img loading=\"lazy\" alt=\"\" src=\"https://cdn.prod.website-files.com/68edcfe95180e579dd4518d4/68edcfe95180e579dd4519e2_taimatsu_fuji_logo.svg\" class=\"brand--logo-thumbnail\"/></div><img loading=\"lazy\" src=\"https://cdn.prod.website-files.com/68edcfe95180e579dd4518d4/68edcfe95180e579dd4519e2_taimatsu_fuji_logo.svg\" alt=\"\" class=\"brand--logo-thumbnail-mob\"/><div class=\"hover_video-info\"><div class=\"project--initiative-subtitle\">Brand</div><div class=\"project--initiative-title\">YOKAI JAPAN</div><p class=\"project--initiative-texts\">日本古来の香道や妖怪文化、そして自然やモノに霊的な存在が宿るという日本独自の世界観に着想を得たフレグランスブランド。日本の風景や文化、日々の暮らしに息づく目には見えない気配や記憶を、独自の香りへと昇華します。</p></div><div class=\"video-d w-embed\"><div class=\"hover_video_wrapper\">\n<video poster=\"https://cdn.prod.website-files.com/68edcfe95180e579dd4518d4/6b180ad6eef794172a7a9230_biz26-poster-a8a2.webp\" class=\"project-video\" loop preload=\"none\" muted width=\"100%\" >\n<source src=\"https://cdn.shopify.com/videos/c/o/v/a8a244451dc24b5290752709051db444.mp4\" type=\"video/mp4\">\n</video>       \n</div></div><div class=\"video-m w-embed\"><div class=\"hover_video_wrapper\">\n<video poster=\"https://cdn.prod.website-files.com/68edcfe95180e579dd4518d4/6b180ad6eef794172a7a9230_biz26-poster-a8a2.webp\" data-v2-play class=\"project-video-m\" loop preload=\"none\" muted width=\"100%\" playsinline webkit-playsinline>\n<source src=\"https://cdn.shopify.com/videos/c/o/v/a8a244451dc24b5290752709051db444.mp4\" type=\"video/mp4\">\n</video>       \n</div></div><div class=\"project_number-container\"><div class=\"text-wrap\"><div class=\"project_number-1\">0</div><div class=\"project_number-1-ap\">0</div></div><div class=\"text-wrap\"><div class=\"project_number-2\">5</div><div class=\"project_number-2-ap\">5</div></div></div><div class=\"hover_caret\"><div class=\"svg-wrap\"><div class=\"caret-right w-embed\"><svg width=\"1rem\" height=\"1rem\" viewBox=\"0 0 137 113\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n  <path d=\"M0 56.4444H127.604M75.4025 108.646L101.503 82.5453L127.604 56.4444L75.4025 4.24268\" stroke-width=\"12\"/>\n</svg></div><div class=\"caret-right-ap w-embed\"><svg width=\"1rem\" height=\"1rem\" viewBox=\"0 0 137 113\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n  <path d=\"M0 56.4444H127.604M75.4025 108.646L101.503 82.5453L127.604 56.4444L75.4025 4.24268\" stroke-width=\"12\"/>\n</svg></div></div></div></div></a><a data-card-reveal-delay=\"0.26\" data-card-reveal=\"\" href=\"https://ittojapan.com\" target=\"_blank\" rel=\"noopener\" class=\"vertical-cards w-inline-block\"><div class=\"hover_video_wrapper\"><div class=\"hover_video-cover\"><img data-tmb-logo=\"itto\" loading=\"lazy\" src=\"https://cdn.prod.website-files.com/68edcfe95180e579dd4518d4/6b180a81a5cdbe3fbbf20f7f_biz26-logo-itto.webp\" alt=\"\" class=\"brand--logo-thumbnail\"/></div><img data-tmb-logo=\"itto\" loading=\"lazy\" src=\"https://cdn.prod.website-files.com/68edcfe95180e579dd4518d4/6b180a81a5cdbe3fbbf20f7f_biz26-logo-itto.webp\" alt=\"\" class=\"brand--logo-thumbnail-mob left-10\"/><div class=\"hover_video-info\"><div class=\"project--initiative-subtitle\">Brand</div><div class=\"project--initiative-title\">ITTO</div><p class=\"project--initiative-texts\">一刀（ITTO）は、日本各地の風土に根ざした食材や伝統文化や技術が込められた器・内装にこだわった和食ブランドです。世界に最高の和食文化体験をお届けしています。</p></div><div class=\"video-d w-embed\"><div class=\"hover_video_wrapper\">\n<video class=\"project-video\" poster=\"https://cdn.prod.website-files.com/68edcfe95180e579dd4518d4/6b180a80b2edb57327f320e0_biz26-card-itto-poster.webp\" loop preload=\"none\" muted width=\"100%\">\n<source src=\"https://cdn.shopify.com/videos/c/o/v/a29b3827884c44dab4afc38f44f864f3.mp4\" type=\"video/mp4\">\n</video>       \n</div></div><div class=\"video-m w-embed\"><div class=\"hover_video_wrapper\">\n<video data-v2-play class=\"project-video-m\" poster=\"https://cdn.prod.website-files.com/68edcfe95180e579dd4518d4/6b180a80b2edb57327f320e0_biz26-card-itto-poster.webp\" loop preload=\"none\" muted width=\"100%\" playsinline webkit-playsinline>\n<source src=\"https://cdn.shopify.com/videos/c/o/v/a29b3827884c44dab4afc38f44f864f3.mp4\" type=\"video/mp4\">\n</video>       \n</div></div><div class=\"project_number-container\"><div class=\"text-wrap\"><div class=\"project_number-1\">0</div><div class=\"project_number-1-ap\">0</div></div><div class=\"text-wrap\"><div class=\"project_number-2\">6</div><div class=\"project_number-2-ap\">6</div></div></div><div class=\"hover_caret\"><div class=\"svg-wrap\"><div class=\"caret-right w-embed\"><svg width=\"1rem\" height=\"1rem\" viewBox=\"0 0 137 113\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n  <path d=\"M0 56.4444H127.604M75.4025 108.646L101.503 82.5453L127.604 56.4444L75.4025 4.24268\" stroke-width=\"12\"/>\n</svg></div><div class=\"caret-right-ap w-embed\"><svg width=\"1rem\" height=\"1rem\" viewBox=\"0 0 137 113\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n  <path d=\"M0 56.4444H127.604M75.4025 108.646L101.503 82.5453L127.604 56.4444L75.4025 4.24268\" stroke-width=\"12\"/>\n</svg></div></div></div></div></a></div></div></section>\n<section class=\"v2-sec\"><div class=\"section-title v2-bizhead\"><h2 class=\"section-title-text japanese\">グループ事業</h2><div class=\"section-title-number\">03</div></div><i class=\"v2-cols\" aria-hidden=\"true\"><i></i><i></i><i></i></i><div class=\"v2-sechead\"><h2 class=\"heading-small\"><span class=\"v2-roll\" data-v2-roll><span>Group</span></span></h2><p class=\"paragraph japanese v2-secline\">ブランドの成長を、免税サービス・店舗開発・映像で支える事業。</p></div><div class=\"container-fluid v2-cardwrap\"><div class=\"hover-components\"><a data-card-reveal-delay=\"0\" data-card-reveal=\"\" href=\"https://samurai-tax.com\" target=\"_blank\" rel=\"noopener\" class=\"vertical-cards w-inline-block\"><div class=\"hover_video_wrapper\"><div class=\"hover_video-cover\"><img data-tmb-logo=\"st\" loading=\"lazy\" src=\"https://cdn.prod.website-files.com/68edcfe95180e579dd4518d4/6b180ad5b428c6158103d889_biz26-logo-samurai-tax.webp\" alt=\"\" class=\"brand--logo-thumbnail\"/></div><img data-tmb-logo=\"st\" loading=\"lazy\" src=\"https://cdn.prod.website-files.com/68edcfe95180e579dd4518d4/6b180ad5b428c6158103d889_biz26-logo-samurai-tax.webp\" alt=\"\" class=\"brand--logo-thumbnail-mob left-10\"/><div class=\"hover_video-info\"><div class=\"project--initiative-subtitle\">Service</div><div class=\"project--initiative-title\">SAMURAI TAX</div><p class=\"project--initiative-texts\">SAMURAI TAX は、訪日外国人のお客様を迎える店舗での経験から生まれた、免税販売手続き支援サービスです。パスポートの読み取りや Shopify POS との連携で店舗の入力作業を減らし、旅行者には消費税の還付をスムーズに受けられる仕組みを提供しています。</p></div><img src=\"https://cdn.prod.website-files.com/68edcfe95180e579dd4518d4/6b180a80a5cdbe3fbbf20ef7_biz26-card-samurai-tax.webp\" loading=\"lazy\" decoding=\"async\" alt=\"\" class=\"tmb-photo\"/><div class=\"project_number-container\"><div class=\"text-wrap\"><div class=\"project_number-1\">0</div><div class=\"project_number-1-ap\">0</div></div><div class=\"text-wrap\"><div class=\"project_number-2\">7</div><div class=\"project_number-2-ap\">7</div></div></div><div class=\"hover_caret\"><div class=\"svg-wrap\"><div class=\"caret-right w-embed\"><svg width=\"1rem\" height=\"1rem\" viewBox=\"0 0 137 113\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n  <path d=\"M0 56.4444H127.604M75.4025 108.646L101.503 82.5453L127.604 56.4444L75.4025 4.24268\" stroke-width=\"12\"/>\n</svg></div><div class=\"caret-right-ap w-embed\"><svg width=\"1rem\" height=\"1rem\" viewBox=\"0 0 137 113\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n  <path d=\"M0 56.4444H127.604M75.4025 108.646L101.503 82.5453L127.604 56.4444L75.4025 4.24268\" stroke-width=\"12\"/>\n</svg></div></div></div></div></a><a data-card-reveal-delay=\"0.13\" data-card-reveal=\"\" href=\"#\" class=\"vertical-cards tmb-nolink w-inline-block\"><div class=\"hover_video_wrapper\"><div class=\"hover_video-cover\"><img data-tmb-logo=\"homes\" loading=\"lazy\" src=\"https://cdn.prod.website-files.com/68edcfe95180e579dd4518d4/692f97e5058b203a04ef87e6_taimatsu_home.svg\" alt=\"\" class=\"brand--logo-thumbnail blend-normal\"/></div><img data-tmb-logo=\"homes\" loading=\"lazy\" src=\"https://cdn.prod.website-files.com/68edcfe95180e579dd4518d4/692f97e5058b203a04ef87e6_taimatsu_home.svg\" alt=\"\" class=\"brand--logo-thumbnail-mob left-10 blend-normal\"/><div class=\"hover_video-info\"><div class=\"project--initiative-subtitle\">Group</div><div class=\"project--initiative-title\">TAIMATSU HOMES</div><p class=\"project--initiative-texts\">TAIMATSU HOMES は、店舗開発と空間企画、不動産の運営・管理を手がけています。MUSASHI JAPAN をはじめとする各ブランドの国内外での出店を支え、候補地の調査から物件の選定、賃貸借契約、内装の企画までを担います。</p></div><img src=\"https://cdn.prod.website-files.com/68edcfe95180e579dd4518d4/6b180a80d00bce0e0f01c19e_biz26-card-homes.webp\" loading=\"lazy\" decoding=\"async\" alt=\"\" class=\"tmb-photo\"/><div class=\"project_number-container\"><div class=\"text-wrap\"><div class=\"project_number-1\">0</div><div class=\"project_number-1-ap\">0</div></div><div class=\"text-wrap\"><div class=\"project_number-2\">8</div><div class=\"project_number-2-ap\">8</div></div></div><div class=\"hover_caret\"><div class=\"svg-wrap\"><div class=\"caret-right w-embed\"><svg width=\"1rem\" height=\"1rem\" viewBox=\"0 0 137 113\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n  <path d=\"M0 56.4444H127.604M75.4025 108.646L101.503 82.5453L127.604 56.4444L75.4025 4.24268\" stroke-width=\"12\"/>\n</svg></div><div class=\"caret-right-ap w-embed\"><svg width=\"1rem\" height=\"1rem\" viewBox=\"0 0 137 113\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n  <path d=\"M0 56.4444H127.604M75.4025 108.646L101.503 82.5453L127.604 56.4444L75.4025 4.24268\" stroke-width=\"12\"/>\n</svg></div></div></div></div></a><a data-card-reveal-delay=\"0.26\" data-card-reveal=\"\" href=\"https://taimatsu-studio.com\" target=\"_blank\" rel=\"noopener\" class=\"vertical-cards w-inline-block\"><div class=\"hover_video_wrapper\"><div class=\"hover_video-cover\"><img data-tmb-logo=\"studio\" loading=\"lazy\" src=\"https://cdn.prod.website-files.com/68edcfe95180e579dd4518d4/692f97e53b16656508b4e73c_taimatsu_studio.svg\" alt=\"\" class=\"brand--logo-thumbnail blend-normal\"/></div><img data-tmb-logo=\"studio\" loading=\"lazy\" src=\"https://cdn.prod.website-files.com/68edcfe95180e579dd4518d4/692f97e53b16656508b4e73c_taimatsu_studio.svg\" alt=\"\" class=\"brand--logo-thumbnail-mob left-10 blend-normal\"/><div class=\"hover_video-info\"><div class=\"project--initiative-subtitle\">Group</div><div class=\"project--initiative-title\">TAIMATSU STUDIO</div><p class=\"project--initiative-texts\">TAIMATSU STUDIO は、映画やテレビ番組、CMをはじめ、商品のプロモーション映像やブランドムービーの企画から撮影・編集までを手がけています。実写やアニメーション、CGを組み合わせ、お客様の商品やサービスの特長、ブランドの世界観を映像で伝えます。</p></div><img src=\"https://cdn.prod.website-files.com/68edcfe95180e579dd4518d4/6b180a81a5cdbe3fbbf20f30_biz26-card-studio.webp\" loading=\"lazy\" decoding=\"async\" alt=\"\" class=\"tmb-photo\"/><div class=\"project_number-container\"><div class=\"text-wrap\"><div class=\"project_number-1\">0</div><div class=\"project_number-1-ap\">0</div></div><div class=\"text-wrap\"><div class=\"project_number-2\">9</div><div class=\"project_number-2-ap\">9</div></div></div><div class=\"hover_caret\"><div class=\"svg-wrap\"><div class=\"caret-right w-embed\"><svg width=\"1rem\" height=\"1rem\" viewBox=\"0 0 137 113\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n  <path d=\"M0 56.4444H127.604M75.4025 108.646L101.503 82.5453L127.604 56.4444L75.4025 4.24268\" stroke-width=\"12\"/>\n</svg></div><div class=\"caret-right-ap w-embed\"><svg width=\"1rem\" height=\"1rem\" viewBox=\"0 0 137 113\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n  <path d=\"M0 56.4444H127.604M75.4025 108.646L101.503 82.5453L127.604 56.4444L75.4025 4.24268\" stroke-width=\"12\"/>\n</svg></div></div></div></div></a></div></div></section>\n</div>\n"};
+  var link = null, ready = false, failed = false, queue = [], roots = [];
+  function english(path) { return /^\/en(\/|$)/.test(path || window.location.pathname); }
+  function css(cb) {
+    if (ready) { cb(); return; }
+    if (failed) return;
+    queue.push(cb);
+    if (link) return;
+    link = document.createElement('link'); link.rel = 'stylesheet'; link.href = base + sheet;
+    link.onload = function () { ready = true; var q = queue.splice(0); for (var i = 0; i < q.length; i++) q[i](); };
+    /* the styles could not load: the page goes back to its old blocks rather than show the section unstyled */
+    link.onerror = function () { failed = true; queue.length = 0; roots.forEach(back); };
+    document.head.appendChild(link);
+  }
+  function back(root) {
+    var page = root.closest('[data-barba="container"]');
+    if (root.parentNode) root.parentNode.removeChild(root);
+    if (page) page.classList.remove('v2-live');
+  }
+  /* the section goes into its page's slot; it stays hidden until its styles are in, and the old blocks go at once */
+  function fill(scope, path) {
+    if (english(path)) return null;
+    var slot = (scope || document).querySelector('[data-v2-slot]');
+    if (!slot || failed) return null;
+    var kind = slot.getAttribute('data-v2-slot'), html = HTML[kind];
+    if (!html) return null;
+    slot.insertAdjacentHTML('beforebegin', html);
+    var root = slot.previousElementSibling;
+    slot.parentNode.removeChild(slot);
+    if (kind === 'about' && !document.getElementById('Scroll-down')) root.id = 'Scroll-down';      /* the hero's scroll-down link */
+    if (!document.getElementById('v2-early')) {
+      var st = document.createElement('style'); st.id = 'v2-early';
+      st.textContent = '.v2-live [data-v2-old]{display:none!important}';
+      document.head.appendChild(st);
+    }
+    var page = root.closest('[data-barba="container"]');
+    if (page) page.classList.add('v2-live');
+    roots.push(root);
+    if (!ready) { root.style.visibility = 'hidden'; css(function () { root.style.visibility = ''; }); }
+    return root;
+  }
+  /* an address ending in #history (or another id inside the section) opens at that part once the page has settled */
+  function opening(root) {
+    var id = decodeURIComponent(window.location.hash.slice(1)), el = id && document.getElementById(id);
+    if (!el || !root.contains(el)) return;
+    var n = 0, t = setInterval(function () {
+      if (++n > 60) { clearInterval(t); return; }
+      if (!window.lenis || !ready) return;
+      clearInterval(t);
+      setTimeout(function () { window.lenis.scrollTo(el.getBoundingClientRect().top + window.scrollY, { immediate: true, force: true }); }, 900);
+    }, 150);
+  }
+  /* v2.js starts through this: with the section, once the styles are in; without it, at once (it only looks after card videos) */
+  window.__v2gate = function (start) { if (document.querySelector('[data-v2]')) css(start); else start(); };
+  var first = fill(document);
+  if (first) opening(first);
+  if (window.barba && window.barba.hooks) window.barba.hooks.beforeEnter(function (data) {
+    var next = data && data.next;
+    fill(next && next.container, next && next.url && next.url.path);
+  });
+})();
+
+/* ---- v2-ripples.js ---- */
+/* The Mission to Policy illustrations: Stefan's look B, parallel lines (his corrected handoff of 8 Dec 2026, 17:58,
+   TAIMATSU-About-Us-B-parallel-lines-CORRECTED-2026-12-08.zip, orange-ripples.js). BJ: take only the Mission, Vision,
+   Philosophy and Policy animation from it, so his eight Values movements and History scripts are left out here.
+   Same interface as v2-dots.js (V2Dots.Field: go, frame, destroy), which it replaces in the About Us page.
+   Four ten-second choreographies played at 2.25x; Mission's wave phase is five seconds (Stefan: keep it). Canvas only. */
+(function () {
+'use strict';
+const TAU = Math.PI * 2, PERIOD = 10, MOTION_SPEED = 2.25;
+const MISSION_WAVE_PERIOD = 5;
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const ease = t => 1 - Math.pow(1 - clamp(t), 4);
+const smooth = (a, b, v) => { const t = clamp((v-a)/(b-a)); return t*t*(3-2*t); };
+const bell = (d, w) => Math.exp(-d*d/(w*w));
+const crest = p => Math.pow(.5 + .5 * Math.cos(p), 3.2);
+const gate = (t, start, attack, end, release) => ease((t-start)/attack) * (1-ease((t-end)/release));
+const wrap = t => ((t % PERIOD) + PERIOD) % PERIOD;
+const NAMES = ['Mission','Vision','Philosophy','Policy'];
+const STILLS = [1.3,1.1,0,2.2];
+const INK = ['#71301a','#8f3c1b','#ac481b','#c65a1e','#e8741f','#f68a32','#ff9e48','#ffb765'];
+/* The glow belongs to the lines, not to the shape under them (Stefan, 8 Dec). Each bright piece
+   of a line is drawn again underneath as up to five strokes, each narrower and stronger than the
+   last. `width` is a share of the gap between two lines, so the ground between lines stays dark.
+   `from` is the line strength at which a stroke joins in: a stronger piece of line gets more of them. */
+const GLOW=[
+  {from:.46,width:.80,color:'#f26c16',alpha:.08},
+  {from:.52,width:.64,color:'#f26c16',alpha:.11},
+  {from:.58,width:.48,color:'#f26c16',alpha:.14},
+  {from:.64,width:.34,color:'#f57c1d',alpha:.18},
+  {from:.70,width:.22,color:'#f57c1d',alpha:.26}
+];
+
+/* Statement movements copied from the selected B preview. */
+const statementCrest = s => Math.pow((s + 1) / 2, 2.6);
+// 01 Mission, forward: fronts come from the far back left to the near front right and grow as they come
+function fMission(t) {
+  return (x, z) => {
+    const p = 0.6 * x + 0.8 * z, side = Math.abs(0.8 * x - 0.6 * z);
+    return statementCrest(Math.sin(TAU * (p / 0.7 - t / MISSION_WAVE_PERIOD))) * lerp(0.34, 1, smooth(-1.05, 0.85, p)) * (1 - smooth(0.2, 0.98, side));
+  };
+}
+// 02 Vision: one broad outward ripple, with a quiet interval before the next.
+function fVision(t) {
+  const phase = (((t % PERIOD) + PERIOD) % PERIOD) / PERIOD;
+  const radius = 0.14 + 1.6 * phase;
+  const power = 0.62 * smooth(0, 0.1, phase) * (1 - smooth(0.72, 1, phase));
+  const field = (x, z) => {
+    const r = Math.hypot(x, z);
+    return power * Math.exp(-Math.pow((r - radius) / 0.21, 2)) * smooth(0.12, 0.3, r);
+  };
+  field.lightScale = 1.6;
+  field.centreGlow = 0.96;
+  return field;
+}
+// 03 Philosophy, two as one: two arms wound round each other, turning, never joined
+function fPhilosophy(t) {
+  return (x, z) => {
+    const r = Math.sqrt(x * x + z * z);
+    return Math.pow((Math.sin(2 * Math.atan2(z, x) + TAU * r * 0.9 - TAU * t / PERIOD) + 1) / 2, 2) * smooth(0.06, 0.32, r) * 0.92;
+  };
+}
+// 04 Policy, many as one: seven of different sizes gather into one and part again
+const RAD = [0.30, 0.20, 0.26, 0.16, 0.28, 0.18, 0.23];
+const BASE = RAD.map((_, k) => k * TAU / 7 + 0.4);
+const RANK = RAD.map(r => RAD.filter(q => q > r).length);        // 0 is the largest
+function policyState(t) {
+  const u = ((t % PERIOD) + PERIOD) % PERIOD / PERIOD;
+  const hills = [];
+  let inn = 0;
+  for (let k = 0; k < 7; k++) {
+    const g = ease((u - 0.08 - (k ? 0.04 + k * 0.012 : 0)) / 0.22);  // k = 0 moves first
+    const p = ease((u - 0.6 - k * 0.02) / 0.24);
+    const away = clamp(1 - g + p);
+    const a = BASE[k] + (p > 0 ? -0.7 * (1 - p) : 0.7 * g);              // the swing goes on in one direction
+    hills.push({ k, x: Math.cos(a) * 0.6 * away, z: Math.sin(a) * 0.6 * away, r: RAD[k], away });
+    inn += 1 - away;
+  }
+  return { hills, inn: inn / 7 };
+}
+function fPolicy(t) {
+  const st = policyState(t), one = Math.pow(st.inn, 3);
+  return (x, z) => {
+    let q = 1 - one * Math.exp(-(x * x + z * z) / 0.15);
+    for (const h of st.hills) {
+      const s = h.r * 0.5, dx = x - h.x, dz = z - h.z, here = 1 - h.away;
+      q *= 1 - (0.3 + h.r * 1.25) * (1 - 0.85 * here * here) * Math.exp(-(dx * dx + dz * dz) / (2 * s * s));
+    }
+    return 1 - q;
+  };
+}
+
+/* Scene preparation runs once per frame, not once per point. x and z are
+   coordinates on the same continuous sheet, extending beyond the panel. */
+const SCENES = [fMission, fVision, fPhilosophy, fPolicy];
+
+/* Proportions (BJ 8 Dec: "it skews depending on your browser width ... it should show its actual proportions"). Stefan drew
+   and checked these in a 600 x 700 panel (the B panel of his comparison page, aspect 6:7). The drawing always keeps that
+   proportion: it is fitted inside the panel at ONE scale for both directions, so a wider or taller panel shows more of the
+   same line field around it, never a stretched shape. (His own file spread the drawing over the panel's width and height
+   separately, so the shapes changed with the window.) */
+const DESIGN_W = 600, DESIGN_H = 700;
+function centreInk(g,W,H,color,opacity=1,R=Math.max(W,H)*.6) {
+  const rgb=[1,3,5].map(i=>parseInt(color.slice(i,i+2),16));
+  const light=g.createRadialGradient(W*.5,H*.5,0,W*.5,H*.5,R);
+  for(const [at,power] of [[0,1],[.25,1],[.6,.4],[1,.025]])
+    light.addColorStop(at,'rgba('+rgb.join(',')+','+opacity*power+')');
+  return light;
+}
+
+/* Look B: the exact parallel-line renderer from the selected preview. */
+function paintFullField(g,W,H,paths,glow,px,R) {
+  g.save();g.setTransform(px,0,0,px,0,0);
+  g.globalAlpha=1;g.fillStyle='#101011';g.fillRect(0,0,W,H);
+  g.lineJoin='round';g.lineCap='round';
+  // The glow follows the lines: narrow strokes under each bright line, none as wide as the gap between lines.
+  for(let q=0;q<GLOW.length;q++){
+    g.strokeStyle=centreInk(g,W,H,GLOW[q].color,GLOW[q].alpha,R);g.lineWidth=GLOW[q].width*(H>300?10:6);g.stroke(glow[q]);
+  }
+  g.lineWidth=1;
+  for(let k=0;k<paths.length;k++){g.strokeStyle=centreInk(g,W,H,INK[k],1,R);g.stroke(paths[k]);}
+  g.restore();
+}
+function drawRows(g,V,f,amp) {
+  const px=V.lw,W=V.W/px,H=V.H/px;
+  // one scale for both directions: the 600 x 700 design fitted inside this panel; ux, uz: px per unit across and in depth
+  const s=Math.min(W/DESIGN_W,H/DESIGN_H),ux=DESIGN_W/2*s,uz=DESIGN_H/2*s;
+  const cols=clamp(Math.ceil(W/4),64,210),spacing=H>300?10:6;
+  const height=Math.min(DESIGN_W*.23,DESIGN_H*.19)*s,overscan=height+spacing*2;
+  const rows=Math.ceil((H+overscan*2)/spacing);
+  const paths=INK.map(()=>new Path2D()),glow=GLOW.map(()=>new Path2D());
+  const horizon=new Float32Array(cols+1);horizon.fill(H+overscan+height+100);
+  const ys=new Float32Array(cols+1),values=new Float32Array(cols+1),visible=new Uint8Array(cols+1);
+  for(let j=rows;j>=0;j--){
+    const by=-overscan+j*(H+overscan*2)/rows,z=(by-H/2)/uz;
+    for(let i=0;i<=cols;i++){
+      const x=(i/cols*W-W/2)/ux,v=clamp(f(x,z))*amp,y=by-v*height;
+      ys[i]=y;values[i]=v;visible[i]=y<horizon[i]-.2?1:0;
+      horizon[i]=Math.min(horizon[i],y);
+    }
+    for(let i=1;i<=cols;i++){
+      if(!visible[i-1]||!visible[i])continue;
+      if((ys[i]<-25&&ys[i-1]<-25)||(ys[i]>H+25&&ys[i-1]>H+25))continue;
+      const cx=((i-.5)/cols*W-W/2)/ux,cy=((ys[i]+ys[i-1])/2-H/2)/(2*uz);
+      const core=(f.centreGlow||0)*amp*Math.exp(-Math.pow(cx/.3,2)-Math.pow(cy/.13,2));
+      const v=clamp(Math.max((values[i]+values[i-1])*.5*(f.lightScale||1),core)),k=clamp(Math.floor(v*8),0,7);
+      const x0=(i-1)*W/cols,x1=i*W/cols,p=paths[k];
+      p.moveTo(x0,ys[i-1]);p.lineTo(x1,ys[i]);
+      for(let q=0;q<GLOW.length&&v>GLOW[q].from;q++){glow[q].moveTo(x0,ys[i-1]);glow[q].lineTo(x1,ys[i]);}
+    }
+  }
+  paintFullField(g,W,H,paths,glow,px,Math.max(DESIGN_W,DESIGN_H)*.6*s);
+}
+
+function render(g,W,H,scene,time,strength=1,px=1) {
+  if (!W || !H) return;
+  const f=SCENES[scene](wrap(time));
+  drawRows(g,{W:W*px,H:H*px,lw:px},f,strength);
+}
+
+class Field {
+  constructor(canvas,look,ink){
+    this.c=canvas;this.g=canvas.getContext('2d');this.i=0;this.want=0;this.t=0;
+    this.phase='in';this.elapsed=0;this.strength=0;this.from=1;
+    this.W=0;this.H=0;this.px=1;this.cap=2;this.rate=30;this.pending=1;this.stillKey='';this.destroyed=false;
+    this.ro=typeof ResizeObserver!=='undefined'?new ResizeObserver(()=>this.size()):null;
+    if(this.ro)this.ro.observe(canvas);this.size();
+  }
+  size(){
+    const r=this.c.getBoundingClientRect(),px=Math.min(this.cap,window.devicePixelRatio||1);
+    const W=Math.round(r.width),H=Math.round(r.height);
+    if(W>0&&H>0&&(W!==this.W||H!==this.H||px!==this.px)){
+      this.W=W;this.H=H;this.px=px;this.c.width=Math.round(W*px);this.c.height=Math.round(H*px);
+      this.pending=1;this.stillKey='';
+    }
+  }
+  /* the most canvas pixels per page pixel (2 unless a slow device steps it down; v2.js budget) */
+  setCap(c){if(c===this.cap)return;this.cap=c;this.size();}
+  /* drawings a second: 30 as designed, fewer only as the last steps on a device that cannot keep up */
+  setRate(n){this.rate=n;}
+  setLook(){ /* The replacement has one continuous line treatment. */ }
+  setInk(){ /* Stefan's orange palette is intentional for this version. */ }
+  go(i,instant=false){
+    i=clamp(Math.round(i),0,SCENES.length-1);
+    if(instant){this.i=this.want=i;this.t=0;this.phase='run';this.strength=1;this.elapsed=0;this.pending=1;this.stillKey='';return;}
+    if(i===this.want)return;
+    this.want=i;this.stillKey='';
+    if(this.phase!=='out'){this.from=this.strength;this.phase='out';this.elapsed=0;}
+  }
+  frame(dt){
+    if(this.destroyed||!this.g||!this.W||!this.H)return;
+    if(dt===0){
+      this.i=this.want;this.phase='run';this.strength=1;
+      const key=this.i+':'+this.W+':'+this.H;
+      if(key===this.stillKey)return;
+      render(this.g,this.W,this.H,this.i,STILLS[this.i],1,this.px);this.stillKey=key;return;
+    }
+    dt=clamp(dt,0,.05);this.t+=dt*MOTION_SPEED;this.elapsed+=dt;this.pending+=dt;
+    if(this.phase==='out'){
+      this.strength=this.from*(1-ease(this.elapsed/.46));
+      if(this.elapsed>=.46){this.i=this.want;this.t=0;this.phase='in';this.elapsed=0;this.strength=0;}
+    }else if(this.phase==='in'){
+      this.strength=ease(this.elapsed/1.15);
+      if(this.elapsed>=1.15){this.phase='run';this.strength=1;}
+    }
+    if(this.pending<1/this.rate)return;
+    this.pending=0;
+    render(this.g,this.W,this.H,this.i,this.t,this.strength,this.px);
+  }
+  /* for a field that shows one statement only (the phone cards, 8 Dec): leave (the lines fade out over the same .46 s as
+     go()), and come in again from the beginning (the same 1.15 s rise) */
+  fadeOut(){this.want=this.i;this.from=this.strength;this.phase='out';this.elapsed=0;}
+  restart(){this.i=this.want;this.t=0;this.phase='in';this.elapsed=0;this.strength=0;this.pending=1;}
+  destroy(){this.destroyed=true;if(this.ro)this.ro.disconnect();}
+}
+
+window.V2Dots={Field,looks:['plane'],moves:SCENES.length};
+window.V2Ripples={Field,render,names:NAMES,period:PERIOD,speed:MOTION_SPEED,playbackPeriod:PERIOD/MOTION_SPEED,stills:STILLS,
+  sample:(i,x,z,t)=>SCENES[clamp(i,0,SCENES.length-1)](wrap(t))(x,z)};
+})();
+
+/* ---- hist3d.js ---- */
+/* hist3d.js: the rock of the History section (6 Dec 2026). Preview only.
+   BJ's reference (research PDF page 71): thin square planes stacked in a slanted view, a rock passing through them, slanted
+   two-column text beside each level.
+   The form. Round 1 drew a literal torch, round 2 five less literal forms; BJ chose the rock ("I do like the rock pattern the
+   most"). Its summit is the plain rock ("No lines, no smoke, no next level" to three ideas for it; rising dots and a glow
+   before that were "a little bit like a childish looking or kind of low efforts").
+   The look. At first the rock was a cloud of drifting points that turned solid beside what was being read. BJ then asked for
+   "multiple options for this visual ... other than like the particles and solidification ... more vastly different
+   directions"; of four (light on solid stone, level lines, facets, slices that turn) he chose the lines: "let's go with
+   option B, lines, but instead of so many lines for layers, let's have it a little bit less. Also, I want the area for the
+   review to be a little bit taller ... it should light up a little bit more". So: the rock has no surface, it is drawn in
+   fine level lines (the far side hidden), and the part beside what is being read (the window, given by the page) is the
+   brightest.
+   How strong that difference is. First, outside the window only every third line was drawn, faint (about a ninth of the
+   light inside). BJ, 7 Dec: "the gradient on the torch itself is too strong, and it feels like I am looking at things from
+   a telescope". With no difference at all: "I didn't ask for you to completely take out the fade. It's about a balance."
+   So now every line is drawn everywhere; outside the window every third keeps most of its light and the lines between
+   keep a good third (dim: about half the light inside), and the window's edges are wider and softer.
+   The other looks: archive/history-torch-looks-2026-12-06.
+   In the page: three.js is only needed when a rock is made (create), so the page can load it late; the drawing is
+   see-through, so the page's own colour shows behind it; the rock is drawn for any number of levels at any heights (a level
+   per year; a year with more events has a taller section; the page gives the heights), and can be rebuilt for new heights. */
+(function () {
+'use strict';
+let T = null;                                   /* three.js, taken when the first rock is made */
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const sm = t => { t = clamp(t); return t * t * (3 - 2 * t); };
+const TAU = Math.PI * 2;
+const hash3 = (x, y, z) => { const h = Math.sin(x * 127.1 + y * 311.7 + z * 74.7) * 43758.5453; return h - Math.floor(h); };
+function vnoise3(x, y, z) {
+  const xi = Math.floor(x), yi = Math.floor(y), zi = Math.floor(z), xf = x - xi, yf = y - yi, zf = z - zi;
+  const u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf), w = zf * zf * (3 - 2 * zf), h = (a, b, c) => hash3(xi + a, yi + b, zi + c);
+  return lerp(lerp(lerp(h(0, 0, 0), h(1, 0, 0), u), lerp(h(0, 1, 0), h(1, 1, 0), u), v), lerp(lerp(h(0, 0, 1), h(1, 0, 1), u), lerp(h(0, 1, 1), h(1, 1, 1), u), v), w);
+}
+function fbm3(x, y, z, oct) { let a = .5, f = 1, s = 0, n = 0; for (let i = 0; i < oct; i++) { s += a * vnoise3(x * f, y * f, z * f); n += a; a *= .5; f *= 2.03; } return s / n; }
+function ridged3(x, y, z, oct) { let a = .5, f = 1, s = 0, n = 0; for (let i = 0; i < oct; i++) { const v = 1 - Math.abs(2 * vnoise3(x * f, y * f, z * f) - 1); s += a * v * v; n += a; a *= .5; f *= 2.1; } return s / n; }
+
+/* the view: the planes' edges run 20 degrees off the horizontal on screen, as measured on the reference */
+const ALPHA = 20 * Math.PI / 180, ELEV = Math.asin(Math.tan(ALPHA)), CE = Math.cos(ELEV), SE = Math.sin(ELEV);
+let RIGHT, UPV, VIEW;
+function boot() {
+  if (T) return;
+  T = window.THREE;
+  if (!T) throw new Error('hist3d: three.js is not loaded');
+  RIGHT = new T.Vector3(1, 0, -1).normalize();                       /* to the right on screen */
+  UPV = new T.Vector3(-SE / Math.SQRT2, CE, -SE / Math.SQRT2);       /* up on screen */
+  VIEW = new T.Vector3(CE / Math.SQRT2, SE, CE / Math.SQRT2);        /* from the scene towards the eye */
+}
+
+/* ---- a smooth skin over a grid: fn(u, v), u around (it closes on itself), v upward ---- */
+function skin(nu, nv, fn) {
+  const P = [], N = [], pos = [], nor = [];
+  for (let j = 0; j <= nv; j++) { const r = []; for (let i = 0; i < nu; i++) r.push(fn(i / nu, j / nv)); P.push(r); }
+  for (let j = 0; j <= nv; j++) { const r = []; for (let i = 0; i < nu; i++) {
+    const a = P[j][(i + 1) % nu], b = P[j][(i + nu - 1) % nu], c = P[Math.min(nv, j + 1)][i], d = P[Math.max(0, j - 1)][i];
+    const ux = a[0] - b[0], uy = a[1] - b[1], uz = a[2] - b[2], vx = c[0] - d[0], vy = c[1] - d[1], vz = c[2] - d[2];
+    const x = vy * uz - vz * uy, y = vz * ux - vx * uz, z = vx * uy - vy * ux, l = Math.hypot(x, y, z);
+    r.push(l > 1e-9 ? [x / l, y / l, z / l] : [0, j > nv / 2 ? 1 : -1, 0]);
+  } N.push(r); }
+  const put = (a, b, c, na, nb, nc) => { pos.push(a[0], a[1], a[2], b[0], b[1], b[2], c[0], c[1], c[2]); nor.push(na[0], na[1], na[2], nb[0], nb[1], nb[2], nc[0], nc[1], nc[2]); };
+  for (let j = 0; j < nv; j++) for (let i = 0; i < nu; i++) {
+    const k = (i + 1) % nu;
+    put(P[j][i], P[j + 1][i], P[j][k], N[j][i], N[j + 1][i], N[j][k]); put(P[j][k], P[j + 1][i], P[j + 1][k], N[j][k], N[j + 1][i], N[j + 1][k]);
+  }
+  const g = new T.BufferGeometry();
+  g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new T.Float32BufferAttribute(nor, 3));
+  return g;
+}
+
+/* ---- the rock: one rough stone. A long hanging point, like the underside of the reference's rock, swelling at the top into
+   a steep little mountain with a main summit and lower ones beside it. P: y0 (the foot), top (the highest level), R (the
+   widest radius), fH (how far it rises above the highest level), bodyRows (how finely the body below the summit is cut: more
+   for a longer rock). ---- */
+function rock(P) {
+  const nu = 120, nSummit = 84, nBody = P.bodyRows || 196, vS = nBody / (nBody + nSummit);
+  const yB = P.top + .3 * P.R, H = yB - P.y0, a = 2.1 / P.R, Hp = P.top + P.fH - yB, pk = [.14 * P.R, -.1 * P.R];
+  /* the body below the summit: full enough all the way down that the older years still have a rock beside them (.36 to .6 of
+     the widest radius), then the swell under the summit. The swell and the pointed foot have fixed lengths, so a longer rock
+     (more years, more events) only gets a longer shaft between them. */
+  const sw = clamp(2.4 / H, .12, .45), tip = clamp(.75 / H, .02, .2);
+  const prof = s => (s < tip ? .36 * Math.pow(s / tip, .62) : s < 1 - sw ? lerp(.36, .6, Math.pow((s - tip) / (1 - sw - tip), 1.1)) : lerp(.6, 1, sm((s - (1 - sw)) / sw)));
+  const rough = (x, y, z, r) => r * (.68 + .46 * fbm3(x * a + 3.1, y * a * .2 + 1.7, z * a + 5.3, 4) + .22 * ridged3(x * a * 1.9, y * a * .3, z * a * 1.9, 3));
+  const side = [[.52, .5, .5, .3], [-.5, .28, .36, .26], [-.1, -.58, .42, .28], [.5, -.3, .3, .22]];          /* lower summits: x, z, height, width */
+  const height = (x, z, w) => {
+    let h = Math.pow(w, 1.3) * (.6 + .4 * ridged3(x * a * .9 + 7, 1.3, z * a * .9 + 2, 4));
+    side.forEach(q => { const dx = x / P.R - q[0], dz = z / P.R - q[1]; h += q[2] * Math.exp(-(dx * dx + dz * dz) / (q[3] * q[3])) * (1 - w * w); });
+    return h + .05 * (fbm3(x * a * 3, 2.2, z * a * 3, 3) - .5) * (1 - w);
+  };
+  return skin(nu, nBody + nSummit, (u, v) => {
+    const th = u * TAU, cx = Math.cos(th), cz = Math.sin(th);
+    if (v <= vS) { const s0 = v / vS, y = P.y0 + s0 * H, r0 = prof(s0) * P.R, r = rough(cx * r0, y, cz * r0, r0); return [cx * r, y, cz * r]; }
+    const w = (v - vS) / (1 - vS), re = rough(cx * P.R, yB, cz * P.R, P.R) * (1 - w), k = Math.pow(w, 1.5), x = cx * re + pk[0] * k, z = cz * re + pk[1] * k;
+    return [x, yB + Hp * height(x, z, w), z];
+  });
+}
+/* where a level plane cuts the rock: the outline of the cut */
+function slice(geo, y) {
+  const p = geo.attributes.position.array, out = [];
+  for (let o = 0; o < p.length; o += 9) {
+    const pts = [];
+    for (let e = 0; e < 3; e++) { const a = o + e * 3, b = o + ((e + 1) % 3) * 3, ya = p[a + 1], yb = p[b + 1]; if ((ya - y) * (yb - y) < 0) { const t = (y - ya) / (yb - ya); pts.push(p[a] + (p[b] - p[a]) * t, y, p[a + 2] + (p[b + 2] - p[a + 2]) * t); } }
+    if (pts.length === 6) out.push(pts[0], pts[1], pts[2], pts[3], pts[4], pts[5]);
+  }
+  return out;
+}
+
+/* ---- shaders ---- */
+const COMMON = `
+uniform vec3 uL1; uniform vec3 uL2; uniform vec3 uV;
+uniform float uWinOn; uniform float uWinLo; uniform float uWinHi; uniform float uSoft; uniform float uDim; uniform float uDimRest;
+uniform float uStep; uniform float uSpin;
+vec3 spin(vec3 v){ float c = cos(uSpin), s = sin(uSpin); return vec3(c * v.x + s * v.z, v.y, -s * v.x + c * v.z); }
+/* 1 inside the window (the part beside what is being read), 0 outside, with a wide soft edge */
+float inWindow(float y){
+  if (uWinOn < .5) return 1.;
+  return smoothstep(uWinLo - uSoft, uWinLo + uSoft * .25, y) * (1. - smoothstep(uWinHi - uSoft * .25, uWinHi + uSoft, y));
+}
+/* a soft light from the upper left, a thin one from behind on the right; what turns away from the eye melts into the dark */
+float light(vec3 N){
+  float nv = max(dot(N, uV), 0.);
+  float k1 = pow(max((dot(N, uL1) + .38) / 1.38, 0.), 1.5);
+  float k2 = pow(max(dot(N, uL2), 0.), 3.);
+  return (.03 + .72 * k1 + .1 * max(N.y, 0.) + .1 * k2) * mix(.42, 1., pow(nv, .75));
+}
+`;
+/* the rock is first drawn into the depth only, so that the lines of its far side stay hidden */
+const DEPTH_VS = COMMON + `void main(){ gl_Position = projectionMatrix * modelViewMatrix * vec4(spin(position), 1.); }`;
+const DEPTH_FS = `void main(){ gl_FragColor = vec4(0.); }`;
+const LINES_VS = COMMON + `varying vec3 vN; varying vec3 vP; void main(){ vP = spin(position); vN = spin(normal); gl_Position = projectionMatrix * modelViewMatrix * vec4(vP, 1.); }`;
+/* level lines one px wide, one at every uStep of height, every third a touch brighter. Outside the window they are all
+   still there, dimmer (uDim for every third, uDimRest for the ones between). Where lines would crowd to less than about two
+   px apart they fade instead of smearing. The lit side is the brighter. */
+const LINES_FS = COMMON + `
+varying vec3 vN; varying vec3 vP;
+float lineAt(float g){ float w = fwidth(g); return (1. - smoothstep(.55, 1.35, abs(fract(g - .5) - .5) / max(w, 1e-5))) * (1. - smoothstep(.3, .6, w)); }
+void main(){
+  vec3 N = normalize(vN);
+  float lit = inWindow(vP.y);
+  float I = clamp(.3 + 1.5 * light(N), 0., 1.);
+  float a = max(lineAt(vP.y / (uStep * 3.)) * mix(uDim, .95, lit), lineAt(vP.y / uStep) * mix(uDimRest, .85, lit)) * I;
+  gl_FragColor = vec4(vec3(.93, .95, 1.) * a, a);                                          /* colour times its see-through */
+}
+`;
+
+/* opts: ys (the heights of the levels, lowest first), foot (the height of the rock's foot, under the lowest section), R (the
+   widest radius), S (half a plane's side), crown (how far the rock rises above the highest level, in R), g (the usual gap
+   between levels, a measure the page uses), step (the height between two level lines; BJ, 6 Dec: "instead of so many lines
+   for layers, let's have it a little bit less": .036, about a third fewer than the .025 he saw), soft (how soft the window's
+   edges are, in heights), dim (outside the window: how bright every third line stays, and how bright the lines between;
+   inside they are .95 and .85. Until 7 Dec: .3 and 0) */
+function create(canvas, opts) {
+  boot();
+  const o = Object.assign({ g: 1.145, R: .62, S: 1, crown: 2.8, foot: -.31, step: .036, soft: .6, dim: [.55, .2] }, opts || {});
+  if (!o.ys) o.ys = Array.from({ length: o.levels || 7 }, (_, i) => i * o.g);
+  const renderer = new T.WebGLRenderer({ canvas, antialias: true, alpha: true, premultipliedAlpha: true, powerPreference: 'high-performance' });
+  renderer.setClearColor(0x000000, 0);          /* see-through: the page's colour is the background */
+  const scene = new T.Scene(), cam = new T.OrthographicCamera(-1, 1, 1, -1, -50, 50), world = new T.Group();
+  scene.add(world);
+  const up = new T.Vector3(0, 1, 0), left = RIGHT.clone().multiplyScalar(-1);
+  const U = {
+    uL1: { value: left.clone().multiplyScalar(.85).add(up.clone().multiplyScalar(.55)).add(VIEW.clone().multiplyScalar(.3)).normalize() },
+    uL2: { value: RIGHT.clone().multiplyScalar(.9).add(up.clone().multiplyScalar(.25)).add(VIEW.clone().multiplyScalar(-.45)).normalize() },
+    uV: { value: VIEW.clone() },
+    uWinOn: { value: 0 }, uWinLo: { value: 0 }, uWinHi: { value: 0 }, uSoft: { value: o.soft }, uDim: { value: o.dim[0] }, uDimRest: { value: o.dim[1] }, uStep: { value: o.step }, uSpin: { value: 0 },
+  };
+  const mat = (vs, fs, more) => new T.ShaderMaterial(Object.assign({ uniforms: U, vertexShader: vs, fragmentShader: fs }, more || {}));
+  const noCull = m => { m.frustumCulled = false; return m; };
+  const S = o.S;
+  let planes = [], rings = [], made = [];
+  let W = 1, Hc = 1, k = 226, cap = 2, acc = 1, moved = true, fpsMove = Infinity, fpsRest = 30, lastView = '', lastSet = ''; const target = new T.Vector3();
+  const api = {
+    alpha: ALPHA, S, R: o.R, g: o.g, ys: [], top: 0, foot: 0,
+    /* (re)build the rock and the planes for these level heights; the 3D context is kept */
+    rebuild(ys, foot) {
+      made.forEach(m => { world.remove(m); if (m.geometry) m.geometry.dispose(); if (m.material) m.material.dispose(); });
+      made = []; planes = []; rings = [];
+      const top = ys[ys.length - 1], len = top - foot;
+      const geo = rock({ y0: foot, top, R: o.R, fH: o.R * o.crown, bodyRows: Math.round(clamp(len / 7.18, 1, 2.6) * 196) });
+      /* the depth pass sits a hair behind, so the lines drawn on the same surface pass it */
+      const depth = noCull(new T.Mesh(geo, mat(DEPTH_VS, DEPTH_FS, { colorWrite: false, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 })));
+      const lines = noCull(new T.Mesh(geo, mat(LINES_VS, LINES_FS, { extensions: { derivatives: true }, transparent: true, premultipliedAlpha: true, depthWrite: false })));
+      lines.renderOrder = 3; world.add(depth, lines); made.push(depth, lines);
+      /* the planes: a thin square outline per level; where it passes behind the rock it still shows faintly, as in the
+         reference. And the outline of the cut where each plane meets the rock. */
+      ys.forEach(y => {
+        const sq = new T.BufferGeometry().setFromPoints([new T.Vector3(S, y, S), new T.Vector3(S, y, -S), new T.Vector3(-S, y, -S), new T.Vector3(-S, y, S)]);
+        const front = new T.LineLoop(sq, new T.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: .46 }));
+        const behind = new T.LineLoop(sq, new T.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: .12, depthTest: false }));
+        behind.renderOrder = 1; front.renderOrder = 2; world.add(behind, front); planes.push([front, behind]);
+        const cut = new T.BufferGeometry(); cut.setAttribute('position', new T.Float32BufferAttribute(slice(geo, y - 1e-4), 3));
+        const ring = new T.LineSegments(cut, new T.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: .8 }));
+        ring.renderOrder = 5; world.add(ring); rings.push(ring); made.push(behind, front, ring);
+      });
+      api.ys = ys.slice(); api.top = top; api.foot = foot;
+    },
+    /* size the drawing to the canvas's box */
+    resize() {
+      const r = canvas.getBoundingClientRect(); W = Math.max(1, r.width); Hc = Math.max(1, r.height);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, cap)); renderer.setSize(W, Hc, false); moved = true; acc = 1;      /* a new size clears the canvas: draw in this frame */
+    },
+    /* the most canvas pixels per page pixel: 2, or less on a phone where the rock is faint behind the text, or on a slow device
+       (hist-page.js budget) */
+    setCap(c) { if (c === cap) return; cap = c; api.resize(); },
+    get cap() { return cap; },
+    setRate(move, rest) { fpsMove = move; fpsRest = rest; },
+    /* put the point (0, y, 0) at (cx, cy) on the canvas, at k px per unit */
+    view(kk, cx, cy, y) {
+      const key = kk.toFixed(2) + ',' + cx.toFixed(1) + ',' + cy.toFixed(1) + ',' + y.toFixed(4);
+      if (key !== lastView) { lastView = key; moved = true; }
+      k = kk;
+      target.set(0, y, 0).addScaledVector(RIGHT, -(cx - W / 2) / k).addScaledVector(UPV, -(Hc / 2 - cy) / k);
+      cam.left = -W / (2 * k); cam.right = W / (2 * k); cam.top = Hc / (2 * k); cam.bottom = -Hc / (2 * k);
+      cam.position.copy(target).addScaledVector(VIEW, 20); cam.up.set(0, 1, 0); cam.lookAt(target); cam.updateProjectionMatrix();
+    },
+    /* where a point of the scene lies on the canvas, px */
+    px(x, y, z) { const dx = x - target.x, dy = y - target.y, dz = z - target.z; return [W / 2 + k * (dx * RIGHT.x + dy * RIGHT.y + dz * RIGHT.z), Hc / 2 - k * (dx * UPV.x + dy * UPV.y + dz * UPV.z)]; },
+    /* window: [from, to], the heights of the part beside what is being read, the brightest (null: all of the rock is as
+       bright). planes: how bright each level is, 0 to 1 */
+    set(st) {
+      const key = JSON.stringify([st.window && st.window.map(v => +v.toFixed(4)), st.planes && st.planes.map(v => +v.toFixed(3))]);
+      if (key !== lastSet) { lastSet = key; moved = true; }
+      if (st.window !== undefined) { U.uWinOn.value = st.window ? 1 : 0; if (st.window) { U.uWinLo.value = st.window[0]; U.uWinHi.value = st.window[1]; } }
+      if (st.planes) st.planes.forEach((v, i) => { if (!planes[i]) return; planes[i][0].material.opacity = .46 * v; planes[i][1].material.opacity = .12 * v; rings[i].material.opacity = .8 * v; planes[i][0].visible = planes[i][1].visible = rings[i].visible = v > .004; });
+    },
+    /* the rock turns slowly */
+    frame(dt) {
+      U.uSpin.value += dt * .09;
+      rings.forEach(r => { r.rotation.y = U.uSpin.value; });
+      /* while the page is still, the only change is the slow turn (about 5 degrees a second): 30 drawings a second show it as
+         smoothly as 60, for half the work, and the screen keeps the last drawing in between. While it scrolls, every frame is
+         drawn (also at 120 a second on such screens), unless a slow device has stepped it down (hist-page.js budget). */
+      acc += dt;
+      if (acc < 1 / ((moved ? fpsMove : fpsRest) + 1)) return false;
+      acc = 0; moved = false;
+      renderer.render(scene, cam);
+      return true;
+    },
+    destroy() {
+      scene.traverse(n => { if (n.geometry) n.geometry.dispose(); if (n.material) n.material.dispose(); });
+      renderer.dispose(); if (renderer.forceContextLoss) renderer.forceContextLoss();
+    },
+  };
+  api.rebuild(o.ys, o.foot);
+  api.resize();
+  return api;
+}
+
+window.Hist3D = { create, ALPHA, RISE: CE };
+})();
+
+/* ---- hist-page.js ---- */
+/* hist-page.js: the History section inside the About Us block (6 Dec 2026). Preview only. Started by v2.js (V2Hist.setup).
+   BJ: the History comes after the Values, so it reads from the top down; newest first, down to the oldest. The rock stands
+   at the left and the text at the right, the same for every year ("torch on the left, text on the right").
+   It moves with the page (BJ, 6 Dec, on a version that rested on each year: "it is quite clunky because it snaps to like a
+   year. I don't want that feature. I think it is quite non-intuitive"). On a desktop the screen holds, and everything in it
+   goes up by exactly as many pixels as the page is scrolled: nothing rests, nothing eases, there are no steps.
+   How that works: each year is a level of the rock. A year's text hangs from its level's right corner, and the next level
+   down stands as far below as that text is tall, so a year with many events has a tall section and no year's text ever
+   meets the next. All years are on the rock at once, as on the poster this comes from; the page simply travels down it.
+   A new year, or more events in a year, makes the rock longer by that much (the heights come from the measured text).
+   The rock is drawn in fine level lines (hist3d.js; BJ's pick of four looks, 6 Dec). The part of it in a window that
+   stays where it is on the screen (around the middle, where one reads) is the brightest; above and below it the lines are
+   all still drawn, dimmer. On arrival that window holds the summit; after that it is taller and the rock passes through it.
+   How strong: BJ first wanted the lit part "a little bit taller ... it should light up a little bit more" (6 Dec); then the
+   difference, with long fades at the screen's edges, was "too strong, and it feels like I am looking at things from a
+   telescope"; and with neither: "I didn't ask for you to completely take out the fade. It's about a balance" (7 Dec). So
+   the window is now about two thirds of the screen with wide soft edges, and outside it the rock keeps about half its
+   light (hist3d.js dim) and the planes most of theirs.
+   Two views, changed with the small switch (.hs-view; BJ: "something I want, but less prominent", and it should not move
+   or change the page's length): 3D, and List, where the rock is gone and the same years stand straight across the page
+   with even gaps. The section is exactly as long either way, the switch never moves and the page stays where it is.
+   Phones and tablets have the list in the page's own flow with the same rock faint behind it (see B_ below; 8 Dec). Readers
+   who asked for less motion, and machines without 3D, have the plain list (hist.css). */
+(function () {
+/* Sharpness that suits the device (BJ 8 Dec: "perform well for ... low tier phones ... without sacrificing too much on the
+   quality"). While a drawing is on screen, if its frames come slower than about 42 a second for 1.5 s together (after a
+   first second of grace, and each step after a step), it is drawn with fewer pixels, one step at a time down the list (2x,
+   1.5x, 1x the page's pixels) and, only on a device that still cannot keep up (one without working graphics acceleration),
+   fewer times a second; never back up. A device that keeps up never steps down and sees it exactly as designed.
+   steps: the settings to step through; apply(s): use setting s. Returns tick(), called with each drawn frame. */
+function budget(steps, apply) {
+  let i = 0, t = 0, n = 0, sum = 0, grace = 1, last = 0;
+  apply(steps[0]);
+  return () => {                                   /* timed on the clock, not the page's capped frame time */
+    const now = performance.now(), dt = (now - last) / 1000; last = now;
+    if (i >= steps.length - 1 || dt > .5) return;  /* a pause (off screen, another tab) is not a slow frame */
+    if (grace > 0) { grace -= dt; return; }
+    sum += Math.min(dt, .1); n++; t += dt;
+    if (t < 1.5) return;
+    const slow = sum / n > 1 / 42; t = 0; n = 0; sum = 0;
+    if (slow) { i++; apply(steps[i]); grace = 1; }
+  };
+}
+
+'use strict';
+if (window.V2Hist) return;
+const THREE_SRC = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
+const KEY = 'v2-history-view';
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const smooth = t => { t = clamp(t); return t * t * (3 - 2 * t); };
+const expo = t => (t >= 1 ? 1 : 1 - Math.pow(2, -10 * clamp(t)));                   /* a fast start and a long, soft arrival */
+/* Shares are of the height under the label row; px are at the design size (a 1512 x 900 window) and scale with --u.
+   CX        the rock's place across (a share of the width)
+   CY_OPEN   3D: where the newest year's line is when the section arrives (the title stands on it, the whole summit above)
+   CY_END    3D: where the oldest year's line has come to when the screen lets go
+   WIN       the window in which the rock is brightest: its upper edge (on arrival, high enough that the whole summit is
+             lit in a short window too, and afterwards), its lower edge on
+             arrival (the first level: the summit above it is lit, as he approved) and afterwards (about two thirds of
+             the height under the label row; it was a third, then a half)
+   DIM       how bright a plane is at the least, outside the window (it was .42)
+   MIN, GAP  3D: the least a year's section is tall (the gap between levels on the poster), and the air under a year's text
+   F_*       List: the title's distance from the label row (in rem, which does not scale with the window: clear of the
+             soft edge, hist.css --ft, with the air a statement's title has in the sections above; plus a little that
+             does scale), the air between the title and
+             the first year, where the oldest year's line ends, and the least air between two years */
+const CX = .262, CY_OPEN = .62, CY_END = .28, WIN = [.06, .15, .62, .8], DIM = .68, MIN = 241, GAP = 46, FOOT = .12;
+const F_TOP_REM = 6.5, F_TOP = 10, F_TITLE = 36, F_END = .42, F_GAP = 56;
+/* Phones and tablets (BJ 8 Dec: "The 3D torch animation should show behind the text in low opacity so that mobile and desktop
+   version are both like similar"). The list stays in the page's flow, as before; behind it the same rock, the same lines and
+   the same slow turn, in a layer that stays in the window while the list passes over it (hist.css .hs-back), faint. The rock
+   stands in the middle with its planes across most of the width, one level per year at even heights, and goes down from its
+   summit to its foot over the length of the list, slower than the text. The 3D library is fetched only when the section is
+   near the window.
+   B_CX      the rock's place across (a share of the width)
+   B_K       px per unit of the rock, as a share of the width (so the planes reach across most of it)
+   B_LOW, B_GAP  the lowest level's height and the even step between levels (units)
+   B_START, B_END  the height on the rock at the middle of the screen when the list starts (above the newest level: the summit
+             shows) and when it ends (above the foot) */
+const B_CX = .5, B_K = .3, B_LOW = 1.2, B_GAP = 1.3, B_START = .9, B_END = 2.6;
+const DEG = 20, RISE = Math.cos(Math.asin(Math.tan(DEG * Math.PI / 180)));         /* px on screen per px of height: the view looks down a little */
+let three = null;
+function loadThree() {
+  if (window.THREE) return Promise.resolve();
+  if (!three) three = new Promise((res, rej) => {
+    const s = document.createElement('script'); s.src = THREE_SRC; s.async = true;
+    s.onload = () => (window.THREE ? res() : rej(new Error('three.js did not start'))); s.onerror = () => rej(new Error('three.js did not load'));
+    document.head.appendChild(s);
+  });
+  return three;
+}
+
+function setup(sec, ctx) {
+  const frame = ctx.frame, off = ctx.off, reduce = !!ctx.reduce, refresh = ctx.refresh || (() => {});
+  const $ = s => sec.querySelector(s);
+  const run = $('.hs-run'), stage = $('.hs-stage'), canvas = $('canvas'), cap = $('.v2-rowhead'), title = $('.hs-title'), view = $('.hs-view');
+  const rows = Array.from(sec.querySelectorAll('.hs-row')), N = rows.length;
+  if (!run || !stage || !canvas || !title || N < 2) return;
+  const byYear = rows.slice().sort((a, b) => +b.getAttribute('data-k') - +a.getAttribute('data-k'));      /* newest first: index 0 is the newest year */
+  const narrow = window.matchMedia('(max-width:991.98px)');
+  let sc = null, lib = false, failed = false, dead = false, mode = 'plain', scFor = '', kB = 0, tickB = null, tickBFor = '';
+  /* the rock's sharpness: on the desktop 2x the page's pixels, stepping down on a slow device; on phones, where it is faint
+     behind the list (a third of its light), 1.5x at most (the difference cannot be seen there), stepping down to 1x */
+  const watch = (dt, drawn) => {
+    if (!sc) return;
+    if (tickBFor !== scFor) {
+      tickBFor = scFor;
+      const steps = (scFor === 'back' ? [[1.5, Infinity, 30], [1, Infinity, 30]] : [[2, Infinity, 30], [1.5, Infinity, 30], [1, Infinity, 30]]).concat([[1, 30, 30], [1, 20, 20]]);
+      tickB = budget(steps, s => { sc.setCap(s[0]); sc.setRate(s[1], s[2]); });
+    }
+    tickB();                     /* every page frame while the rock is in use (it may skip a drawing at rest; that is not slowness) */
+  };
+  let W = 0, Hs = 0, capH = 0, Hu = 1, u = 1, scale = 226, v = 226 * RISE, cornerX = 0, wide = -1, tall = -1, built = 0;
+  let ys = [], off3 = [], offF = [], lineY = 0, lineYF = 0, topF = 0, titleH = 0, T = 0, runH = 0;      /* off3, offF: how far below the first line each year's line is, px (3D, List) */
+  let arrived = false, arrive = 0, at = 0;
+  let choice = 'rock';
+  try { if (window.sessionStorage.getItem(KEY) === 'list') choice = 'list'; } catch (e) {}
+  let flat = choice === 'list', fade = 1, flip = null, flatFor = flat ? 9 : 0;        /* flip: the view to change to once the text has faded out */
+
+  const press = () => { if (view) Array.from(view.querySelectorAll('button')).forEach(b => b.setAttribute('aria-pressed', b.getAttribute('data-view') === choice ? 'true' : 'false')); };
+  press();
+  /* Measure the text in both views; from it come the levels of the rock, how far the content travels (the same in both
+     views, so the page is as long either way) and where each year stands. */
+  const measure = () => {
+    wide = stage.clientWidth; tall = stage.clientHeight; W = wide; Hs = tall; capH = cap ? cap.offsetHeight : 0; Hu = Hs - capH;
+    u = Math.min(W / 1512, Hu / 640);                                               /* as wide as the design allows, as long as the summit still fits above the first line */
+    sec.style.setProperty('--u', u.toFixed(4)); sec.style.setProperty('--cap', capH + 'px');
+    scale = 226 * u; v = scale * RISE; cornerX = W * CX + Math.SQRT2 * scale;
+    sec.classList.remove('hs-flat'); const h3 = byYear.map(rw => rw.offsetHeight);
+    sec.classList.add('hs-flat'); const hf = byYear.map(rw => rw.offsetHeight);
+    sec.classList.toggle('hs-flat', flat);
+    titleH = title.offsetHeight;
+    lineY = capH + Hu * CY_OPEN; topF = F_TOP_REM * (parseFloat(window.getComputedStyle(document.documentElement).fontSize) || 16) + F_TOP * u; lineYF = capH + topF + F_TITLE * u + titleH;
+    /* 3D: each year's section is its text and some air, and at least the gap between levels on the poster */
+    const need = h3.map(h => Math.max(MIN * u, h + GAP * u));
+    const travel = () => need.slice(0, N - 1).reduce((a, b) => a + b, 0) + lineY - (capH + Hu * CY_END);
+    /* List: the same distance, shared out as even air between the years. If the list needs more than the rock gives, the
+       rock's sections grow by the difference, so neither view ever cuts a year off. */
+    const sumF = hf.slice(0, N - 1).reduce((a, b) => a + b, 0), restF = lineYF - (capH + Hu * F_END);
+    let gapF = (travel() - restF - sumF) / (N - 1);
+    if (gapF < F_GAP * u) { const more = F_GAP * u - gapF; for (let i = 0; i < N - 1; i++) need[i] += more; gapF = F_GAP * u; }
+    T = travel();
+    off3 = []; offF = []; let a3 = 0, aF = 0;
+    for (let i = 0; i < N; i++) { off3.push(a3); offF.push(aF); a3 += need[i]; aF += hf[i] + gapF; }
+    /* the levels, lowest first: the oldest year's stands one section above the rock's foot */
+    const next = []; for (let k = 0; k < N; k++) next.push((a3 - off3[N - 1 - k]) / v);
+    const t0 = window.performance.now();
+    if (!sc) sc = window.Hist3D.create(canvas, { ys: next, foot: -FOOT });
+    else if (scFor !== 'hold' || next.length !== ys.length || next.some((y, i) => Math.abs(y - ys[i]) > .02)) sc.rebuild(next, -FOOT);
+    built = Math.round(window.performance.now() - t0);
+    scFor = 'hold'; ys = sc.ys.slice();
+    const h = Math.round(Hs + T);
+    if (h !== runH) { runH = h; run.style.height = h + 'px'; refresh(); }             /* the page's length follows the content */
+    sc.resize();
+  };
+  /* the phone's rock: even levels, sized to the canvas */
+  const measureBack = () => {
+    wide = canvas.clientWidth; tall = canvas.clientHeight; kB = B_K * wide;
+    const even = byYear.map((rw, k) => B_LOW + B_GAP * k);                          /* lowest first, as the rock takes them */
+    if (!sc) sc = window.Hist3D.create(canvas, { ys: even, foot: -FOOT });
+    else if (scFor !== 'back') sc.rebuild(even, -FOOT);
+    scFor = 'back'; ys = sc.ys.slice(); sc.resize();
+  };
+  const stepBack = dt => {
+    const vh = window.innerHeight, sr = stage.getBoundingClientRect();
+    if (sr.bottom < -.5 * vh || sr.top > 1.5 * vh) return;                          /* nothing is drawn while it is far from the window */
+    if (!sc || scFor !== 'back' || canvas.clientWidth !== wide || canvas.clientHeight !== tall) measureBack();
+    const Hc = canvas.clientHeight, v = kB * RISE, top = ys[N - 1];
+    const prog = clamp(-sr.top / Math.max(1, sr.height - vh)), yc = lerp(top + B_START, -FOOT + B_END, prog);
+    at = Math.round(prog * 1000) / 1000;
+    sc.view(kB, wide * B_CX, Hc * .5, yc);
+    /* it takes form once, as the section comes into the window (as on the desktop), brightest around the middle of the screen */
+    if (!arrived && sr.top < vh * .7) arrived = true;
+    if (arrived && arrive < 1) arrive = Math.min(1, arrive + dt / 1.5);
+    const A = expo(arrive), half = .3 * Hc / v, lo = yc - half, hi = yc + half;
+    sc.set({ window: [lo, lerp(lo + .001, hi, A)], planes: ys.map(y => DIM + (1 - DIM) * clamp(1 - Math.max(0, Math.abs(y - yc) - half) / (.5 * sc.g))) });
+    watch(dt, sc.frame(dt));
+  };
+  const setMode = m => {
+    mode = m;
+    sec.classList.toggle('hs-back', m === 'back');
+    sec.classList.toggle('hs-go', m === 'hold'); sec.classList.toggle('hs-flat', m === 'hold' && flat);
+    if (m !== 'hold') {
+      rows.forEach(rw => { rw.style.transform = ''; rw.style.opacity = ''; });
+      title.style.transform = ''; title.style.opacity = '';
+      sec.style.removeProperty('--u'); sec.style.removeProperty('--cap'); run.style.height = ''; runH = 0; refresh();
+    }
+    wide = tall = -1; press();
+  };
+  /* the 3D library and the page's fonts (the text is measured) are fetched as soon as this window can show the rock; a phone
+     fetches it only when the section is near the window (the rock behind its list). Without it there is only the plain list. A font that arrives later is measured again. */
+  let asked = false;
+  const again = () => { wide = -1; };
+  const ensure = () => {
+    if (asked) return; asked = true;
+    Promise.all([loadThree(), document.fonts && document.fonts.ready ? document.fonts.ready : null]).then(() => { if (!dead) lib = true; })
+      .catch(e => { failed = true; if (window.console) console.warn('History: the 3D library did not load, the plain list is shown.', e); });
+    if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', again);
+  };
+  const put = (el, y) => {
+    el.style.transform = flat ? 'translate3d(0,' + y.toFixed(1) + 'px,0)' : 'translate3d(' + cornerX.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) skewY(-' + DEG + 'deg)';
+    el.style.opacity = fade.toFixed(3);
+  };
+  const step = dt => {
+    const able = !narrow.matches && !reduce && !failed, back = narrow.matches && !reduce && !failed;
+    if (!asked && (able || (back && run.getBoundingClientRect().top < 2.5 * window.innerHeight))) ensure();
+    const want = lib ? (able ? 'hold' : back ? 'back' : 'plain') : 'plain';
+    if (want !== mode) setMode(want);
+    if (mode === 'back') return stepBack(dt);
+    if (mode !== 'hold') return;
+    if (!sc || stage.clientWidth !== wide || stage.clientHeight !== tall) measure();
+    const vh = window.innerHeight, r = run.getBoundingClientRect();
+    if (r.bottom < -.5 * vh || r.top > 1.5 * vh) return;                              /* nothing is drawn while it is far from the window */
+    /* p: how far the page has gone into the hold, px. Everything has moved up by exactly that much. */
+    const p = clamp(-r.top, 0, T); at = p;
+    /* the view changes: the text goes, the view is exchanged, the text comes back. The page does not move. */
+    if (flip !== null) { fade = Math.max(0, fade - dt / .14); if (fade <= 0) { flat = flip; flip = null; sec.classList.toggle('hs-flat', flat); } }
+    else if (fade < 1) fade = Math.min(1, fade + dt / .3);
+    flatFor = flat ? flatFor + dt : 0;
+    const base = flat ? lineYF : lineY, offs = flat ? offF : off3;
+    byYear.forEach((rw, j) => put(rw, base - p + offs[j]));
+    put(title, flat ? capH + topF - p : lineY - p - titleH - 10 * u);
+    if (flat && flatFor > .7) return;                                                 /* in the list the rock is not drawn */
+    /* it takes form once, as the section comes into the window: the summit sets from its level upward (never played backwards) */
+    if (!arrived && r.top < vh * .7) arrived = true;
+    if (arrived && arrive < 1) arrive = Math.min(1, arrive + dt / 1.5);
+    const A = expo(arrive), top = ys[N - 1];
+    sc.view(scale, W * CX, lineY, top - p / v);
+    /* the window: where the rock is brightest. On arrival it holds the summit above the first level; over the first half
+       screen of scrolling it grows down to its full height, and from then on the rock passes through it. on(f): the height
+       on the rock that is at this share of the screen's height. The planes: brightest in the window, a little dimmer
+       outside it. */
+    const on = f => top - (p + Hu * (f - CY_OPEN)) / v, grown = smooth(p / (.6 * Hu));
+    const lo = on(lerp(WIN[2], WIN[3], grown)), hi = on(lerp(WIN[0], WIN[1], grown)), c = (lo + hi) / 2, half = (hi - lo) / 2;
+    sc.set({ window: [lo, lerp(lo + .001, hi, A)], planes: ys.map(y => DIM + (1 - DIM) * clamp(1 - Math.max(0, Math.abs(y - c) - half) / (.5 * sc.g))) });
+    watch(dt, sc.frame(dt));
+  };
+  /* if this ever fails, the years go back to the plain list: no reader is left with a stage that does not move */
+  const safe = dt => { try { step(dt); } catch (e) { failed = true; try { setMode('plain'); } catch (e2) {} throw e; } };
+
+  /* the switch: the other view of the same place. Nothing about the page changes but what is drawn. */
+  const onView = e => {
+    const b = e.target.closest && e.target.closest('.hs-view button');
+    if (!b || !sec.contains(b) || mode !== 'hold') return;
+    const to = b.getAttribute('data-view') === 'list' ? 'list' : 'rock';
+    if (to === choice) return;
+    choice = to; flip = to === 'list'; press();
+    try { window.sessionStorage.setItem(KEY, choice); } catch (e2) {}
+  };
+  sec.addEventListener('click', onView);
+  off.push(() => {
+    dead = true; sec.removeEventListener('click', onView);
+    if (document.fonts && document.fonts.removeEventListener) document.fonts.removeEventListener('loadingdone', again);
+    try { setMode('plain'); } catch (e) {}
+    if (sc) { try { sc.destroy(); } catch (e) {} sc = null; }
+  });
+  frame.push(safe);
+  return { state: () => ({ cap: sc ? sc.cap : null, mode, choice, flat, fade: +fade.toFixed(2), travel: Math.round(T), run: runH, levels: N, p: Math.round(at), arrive: +arrive.toFixed(2), failed, ready: !!sc, built,
+    lines3: off3.map(o => Math.round(lineY - at + o)), linesF: offF.map(o => Math.round(lineYF - at + o)), cornerX: Math.round(cornerX),
+    corner: sc ? sc.px(sc.S, ys[N - 1], -sc.S).map(Math.round) : null, corner2: sc ? sc.px(sc.S, ys[N - 1], sc.S).map(Math.round) : null }) };
+}
+
+window.V2Hist = { setup };
+})();
+
+/* ---- v2.js ---- */
+/* v2 mockups, 2 and 3 Dec 2026. Preview only.
+   About Us: the page turns dark as the block arrives; Mission to Policy read like a page with a dot panel beside it that takes
+   each statement's movement (v2-dots.js, the "sheet" look BJ chose); the eight Values as one row that travels sideways.
+   Business: the Projects and Initiatives sections stack. Starting again after the site changes page without reloading. */
+(function () {
+'use strict';
+if (window.__v2) return;
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const smooth = (a, b, v) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
+
+let live = null;
+/* the caret of the homepage map's Back button (storemap-section: the site's hover_caret), used by every arrow button here */
+const CARET = '<svg aria-hidden="true" viewBox="0 0 137 113" fill="none"><path d="M0 56.4444H127.604M75.4025 108.646L101.503 82.5453L127.604 56.4444L75.4025 4.24268" stroke="currentColor" stroke-width="12"/></svg>';
+
+/* A line and two arrows for a row that scrolls sideways (BJ 8 Dec: "not everyone knows about this, so there needs to be an
+   indicator"): the white part of the line is the share of the row in view and moves with it; the arrows (the homepage map's
+   round button) move the row by one item and dim at the ends. No numbers (BJ 6 Dec: "too much numbers around"). Used by the
+   Values on phones. */
+function sideBar(view, items, name) {
+  const el = document.createElement('div'); el.className = 'v2-vbar';
+  el.innerHTML = '<span class="v2-vbar-line" aria-hidden="true"><i></i></span><span class="v2-vbar-btns">'
+    + '<button type="button" class="v2-barrow v2-bprev" data-go="-1" aria-label="Previous ' + name + '"><span class="v2-bcaret">' + CARET + CARET + '</span></button>'
+    + '<button type="button" class="v2-barrow" data-go="1" aria-label="Next ' + name + '"><span class="v2-bcaret">' + CARET + CARET + '</span></button></span>';
+  const thumb = el.querySelector('i'), btns = Array.from(el.querySelectorAll('button'));
+  const update = () => {
+    const max = view.scrollWidth - view.clientWidth, p = max > 0 ? clamp(view.scrollLeft / max) : 0, seen = clamp(view.clientWidth / Math.max(1, view.scrollWidth), .05, 1);
+    thumb.style.width = (seen * 100).toFixed(2) + '%';
+    thumb.style.transform = 'translate3d(' + (p * (1 - seen) / seen * 100).toFixed(2) + '%,0,0)';
+    btns.forEach((b, i) => { const end = i ? p > .995 : p < .005; b.toggleAttribute('data-end', end); b.setAttribute('aria-disabled', end ? 'true' : 'false'); });
+  };
+  const go = e => {
+    const b = e.target.closest && e.target.closest('button');
+    if (!b || b.hasAttribute('data-end')) return;
+    const it = items[items.length - 1], gap = parseFloat(getComputedStyle(it.parentNode).columnGap) || 0;
+    view.scrollBy({ left: +b.getAttribute('data-go') * ((it.offsetWidth || 1) + gap), behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  };
+  el.addEventListener('click', go); view.addEventListener('scroll', update, { passive: true }); window.addEventListener('resize', update);
+  return { el, update, destroy: () => { el.removeEventListener('click', go); view.removeEventListener('scroll', update); window.removeEventListener('resize', update); el.remove(); } };
+}
+
+/* every character in its own span, so the letters of a headline can change colour one after another */
+function chars(el, list) {
+  list = list || [];
+  Array.from(el.childNodes).forEach(n => {
+    if (n.nodeType === 3) { if (!n.textContent.trim()) return; const f = document.createDocumentFragment(); Array.from(n.textContent).forEach(c => { const s = document.createElement('span'); s.textContent = c; f.appendChild(s); list.push(s); }); n.replaceWith(f); }
+    else if (n.nodeType === 1 && n.tagName !== 'BR') chars(n, list);
+  });
+  return list;
+}
+/* one reading per frame for everything that follows the scroll, and "run this once the element comes into the window" */
+function clock(off) {
+  const gsap = window.gsap, frame = [], waiting = []; let last = performance.now();
+  const tick = () => {
+    const now = performance.now(), dt = Math.min(.05, Math.max(.001, (now - last) / 1000)), vh = window.innerHeight; last = now;
+    for (let i = 0; i < waiting.length;) { const w = waiting[i], r = w.el.getBoundingClientRect(); if ((r.width || r.height) && r.top < w.share * vh) { waiting.splice(i, 1); w.fn(); } else i++; }
+    for (let i = 0; i < frame.length; i++) { try { frame[i](dt); } catch (e) { frame.splice(i--, 1); if (window.console) console.error('v2: a scroll effect stopped.', e); } }
+  };
+  gsap.ticker.add(tick); off.push(() => gsap.ticker.remove(tick));
+  return { frame, when: (el, share, fn) => waiting.push({ el, share, fn }) };
+}
+function rolls(root, when, reduce) {
+  if (reduce) return;
+  Array.from(root.querySelectorAll('[data-v2-roll]')).forEach(r => { const el = r.firstElementChild; window.gsap.set(el, { yPercent: 100, rotateX: -90 }); when(r, .9, () => window.gsap.to(el, { yPercent: 0, rotateX: 0, duration: .9, ease: 'power3.out' })); });
+}
+
+/* =====================================================================
+   The eight Values: one row that travels sideways (BJ chose it on 3 Dec; the version that held the screen and stepped
+   through the eight felt like a long scroll to him).
+   Desktop: the screen holds while the scroll moves the row; nothing plays by time. Under 992px the row is swiped with the
+   finger and nothing holds. Readers who asked for less motion, and a page where this script does not run, get the same
+   cards as a plain grid (v2.css). A card's number fills from the foot as the card arrives: the first ones while the section
+   rises into the window, the others as they come in from the right, each full once its whole card is in view.
+   ===================================================================== */
+function setupValues(root, frame, reduce, off, refresh) {
+  const sec = root.querySelector('.v2-values');
+  if (!sec) return;
+  const run = sec.querySelector('.v2-vc-run'), view = sec.querySelector('.v2-vc-view'), track = sec.querySelector('.v2-vc-track');
+  const cards = Array.from(sec.querySelectorAll('.v2-vc-card')), head = sec.querySelector('.v2-vc-head');
+  const narrow = window.matchMedia('(max-width:991.98px)');
+  let mode = '', wide = 0, pad = 0, travel = 0, lefts = [], cardW = 1;
+  const clear = () => { track.style.transform = ''; track.style.removeProperty('--sw'); cards.forEach(c => { ['--p', '--cw', '--cx', '--vx'].forEach(k => c.style.removeProperty(k)); }); wide = 0; };
+  /* phones and tablets: the line and the arrows under the row (sideBar) */
+  let bar = null;
+  const makeBar = () => { bar = sideBar(view, cards, 'value'); view.parentNode.insertBefore(bar.el, view.nextSibling); bar.update(); };
+  const dropBar = () => { if (bar) { bar.destroy(); bar = null; } };
+  /* hold: the desktop row. swipe: the row under the finger. grid: the plain cards. The page's length changes with it. */
+  const setMode = m => { mode = m; clear(); view.scrollLeft = 0; sec.classList.toggle('v2-go', m !== 'grid'); if (m === 'swipe' && !bar) makeBar(); if (m !== 'swipe') dropBar(); refresh(); };
+  off.push(() => { clear(); dropBar(); sec.classList.remove('v2-go'); });
+  const step = () => {
+    const want = narrow.matches ? 'swipe' : (reduce ? 'grid' : 'hold');
+    if (want !== mode) setMode(want);
+    if (mode === 'grid') return;
+    const r = run.getBoundingClientRect(), vh = window.innerHeight, vw = document.documentElement.clientWidth;
+    if (r.bottom < -vh || r.top > 2 * vh) return;
+    let p, at;                                     /* p: how far along the row, 0 to 1. at(k): the left edge of card k in the window */
+    if (mode === 'hold') {
+      if (vw !== wide) { wide = vw; pad = track.offsetLeft; travel = 0; lefts = cards.map(() => pad); cardW = cards[0].offsetWidth || 1; }      /* the columns fill the row (placed below): it never travels */
+      const hold = r.height - vh;
+      p = hold > 0 ? clamp(-r.top / hold) : 0;
+      const x = -travel * p;
+      track.style.transform = 'translate3d(' + x.toFixed(1) + 'px,0,0)';
+      at = k => lefts[k] + x;
+    } else {
+      const max = view.scrollWidth - view.clientWidth, edges = cards.map(c => c.getBoundingClientRect().left);
+      p = max > 0 ? clamp(view.scrollLeft / max) : 0;
+      pad = parseFloat(getComputedStyle(track).paddingLeft) || 0; cardW = cards[0].offsetWidth || 1;
+      at = k => edges[k];
+    }
+    /* arriving from below: 0 as the head of the cards enters the window, 1 well before the row is in its place */
+    const up = clamp((vh * .94 - view.getBoundingClientRect().top) / (vh * .5));
+    cards.forEach((c, k) => c.style.setProperty('--p', (reduce ? 1 : Math.min(up, clamp((vw - pad - at(k)) / cardW))).toFixed(3)));
+    /* phones and tablets: --fi (which shows the orange mark) is 1 on the value card standing at the row's start, where a
+       swipe or an arrow stops, and falls to 0 one card away (8 Dec: it sat on the next card, at the edge of the screen) */
+    if (mode === 'swipe') {
+      const start = view.getBoundingClientRect().left + pad, gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+      cards.forEach((c, k) => c.style.setProperty('--fi', clamp(1 - Math.abs(at(k) - start) / (cardW + gap)).toFixed(3)));
+      return;
+    }
+    /* one at a time (desktop, 4 Dec): --fi is 1 on the value being read and 0 on the others. Between two places the focus
+       moves quickly and near each it rests, so a column is fully open for most of its step. */
+    const F0 = p * (cards.length - 1), Fr = F0 - Math.floor(F0), F = Math.floor(F0) + (Fr < .5 ? 4 * Fr * Fr * Fr : 1 - Math.pow(-2 * Fr + 2, 3) / 2);
+    const fi = cards.map((c, k) => +clamp(1 - Math.abs(k - F)).toFixed(3));
+    cards.forEach((c, k) => c.style.setProperty('--fi', fi[k].toFixed(3)));
+    /* where each column stands and how wide it is: what the row's own layout gave (the title panel, then the columns, 10 parts
+       for the open one to 1 for a slim one, the gap between all), set as a move and a width so that nothing is pushed */
+    const g = parseFloat(getComputedStyle(track).columnGap) || 0, hw = head ? head.offsetWidth : 0;
+    const free = Math.max(0, track.clientWidth - hw - cards.length * g), parts = fi.reduce((s, f) => s + 1 + 9 * f, 0);
+    const dpr = window.devicePixelRatio || 1, snap = v => Math.round(v * dpr) / dpr, sw = free / parts;      /* edges on whole screen pixels */
+    track.style.setProperty('--sw', snap(sw) + 'px');
+    let x = hw + g;
+    cards.forEach((c, k) => {
+      const w = free * (1 + 9 * fi[k]) / parts, l = snap(x), r = snap(x + w);
+      c.style.setProperty('--cx', l + 'px'); c.style.setProperty('--cw', (r - l) + 'px'); c.style.setProperty('--vx', snap((r - l - snap(sw)) / 2) + 'px');
+      x += w + g;
+    });
+  };
+  /* if this ever fails, the cards go back to the plain grid: no reader is left with a row that does not move */
+  const safe = () => { try { step(); } catch (e) { clear(); sec.classList.remove('v2-go'); throw e; } };
+  safe(); frame.push(safe);
+}
+
+function setupAbout(root, off, reduce, page) {
+  const $ = (s, el) => (el || root).querySelector(s), $$ = (s, el) => Array.from((el || root).querySelectorAll(s));
+  const { frame, when } = clock(off);
+  if (!reduce) { root.classList.add('v2-anim'); off.push(() => root.classList.remove('v2-anim')); }
+
+  /* ---- the page turns dark as the block arrives, and light again as it leaves ----
+     While the block's first screen rises into the window, the white around it fades to the block's dark; the same in reverse at
+     its foot. The block and the sections above and below share the colour at every moment, so there is never an edge. */
+  const mix = (a, b, t) => 'rgb(' + a.map((v, i) => Math.round(v + (b[i] - v) * t)).join(',') + ')';
+  /* the dot panel's ink, from a dark ember to amber (BJ 4 Dec: "more gradienty with different tones of orange") */
+  const EMBER = ['#1e120b', '#6e2810', '#b5390e', '#e8741f', '#ffb45e'];
+  let night = -1;
+  const last = root.querySelector('.v2-hist') || root.querySelector('.v2-values') || root.lastElementChild;      /* the block's last section: the History (6 Dec), so the dark runs on through it */
+  const dusk = () => {
+    const r = root.getBoundingClientRect(), vh = window.innerHeight;
+    /* turning light again starts when the block's end is 95% down the window; where the last section is shorter than the
+       window, not before that section starts to leave through the top */
+    const from = clamp(last.offsetHeight / vh - .05, .45, .95), to = Math.max(.08, from - .57);
+    const d = Math.round(Math.min(smooth(.92 * vh, .2 * vh, r.top), 1 - smooth(from * vh, to * vh, r.bottom)) * 500) / 500;
+    if (d === night) return;
+    night = d; page.style.setProperty('--v2-bg', mix([255, 255, 255], [11, 11, 12], d)); page.style.setProperty('--v2-bgv', mix([255, 255, 255], [11, 11, 12], d));     /* one black for the whole block (BJ 4 Dec) */ page.style.setProperty('--v2-night', d);
+  };
+  dusk(); frame.push(dusk);
+  off.push(() => ['--v2-bg', '--v2-bgv', '--v2-night'].forEach(k => page.style.removeProperty(k)));
+
+  /* ---- Mission to Policy: each statement draws in once as it comes into the window (never played backwards); the panel
+     beside them takes the movement of the statement being read ---- */
+  const sts = $$('.v2-st'), rail = $('.v2-a-rail');
+  const field = window.V2Dots ? new window.V2Dots.Field($('canvas[data-v2-dots]'), 'plane', EMBER) : null;
+  /* the statement titles: every letter in its own span, numbered, so they can run through orange one after another (v2.css) */
+  $$('.v2-hd-j').forEach(h => { if (h.querySelector('.v2-ch')) return; chars(h).forEach((s, k, all) => { s.className = 'v2-ch'; s.style.setProperty('--k', k); s.style.setProperty('--t', all.length > 1 ? (k / (all.length - 1)).toFixed(3) : '0'); }); });
+  if (field) off.push(() => field.destroy());
+  /* TRY-OUT, only at ?st=b: the card of option B on the options page, with the statements chosen by hand (BJ, 7 Dec;
+     v2.css). Nothing follows the scroll and nothing plays by itself. The top row and the four-part line are made here from
+     the statements; a statement that is chosen is reset and draws in again, forward. */
+  const tryB = window.__v2card === true || /[?&]st=b\b/.test(window.location.search), secA = $('.v2-a');      /* the card version: always on the site (the bundle sets __v2card); ?st=b in the preview */
+  let bAt = -1, bTo = -1, bTimer = 0, bEn = null, bGl = null, bNo = null, bParts = [];
+  /* Phones and tablets (BJ 8 Dec, his pick of three options): one card, one statement at a time, chosen with the desktop's
+     named line at the top of the card; each statement has its own dots in the desktop's framed panel, which draw only while in
+     the window. The card is as tall as the statement chosen (no empty space); the page below moves when another is chosen. */
+  const narrowB = window.matchMedia('(max-width:991.98px)');
+  const stFields = tryB && window.V2Dots ? $$('canvas[data-v2-st-dots]').map((c, k) => { const f = new window.V2Dots.Field(c, 'plane', EMBER); f.go(k, true); return f; }) : [];
+  off.push(() => stFields.forEach(f => f.destroy()));
+  /* the drawings' sharpness follows the device (budget, above): one watch for the desktop panel, one for the phones' panels */
+  const STEPS = [[2, 30], [1.5, 30], [1, 30], [1, 20], [1, 15]], use = f => s => { f.setCap(s[0]); f.setRate(s[1]); };
+  const tickD = budget(STEPS, s => { if (field) use(field)(s); }), tickP = budget(STEPS, s => stFields.forEach(f => use(f)(s)));
+  window.__v2q = () => ({ panel: field ? [field.cap, field.rate] : null, phone: stFields.length ? [stFields[0].cap, stFields[0].rate] : null });      /* for the tests */
+  const OUT = 460;                                  /* ms: how long the statement on show takes to leave (v2.css v2leave) */
+  /* the statement on show leaves, then the chosen one comes: the swap itself */
+  const swapB = () => {
+    bTimer = 0; const k = bTo;
+    if (bAt >= 0) sts[bAt].classList.remove('v2-cur', 'v2-on', 'v2-out');
+    const st = sts[k]; st.classList.remove('v2-on', 'v2-out'); st.classList.add('v2-cur'); void st.offsetWidth; st.classList.add('v2-on'); bAt = k;
+    if (stFields[k] && stFields[k].restart) stFields[k].restart();      /* phones: its lines come in from nothing */
+    bEn.textContent = st.getAttribute('data-en'); bGl.textContent = (st.querySelector('.v2-rowhead .v2-jp') || {}).textContent || ''; bNo.innerHTML = '<span class="v2-n">0' + (k + 1) + '</span>';
+  };
+  /* choose statement k. The word in the line answers at once; a choice made while one is leaving simply becomes the next. */
+  const showB = k => {
+    k = (k + sts.length) % sts.length;
+    if (k === (bTimer ? bTo : bAt)) return;
+    bTo = k; bParts.forEach((b, j) => b.setAttribute('aria-pressed', j === k ? 'true' : 'false'));
+    if (bAt < 0 || reduce) { if (bTimer) { window.clearTimeout(bTimer); } swapB(); return; }
+    if (!bTimer) { sts[bAt].classList.add('v2-out'); if (stFields[bAt] && stFields[bAt].fadeOut) stFields[bAt].fadeOut(); bTimer = window.setTimeout(swapB, OUT); }
+  };
+  if (tryB) {
+    root.classList.add('v2-b');
+    const col = secA.querySelector('.v2-a-text'), el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html) e.innerHTML = html; return e; };
+    const top = el('div', 'v2-btop', '<span class="v2-bgl hero-caption"></span><span class="v2-bno"><button type="button" class="v2-barrow v2-bprev" data-go="-1" aria-label="Previous statement"><span class="v2-bcaret">' + CARET + CARET + '</span></button><b class="hero-caption"></b><button type="button" class="v2-barrow" data-go="1" aria-label="Next statement"><span class="v2-bcaret">' + CARET + CARET + '</span></button></span><span class="v2-ben hero-caption"></span>');
+    const prog = el('div', 'v2-bprog'); prog.setAttribute('role', 'group'); prog.setAttribute('aria-label', 'Statement');
+    sts.forEach(st => { const b = el('button'); b.type = 'button'; b.textContent = st.getAttribute('data-en'); b.setAttribute('aria-pressed', 'false'); prog.appendChild(b); bParts.push(b); });
+    col.insertBefore(top, col.firstChild); col.appendChild(prog);
+    /* phones and tablets: every statement's caption row is as tall as the tallest of the four, so nothing below it moves when
+       another statement is chosen (the label may take two lines on a narrow phone); the number stays in the middle (v2.css) */
+    const fixCaps = () => {
+      col.style.removeProperty('--caph');
+      if (!narrowB.matches) return;
+      let h = 0;
+      sts.forEach(st => {
+        const hide = !st.classList.contains('v2-cur'), s = st.style;
+        if (hide) { s.display = 'block'; s.visibility = 'hidden'; s.position = 'absolute'; s.left = '0'; s.right = '0'; }
+        h = Math.max(h, st.querySelector('.v2-rowhead').offsetHeight);
+        if (hide) { s.display = s.visibility = s.position = s.left = s.right = ''; }
+      });
+      col.style.setProperty('--caph', h + 'px');
+    };
+    fixCaps(); window.addEventListener('resize', fixCaps); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fixCaps);
+    off.push(() => { window.removeEventListener('resize', fixCaps); col.style.removeProperty('--caph'); });
+    /* the lights behind the whole dark block (v2.css .v2-amb): one small canvas, a few lines of shader. Two soft masses at
+       fixed places; a slow field of noise bends them (so they flow and have no outline) and each rides up and down. Drawn
+       at a sixth of the window's size, every second frame, only on a desktop and only while the block is in the window. */
+    const amb = el('div', 'v2-amb', '<canvas></canvas>'); amb.setAttribute('aria-hidden', 'true'); root.insertBefore(amb, root.firstChild);
+    const cv = amb.firstChild, narrowL = window.matchMedia('(max-width:991.98px)');
+    const FS = `
+#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
+uniform float uT; uniform vec2 uR;
+float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+float noise(vec2 p){ vec2 i = floor(p), f = fract(p), u = f * f * (3. - 2. * f); return mix(mix(hash(i), hash(i + vec2(1., 0.)), u.x), mix(hash(i + vec2(0., 1.)), hash(i + vec2(1., 1.)), u.x), u.y); }
+float fbm(vec2 p){ float a = .5, s = 0.; for (int i = 0; i < 3; i++) { s += a * noise(p); p = p * 2.03 + vec2(17.3, 9.1); a *= .5; } return s / .875; }
+void main(){
+  vec2 uv = gl_FragCoord.xy / uR; float asp = uR.x / uR.y; vec2 p = vec2(uv.x * asp, uv.y); float t = uT;
+  /* the flow: two slow fields of noise push every point aside */
+  vec2 w = vec2(fbm(p * 1.25 + vec2(t * .045, -t * .03)), fbm(p * 1.25 + vec2(-t * .035, t * .04) + 5.2)) - .5;
+  vec2 q = p + w * .62;
+  /* the two masses: places as shares of the window (y from the foot), each riding up and down and a little sideways */
+  vec2 c1 = vec2((.84 + .035 * sin(t * .11)) * asp, .53 + .085 * sin(t * .16 + 1.));
+  vec2 c2 = vec2((.07 + .045 * sin(t * .09 + 2.)) * asp, .28 + .075 * sin(t * .13));
+  float m1 = smoothstep(1., 0., length((q - c1) / vec2(.36 * asp, .34))); m1 *= m1 * (.6 + .8 * fbm(q * 2.1 + vec2(0., t * .03)));
+  float m2 = smoothstep(1., 0., length((q - c2) / vec2(.30 * asp, .27))); m2 *= m2 * (.6 + .8 * fbm(q * 2.4 + vec2(t * .025, 3.)));
+  float I = .14 * m1 + .105 * m2;
+  I *= 1. - smoothstep(.80, .92, uv.y);                                   /* clear of the label rows at the top of the window */
+  I += (hash(gl_FragCoord.xy + fract(t) * 61.) - .5) / 255.;              /* a grain finer than one step of grey, against bands */
+  I = max(I, 0.);
+  gl_FragColor = vec4(vec3(.49, .49, .525) * I, I);
+}`;
+    let gl = null, glTried = false, uT = null, uR = null, ambT = 0, ambN = 0, ambDrawn = false;
+    const initLights = () => {
+      glTried = true;
+      try {
+        const g = cv.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false, powerPreference: 'low-power' });
+        if (!g) throw new Error('no WebGL');
+        const sh = (type, src) => { const o = g.createShader(type); g.shaderSource(o, src); g.compileShader(o); if (!g.getShaderParameter(o, g.COMPILE_STATUS)) throw new Error(g.getShaderInfoLog(o)); return o; };
+        const pr = g.createProgram(); g.attachShader(pr, sh(g.VERTEX_SHADER, 'attribute vec2 a; void main(){ gl_Position = vec4(a, 0., 1.); }')); g.attachShader(pr, sh(g.FRAGMENT_SHADER, FS)); g.linkProgram(pr);
+        if (!g.getProgramParameter(pr, g.LINK_STATUS)) throw new Error(g.getProgramInfoLog(pr));
+        g.useProgram(pr); const buf = g.createBuffer(); g.bindBuffer(g.ARRAY_BUFFER, buf); g.bufferData(g.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), g.STATIC_DRAW);
+        const loc = g.getAttribLocation(pr, 'a'); g.enableVertexAttribArray(loc); g.vertexAttribPointer(loc, 2, g.FLOAT, false, 0, 0);
+        uT = g.getUniformLocation(pr, 'uT'); uR = g.getUniformLocation(pr, 'uR'); gl = g;
+      } catch (e) { amb.classList.add('is-css'); if (window.console) console.warn('About Us: the background lights are still (no WebGL).', e); }
+    };
+    frame.push(dt => {
+      if (narrowL.matches) return;
+      const r = root.getBoundingClientRect();
+      if (r.bottom <= 0 || r.top >= window.innerHeight) return;
+      if (!glTried) initLights();
+      if (!gl) return;
+      if (reduce) { if (ambDrawn) return; } else { ambT += dt; if (ambN++ & 1) return; }
+      const w = Math.max(2, Math.round(amb.clientWidth / 6)), h = Math.max(2, Math.round(amb.clientHeight / 6));
+      if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; gl.viewport(0, 0, w, h); ambDrawn = false; }
+      gl.uniform1f(uT, ambT + 40); gl.uniform2f(uR, w, h); gl.drawArrays(gl.TRIANGLES, 0, 3); ambDrawn = true;
+    });
+    window.__v2amb = () => ({ gl: !!gl, t: +ambT.toFixed(1), size: [cv.width, cv.height] });
+    off.push(() => { if (gl) { const x = gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); gl = null; } amb.remove(); });
+    bEn = top.querySelector('.v2-ben'); bGl = top.querySelector('.v2-bgl'); bNo = top.querySelector('.v2-bno b');
+    const onClick = e => { const b = e.target.closest && e.target.closest('button'); if (!b || !col.contains(b)) return; if (b.hasAttribute('data-go')) showB(Math.max(0, bTimer ? bTo : bAt) + +b.getAttribute('data-go')); else if (bParts.indexOf(b) >= 0) showB(bParts.indexOf(b)); };
+    const size = () => secA.style.setProperty('--bu', Math.min(document.documentElement.clientWidth / 1512, window.innerHeight / 900).toFixed(4));
+    col.addEventListener('click', onClick); window.addEventListener('resize', size); size();
+    off.push(() => { if (bTimer) window.clearTimeout(bTimer); col.removeEventListener('click', onClick); window.removeEventListener('resize', size); top.remove(); prog.remove(); root.classList.remove('v2-b'); secA.style.removeProperty('--bu'); sts.forEach(st => st.classList.remove('v2-cur')); });
+    window.__v2b = () => ({ at: bAt, to: bTo, leaving: !!bTimer });
+  }
+  let cur = -1;
+  frame.push(dt => {
+    const vh = window.innerHeight; let i = 0;
+    if (tryB && narrowB.matches) {                 /* phones: one statement at a time (BJ's pick, 8 Dec), drawn in again when chosen */
+      if (bAt < 0 && secA.getBoundingClientRect().top < vh * .82) showB(0);
+      const f = stFields[bAt], pr = f && f.c.getBoundingClientRect();
+      if (f && pr.width && pr.bottom > 0 && pr.top < vh) { f.frame(reduce ? 0 : dt); if (!reduce) tickP(dt); }
+      return;
+    }
+    if (tryB) { if (bAt < 0 && secA.getBoundingClientRect().top < vh * .82) showB(0); i = Math.max(0, bTimer ? bTo : bAt); }      /* the dots start towards the chosen statement at once */
+    else sts.forEach((s, k) => { const t = s.getBoundingClientRect().top; if (t < vh * .5) i = k; if (t < vh * .82 && !s.classList.contains('v2-on')) s.classList.add('v2-on'); });
+    if (i !== cur) { const first = cur < 0; cur = i; if (field) field.go(i, first); rail.setAttribute('data-v2-at', sts[i].getAttribute('data-en')); }      /* which statement the dots show (no caption since 4 Dec; the test reads it) */
+    const r = rail.getBoundingClientRect();
+    if (field && r.bottom > 0 && r.top < vh && getComputedStyle(rail).display !== 'none') { field.frame(reduce ? 0 : dt); if (!reduce) tickD(dt); }
+  });
+
+  /* ---- the eight Values: one row that travels sideways (see setupValues). Its length differs from the plain grid the page
+     starts with, so the site's own scroll effects are told to measure again. ---- */
+  const refresh = () => { if (window.ScrollTrigger) window.ScrollTrigger.refresh(); if (window.lenis && window.lenis.resize) window.lenis.resize(); };
+  setupValues(root, frame, reduce, off, refresh);
+  /* ---- the History: the rock, read from its summit down, newest year first (hist-page.js; BJ 6 Dec). Without that script
+     the years stay a plain list. ---- */
+  const hist = $('.v2-hist');
+  if (hist && window.V2Hist) { window.__v2hist = window.V2Hist.setup(hist, { frame, off, reduce, refresh }) || null; off.push(() => { window.__v2hist = null; }); }
+  rolls(root, when, reduce);
+
+}
+
+/* The cards' videos, for slow connections and small phones (BJ 8 Dec). The page asks for none of them while it opens
+   (preload none; every video shows a still of its first frame), and every card has two copies, one shown on the desktop and
+   one on phones. Here only the copy the page shows is touched: near the window it is told its size (desktop, so a hover
+   starts at once) or starts loading (phones); a phone copy plays while at least a quarter of it is in view and stops when it
+   leaves. With Data Saver on, a 2G connection, or "reduce motion", the phone copies keep their stills; a hover on the desktop
+   still plays (the reader asked for it). */
+function cardVideos(page, off, reduce) {
+  const vids = Array.from(page.querySelectorAll('video.project-video, video.project-video-m'));
+  if (!vids.length || !('IntersectionObserver' in window)) return;
+  const net = navigator.connection || {}, lite = !!net.saveData || /(^|-)2g$/.test(net.effectiveType || '');
+  const shown = v => v.getClientRects().length > 0 && getComputedStyle(v).visibility !== 'hidden';
+  const own = v => v.hasAttribute('data-v2-play');                    /* the phone copy, which plays by itself */
+  const near = new IntersectionObserver(es => es.forEach(e => {
+    const v = e.target;
+    if (!e.isIntersecting || !shown(v)) return;
+    if (own(v)) { if (!lite && !reduce && v.preload !== 'auto') v.preload = 'auto'; }
+    else if (v.preload === 'none') v.preload = 'metadata';
+  }), { rootMargin: '600px 0px' });
+  const seen = new IntersectionObserver(es => es.forEach(e => {
+    const v = e.target;
+    if (e.isIntersecting && e.intersectionRatio >= .25 && shown(v) && !lite && !reduce) { const go = v.play(); if (go && go.catch) go.catch(() => {}); }
+    else if (!v.paused) v.pause();
+  }), { threshold: [0, .25, .5] });
+  vids.forEach(v => { near.observe(v); if (own(v)) seen.observe(v); });
+  off.push(() => { near.disconnect(); seen.disconnect(); });
+}
+/* Sharpness that suits the device (BJ 8 Dec: "perform well for ... low tier phones ... without sacrificing too much on the
+   quality"). While a drawing is on screen, if its frames come slower than about 42 a second for 1.5 s together (after a
+   first second of grace, and each step after a step), it is drawn with fewer pixels, one step at a time down the list (2x,
+   1.5x, 1x the page's pixels) and, only on a device that still cannot keep up (one without working graphics acceleration),
+   fewer times a second; never back up. A device that keeps up never steps down and sees it exactly as designed.
+   steps: the settings to step through; apply(s): use setting s. Returns tick(), called with each drawn frame. */
+function budget(steps, apply) {
+  let i = 0, t = 0, n = 0, sum = 0, grace = 1, last = 0;
+  apply(steps[0]);
+  return () => {                                   /* timed on the clock, not the page's capped frame time */
+    const now = performance.now(), dt = (now - last) / 1000; last = now;
+    if (i >= steps.length - 1 || dt > .5) return;  /* a pause (off screen, another tab) is not a slow frame */
+    if (grace > 0) { grace -= dt; return; }
+    sum += Math.min(dt, .1); n++; t += dt;
+    if (t < 1.5) return;
+    const slow = sum / n > 1 / 42; t = 0; n = 0; sum = 0;
+    if (slow) { i++; apply(steps[i]); grace = 1; }
+  };
+}
+function setupBiz(root, off, reduce, page) {
+  const { frame, when } = clock(off);
+  rolls(root, when, reduce);
+  /* The cards are the page's own: the site's script opens them on hover and starts their videos on the desktop. */
+  cardVideos(page, off, reduce);
+
+  /* Projects and Initiatives: each section stays at the top of the window while the next one slides over it; the covered
+     one fades a little and moves back a little. A section taller than the window stays once its foot is in view. */
+  const wrap = page.querySelector('.projects-wrapper');
+  if (!wrap) return;
+  const secs = Array.from(wrap.children).filter(e => e.classList.contains('initiatives-section'));
+  if (secs.length < 2) return;
+  const tops = secs.map(() => 0);
+  const fit = () => { const vh = window.innerHeight; secs.forEach((s, i) => { tops[i] = Math.min(0, vh - s.offsetHeight); s.style.top = tops[i] + 'px'; }); };
+  wrap.classList.add('v2-stack'); fit();
+  window.addEventListener('resize', fit);
+  off.push(() => { window.removeEventListener('resize', fit); wrap.classList.remove('v2-stack'); secs.forEach(s => { s.style.removeProperty('--v2-cover'); s.style.top = ''; s.style.visibility = ''; }); });
+  const was = secs.map(() => -1);
+  frame.push(() => {
+    const r = wrap.getBoundingClientRect(), vh = window.innerHeight;
+    if (r.bottom < -vh || r.top > 2 * vh) return;
+    for (let i = 0; i < secs.length; i++) {
+      const s = secs[i], next = secs[i + 1], h = s.offsetHeight;
+      const p = next && h && !reduce ? clamp((tops[i] + h - next.getBoundingClientRect().top) / h) : 0, c = Math.round(p * 1000) / 1000;
+      if (c === was[i]) continue;
+      was[i] = c; s.style.setProperty('--v2-cover', c); s.style.visibility = c >= 1 ? 'hidden' : '';      /* fully covered: nothing left to draw */
+    }
+  });
+}
+
+/* =====================================================================
+   Part 3. Starting, and starting again after a page change
+   ===================================================================== */
+/* About Us is dark (BJ chose it on 2 Dec); Business keeps the site's white, the look its cards are made for.
+   For a quick comparison a look can still be forced from the address: ?skin=white or ?skin=dark. */
+function skinFor(kind) { const q = /[?&]skin=(white|dark)/.exec(window.location.search); return q ? q[1] : (kind === 'about' ? 'dark' : 'white'); }
+
+function start() {
+  const root = document.querySelector('[data-v2]');
+  if (!root) { videosOnly(); return; }
+  if (root._v2 || !window.gsap) return;
+  root._v2 = true;
+  const off = [], reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches, kind = root.getAttribute('data-v2');
+  const page = root.closest('[data-barba="container"]') || root.closest('.page-wrapper') || document.body;
+  let undo = () => {};
+  if (kind === 'about') {
+    /* the earlier sections this block stands in for (Vision and Mission, Brand Values, Brand Direction), only those before History */
+    const history = page.querySelector('.section.history');
+    const olds = Array.from(page.querySelectorAll('section.shortened')).filter(s => !root.contains(s) && (!history || (s.compareDocumentPosition(history) & 4)));
+    if (history && root.querySelector('.v2-hist')) olds.push(history);      /* the block now carries its own History (BJ 6 Dec: "replace the current history section") */
+    olds.forEach(s => s.classList.add('v2-old')); page.classList.add('v2-live');
+    const anchor = olds.find(s => s.id === 'Scroll-down');
+    if (anchor && !root.id) { anchor.removeAttribute('id'); root.id = 'Scroll-down'; }
+    undo = () => { page.classList.remove('v2-live'); olds.forEach(s => s.classList.remove('v2-old')); if (anchor && root.id === 'Scroll-down') { root.removeAttribute('id'); anchor.id = 'Scroll-down'; } };
+  } else {
+    /* Business: the card grids and headings this block stands in for carry data-v2-old (set in Webflow; in the preview by serve.py) */
+    page.classList.add('v2-live');
+    undo = () => page.classList.remove('v2-live');
+  }
+  root.setAttribute('data-skin', skinFor(kind));
+  live = { off, undo };
+  try { (kind === 'about' ? setupAbout : setupBiz)(root, off, reduce, page); }
+  catch (e) { stop(true); if (window.console) console.error('v2: could not start.', e); }
+  if (window.ScrollTrigger) window.ScrollTrigger.refresh(true);
+  if (window.lenis && window.lenis.resize) window.lenis.resize();
+}
+/* A page without the new sections (the English pages, until their text is written) can still hold the site's own card
+   videos with the lighter tags set in Webflow (nothing fetched at first, no autoplay): they load and play the same way. */
+function videosOnly() {
+  const page = document.querySelector('[data-barba="container"]') || document.body;
+  if (live || page._v2v || !page.querySelector('video[data-v2-play]')) return;
+  page._v2v = true;
+  const off = [];
+  cardVideos(page, off, window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  live = { off, undo: () => {} };
+}
+function stop(back) {
+  if (!live) return;
+  const was = live; live = null;
+  was.off.reverse().forEach(f => { try { f(); } catch (e) {} });
+  if (back === true) was.undo();
+}
+/* on the site the bundle passes the start through __v2gate, which waits until the sections' styles have loaded */
+const go = () => (window.__v2gate ? window.__v2gate(start) : start());
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+if (window.barba && window.barba.hooks) { window.barba.hooks.afterLeave(() => stop(false)); window.barba.hooks.after(() => go()); }
+window.__v2 = { start, stop };
+})();

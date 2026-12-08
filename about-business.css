@@ -1,0 +1,583 @@
+/* TAIMATSU corporate site: styles of the About Us and Business sections. Built 2026-12-08 23:09 (build-webflow.py). */
+@import url("https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@900&display=swap");
+
+/* ---- v2.css ---- */
+/* v2 mockups, 2 and 3 Dec 2026. About Us: Mission to Policy as a page with a dot panel beside it, the eight Values. Business: three numbered sections. Two looks: data-skin="dark" for About Us (BJ chose it on 2 Dec)
+   and data-skin="white", the site's own colours, for Business. Numbered labels and thin lines are the structure of both pages. */
+/* oranges around the brand orange (BJ 4 Dec: "more gradienty with different tones of orange"): deep, brand, light */
+.v2{--o-deep:#b5390e;--o:#e8741f;--o-light:#ffb45e;--pad:1.875rem;--gap:1.25rem;--bg:#fff;--ink:#000;--soft:#767676;--body:#1c1c1c;--line:#d9d9d9;--card:#f4f4f4;--panel:#fff;--pline:#d4d4d4;--col:rgba(0,0,0,.04);
+  position:relative;background:var(--bg);color:var(--ink);font-family:Inter,sans-serif;font-size:1rem;line-height:1.5;letter-spacing:0;text-align:left;-webkit-font-smoothing:antialiased;overflow-anchor:none}
+.v2[data-skin=dark]{--dim:rgba(255,255,255,.2);--bg:#0b0b0c;--ink:#fff;--soft:rgba(255,255,255,.58);--body:rgba(255,255,255,.84);--line:rgba(255,255,255,.2);--card:#1d1d20;--panel:#000;--pline:rgba(255,255,255,.3);--col:rgba(255,255,255,.055)}
+.v2,.v2 :where(*){box-sizing:border-box}
+/* the page's own cards inside the block keep the site's styles: the resets below leave them alone */
+.v2 :where(h2,h3,p,ol,li,section,header,article,a):where(:not(.v2-cardwrap *,.heading-small,.section-title-text,.paragraph,.paragraph-large,.service-title,.hero-caption,.rich-text-blog)){margin:0;padding:0;font:inherit;letter-spacing:inherit;color:inherit;text-transform:none;list-style:none;text-decoration:none}
+.v2 :where(img,video,canvas):where(:not(.v2-cardwrap *)){display:block;max-width:none}
+.v2>:where(section,div){position:relative;z-index:1}
+.v2-jp{font-family:"Zen Kaku Gothic New",sans-serif;letter-spacing:.02em}
+.v2-roll{display:block;overflow:hidden;perspective:1000px}
+.v2-roll>span{display:block;transform-origin:50% 0;will-change:transform;backface-visibility:hidden}
+.v2-live .v2-old,.v2-live [data-v2-old]{display:none!important}
+.v2-live>.section-top.background-white.big-margin{padding-bottom:7rem}
+/* Business: faint lines behind the sections that run down both sides of each of the three cards (BJ 8 Dec: the grid is not
+   the brand's, but lines that line up with the cards' sides are fine). Same three columns and gap as the cards. */
+.v2-cols{position:absolute;z-index:0;top:0;bottom:0;left:var(--pad);right:var(--pad);pointer-events:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:2rem}
+.v2-cols>i{border-left:1px solid var(--col);border-right:1px solid var(--col)}
+/* the lines come in out of the white and go back into it: a long eased fade at the top and the foot (BJ 8 Dec: "not just
+   like a sudden appearance") */
+/* Each part of the page has its own set of lines (the intro, then each section under its label row), and each comes in out
+   of the white over a long eased fade instead of starting at once (BJ 8 Dec: "not just like a sudden appearance"; and again
+   for the lines under the label rows). They go out the same way at the foot of the last section. */
+.v2-introwrap,.v2-sec{position:relative}
+.v2-cols{z-index:-1;--fi:12rem;--fo:0rem;-webkit-mask-image:var(--fm);mask-image:var(--fm);
+  --fm:linear-gradient(to bottom,transparent 0,rgb(0 0 0/.06) calc(var(--fi) * .15),rgb(0 0 0/.22) calc(var(--fi) * .3),rgb(0 0 0/.45) calc(var(--fi) * .45),rgb(0 0 0/.68) calc(var(--fi) * .6),rgb(0 0 0/.86) calc(var(--fi) * .75),rgb(0 0 0/.97) calc(var(--fi) * .9),#000 var(--fi),#000 calc(100% - var(--fo)),rgb(0 0 0/.97) calc(100% - var(--fo) * .9),rgb(0 0 0/.86) calc(100% - var(--fo) * .75),rgb(0 0 0/.68) calc(100% - var(--fo) * .6),rgb(0 0 0/.45) calc(100% - var(--fo) * .45),rgb(0 0 0/.22) calc(100% - var(--fo) * .3),rgb(0 0 0/.06) calc(100% - var(--fo) * .15),transparent 100%)}
+/* in a section the lines start under its label row and come in over the section name */
+.v2-sec>.v2-cols{top:3.875rem;--fi:9rem}
+.v2-sec:last-of-type>.v2-cols{--fo:12rem}
+/* no numbers on the cards: only the sections are numbered, as on the other pages (BJ 8 Dec, option B) */
+.v2-biz .v2-cardwrap .project_number-container{display:none}
+@media (max-width:767px){.v2-cols{display:none}}
+
+/* the label row of a section: number, Japanese label, English label, between two thin lines. It stays at the top of the window while its section is read. */
+.v2-rowhead{position:sticky;top:0;z-index:6;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);align-items:center;height:3.5rem;margin:0 var(--pad);border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg);font-size:.875rem;line-height:1}
+.v2-rl{grid-column:1/9;display:flex;align-items:center;gap:.9rem}
+.v2-rl b{font-variant-numeric:tabular-nums}
+.v2-rl i{width:1px;height:.9em;background:var(--line)}
+.v2-re{grid-column:9/13}
+/* About Us: the caption row from under the site's page headings ("Tokyo, Japan / (©2026) / Scroll Down"; BJ chose it on
+   4 Dec, option C of the small details, the others are in archive/details-options-2026-12-04): the label, the number in
+   brackets and the English word across, bold Zen Kaku, no lines. The Business page keeps its numbered rows. */
+/* the caption type is the site's own hero-caption (BJ 8 Dec: the site's classes); the row sets only its layout */
+.v2-about .v2-rowhead{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);column-gap:0;height:3.8rem;border:0;line-height:1.2}
+.v2-about .v2-rl{display:contents}
+.v2-about .v2-rl>i{display:none}
+.v2-about .v2-rl .v2-jp{grid-column:1;grid-row:1}
+.v2-about .v2-rl b{grid-column:2;grid-row:1}
+.v2-about .v2-rl b::before{content:"("}.v2-about .v2-rl b::after{content:")"}
+.v2-about .v2-re{grid-column:3;grid-row:1;justify-self:end}
+
+
+/* ---- About Us ---- */
+/* The page turns dark as this block arrives and light again as it leaves (BJ 2 Dec: no hard edge into the dark). The script mixes
+   the colours while the block's first and last screens cross the window and gives them to the page: --v2-bg and --v2-bgv are the
+   background of the block and of the Values, one and the same black (BJ 4 Dec: the Values were a darker black than the rest). The sections above and below take the same colour. */
+.v2-about{padding-bottom:0}
+.v2-about[data-skin=dark]{--bg:var(--v2-bg,#0b0b0c)}
+.v2-live>.section-top{background-color:var(--v2-bg,#fff)}
+/* the section after the block takes the fading colour: the News, now that the block carries its own History (6 Dec) */
+.v2-live>.section.history,.v2-live>.section.history>.white-background,.v2-live>.section.history+.section{background-color:var(--v2-bgv,#fff)}
+
+/* Mission to Policy reads like a page (BJ 3 Dec: option A, with the two-column text of B and C). The text scrolls on the left;
+   the dot panel stays on the right and takes each statement's movement. Animations only run once the script has started
+   (class v2-anim), so without it everything is simply shown. */
+.v2-a{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:2.5rem;padding:0 var(--pad)}
+.v2-a-text{min-width:0}
+.v2-st .v2-rowhead{margin:0}
+.v2-st-body{padding:6.5rem 0 10rem}
+.v2-hd{position:relative}
+.v2-hd-w{position:absolute;left:0;top:50%;transform:translateY(-50%);overflow:hidden;perspective:1000px;font:800 clamp(3.25rem,6.6vw,7rem)/.97 Monasans,Arial,sans-serif;text-transform:uppercase;white-space:nowrap;pointer-events:none}
+/* the site's service-title vision-and-mission is orange and centred: here it keeps the block's own colour and stands left, on every version of the page */
+.v2-hd-j.service-title{white-space:nowrap;text-align:left;margin:0}
+.v2-hd-j>span{display:block;overflow:hidden;perspective:1000px}
+.v2-hd-w>span,.v2-hd-j>span>span{display:block;transform-origin:50% 0;backface-visibility:hidden}
+.v2-anim .v2-hd-w>span,.v2-anim .v2-hd-j>span>span{transform:translateY(100%) rotateX(-90deg)}
+/* The times. BJ, 7 Dec: "the first reveal from the English to Japanese takes a little too long. So if I'm scrolling fast,
+   there's literally just a title and a bunch of empty spaces below". First: the word 1.35s, the Japanese title from 1.28s,
+   the text from 1.55s. A first fix made the change much shorter (word 0.8s) and ran what was left of a reveal up to five
+   times faster once the title was in the upper part of the window, which is where it is in normal reading; BJ: "way too
+   fast ... it changes instantly and it feels like the interaction is 5 times the speed, which is just terrible". So now:
+   the empty space is solved by the text alone, which comes with the word, at once; the change itself is only a little
+   quicker than at first (word 1.15s, title from 1.08s) and always runs at this one pace. */
+.v2-anim .v2-st.v2-on .v2-hd-w>span{animation:v2hdw 1.15s both}
+.v2-anim .v2-st.v2-on .v2-hd-j>span>span{animation:v2roll .95s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(1.08s + var(--i,0) * .1s)}
+/* The statement titles are a white outline, hollow, like the numbers of the Values (BJ, 6 Dec, from three looks on a switch:
+   "I'd like to go with the outline version"; white and "outline, then fills" are in archive/titles-options-2026-12-06; the
+   orange titles of 4 Dec in archive/history-standalone-2026-12-06/v2.css). Mission, Vision, Philosophy and Policy. Their
+   letters still settle one after another once the title has rolled in: the line goes from faint to full. Only the titles;
+   the text below is left as it is. */
+.v2-hd-j.service-title{color:transparent;-webkit-text-stroke:1px rgb(255 255 255/.85)}
+.v2-anim .v2-hd-j .v2-ch{-webkit-text-stroke-color:rgb(255 255 255/.2)}
+.v2-anim .v2-st.v2-on .v2-hd-j .v2-ch{animation:v2line .6s linear both;animation-delay:calc(1.35s + var(--k,0) * .035s)}
+@keyframes v2line{from{-webkit-text-stroke-color:rgb(255 255 255/.2)}to{-webkit-text-stroke-color:rgb(255 255 255/.85)}}
+
+/* ---- the brand's orange: the mark (BJ, 6 Dec). The block had become "a little bit too black and white ... it needs the hint of
+   the orange that we use everywhere, as well as like motifs or some sort of branding elements"; of four ways shown (a lit line,
+   the mark, the shape, the field; archive/orange-options-2026-12-06) he chose the mark: "I actually like B, the mark ... I
+   definitely do not like the other options". The mark is the orange bar of the logo's A (taimatsu_logo_shape.svg on the live
+   site), as a clip polygon.
+   Where it stands: not beside the bracketed numbers in the label rows (in the Values "the mark stays on the number on the
+   cards and it stays on the sticky number on the top, so it could be kind of like redundant and confusing"). Of three places
+   shown (after the title, before the text, after the text; archive/mark-places-2026-12-06) he chose none as built and said:
+   "I think it should be before the title, since for the numbers one in values, it is before the numbers so it only makes
+   sense." So one rule: the mark stands before the thing each section leads with, at its upper left, the same size
+   everywhere: before each statement's title and before the number of the value that is open. In the History it
+   stands before each year (hist.css), not the title: "I don't think the mark should be ahead of the title ... I think it
+   should be the year".
+   One mark per thing being read; none on BRAND VALUES (the open value has it). ---- */
+.v2-mk{display:block;height:1rem;aspect-ratio:.774;background:var(--o);clip-path:polygon(0 100%,48.2% 100%,100% 32.3%,76.6% 0,23.5% 69.3%)}
+/* before a statement's title: in the air above its first line, at the title's left edge; it comes in with the title */
+.v2-hd>.v2-mk{position:absolute;left:0;bottom:100%;margin-bottom:.9rem}
+.v2-anim .v2-hd>.v2-mk{opacity:0;transform:translateY(14px)}
+.v2-anim .v2-st.v2-on .v2-hd>.v2-mk{animation:v2up .9s cubic-bezier(.16,1,.3,1) 1s both}
+/* before a value's number. In the row (one value open at a time) only the open one shows it, coming and going with its text */
+.v2-vc-card{position:relative}
+.v2-about .v2-values .v2-vc-card>.v2-mk{position:absolute;left:1.75rem;top:.45rem;width:auto;margin:0;opacity:clamp(0,calc((var(--fi,1) - .62) * 3.6),1)}
+.v2-tx{margin-top:4rem;columns:2;column-gap:2rem}
+/* statement text: the site's rich-text-blog japanese (16px, the blog article text; BJ 8 Dec: a smaller class than paragraph japanese vw, which made the card scroll), in the block's own text colour */
+.v2-tx p{break-inside:avoid;max-width:none;margin:0 0 1.1em;text-align:left;line-break:strict;word-break:auto-phrase;text-wrap:pretty}      /* lines break between phrases and never leave one or two characters alone; no justify, which stretched the spacing (BJ 8 Dec: "messy") */
+.v2-tx .rich-text-blog.japanese{color:var(--body)}
+/* the text arrives as one block (BJ: body text at once). Its paragraphs are not moved one by one: inside a text in columns,
+   Safari counts a moved paragraph in the block's height, so the block stood 14 to 27px taller until the rise ended and
+   then jumped (found 8 Dec, desktop and phone Safari) */
+.v2-anim .v2-tx{opacity:0;transform:translateY(14px)}
+.v2-anim .v2-st.v2-on .v2-tx{animation:v2up .7s cubic-bezier(.16,1,.3,1) both;animation-delay:.05s}
+@keyframes v2hdw{0%{transform:translateY(100%) rotateX(-90deg);animation-timing-function:cubic-bezier(.16,1,.3,1)}48%{transform:none;animation-timing-function:linear}70%{transform:none;animation-timing-function:cubic-bezier(.7,0,.84,0)}100%{transform:translateY(-100%) rotateX(90deg)}}
+@keyframes v2roll{from{transform:translateY(100%) rotateX(-90deg)}to{transform:none}}
+@keyframes v2up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+/* the dot panel: a plain grey fill behind the dots, no frame and no caption (BJ 4 Dec: the caption dropped, then "Add back
+   the grey background to the animation") */
+.v2-a-rail{position:relative}
+/* the panel turns black together with the page, and its dots come in as it darkens (BJ 4 Dec: the black panel showed
+   before the rest had faded in). --v2-bgv and --v2-night are set by the page fade in v2.js. */
+.v2-pn{position:sticky;top:1.5rem;height:calc(100vh - 3rem);margin:1.5rem 0;background:rgb(255 255 255/.04)}
+.v2-pn canvas{position:absolute;left:5%;top:5%;width:90%;height:90%;display:block;opacity:var(--v2-night,1)}
+
+/* ---- TRY-OUT, only at /about-us?st=b: the card of option B on the options page (/options, 3 Dec), as it was there.
+   BJ, 7 Dec, after a version that stepped with the scroll ("I can immediately scroll through all the sections really fast
+   ... a confusing UX"; Policy's extra scroll "feels janky") and one with a row of words and auto-play ("Still pretty far
+   from what I want"): "B, in the options page, exactly as it is, even with the gradient overlay ... keep the animation on
+   the right the same as it is now, but on the left side just have it like how the options page had it, plus the ability
+   to change and cycle between the mission, vision, philosophy, and policy ... the auto player might be redundant since
+   there's a lot of text".
+   So: one screen, nothing follows the scroll and nothing plays by itself. Left, the grey card with the two soft lights
+   behind it: a top row ( Mission ) / the Japanese label / 01, the title in solid white at the top, the text at the foot in
+   two columns, the thin line under it. New: the line is in four parts, one per statement, and each part chooses its
+   statement; two small arrows beside the number go to the one before and the next, round and round. Right, the dot panel
+   as it is now in a thin frame (since 8 Dec the line of the site's ABOUT TAIMATSU card; below).
+   Sizes are the options page's at 1512 x 900 and scale with the window (--bu, set by v2.js); the text never goes under
+   12.5px, so in a small window the card is taller than the screen instead. The card is as tall as its longest statement:
+   the page never changes length. ---- */
+/* the panel has a plain ground of its own, so the lights behind the block never show through the dots: a grey a little
+   darker than the first one (2% white on the page's colour, was 4%). BJ, 7 Dec: first "it should not appear in the
+   background of the dot animation"; then a pane of frosted glass was tried and dropped ("let's get rid of the glass or kind
+   of background blur ... I don't like it. Let's just keep it a background colors. But I do like the gray that it is
+   currently showing up as. It's a little bit darker than the one before"). */
+.v2-b .v2-pn{border:1px solid rgb(255 255 255/.15);background:linear-gradient(rgb(255 255 255/.02),rgb(255 255 255/.02)),var(--bg)}
+.v2-b .v2-a{--bu:1;position:relative;min-height:100vh;padding:16px var(--pad);column-gap:20px;grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+/* The soft grey lights behind the card, the Values and the History (BJ: the gradient behind the card "which I totally love"
+   had to blend into the sections around it, and was tried behind the other two "so that the background is not just fully
+   pitch black"; then: "I especially like the background ... and I like how it stays similar for all three" and "ambient
+   movements of the white blobs so that it's even more dynamic, but I do not want it to come at the cost of performance ...
+   very clean and lightweight").
+   How, on a desktop: ONE layer for the whole dark block (.v2-amb, put in by v2.js), one window high, that stays in the
+   window while the three sections pass over it (sticky; the sections are see-through and lie above it). It comes up with
+   the block's first section and leaves with its last, so there is no seam anywhere. In it, two soft lights, each a small
+   element drawn once and then only moved and scaled, slowly, by the graphics card (transform only: nothing is painted
+   again, no script runs per frame); they rest while the block is out of the window and for readers who asked for less
+   motion. They keep clear of the top of the window, where the label rows have the page's plain colour. On a phone only
+   the card has lights, and they are still. */
+.v2-b .v2-a{position:relative;isolation:isolate}
+.v2-b .v2-a::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:var(--v2-night,1);background:radial-gradient(52% 44% at 84% 38%,rgba(125,125,134,.34),transparent 70%),radial-gradient(46% 36% at 6% 70%,rgba(92,92,100,.3),transparent 72%)}
+.v2-amb{display:none}
+@media (min-width:992px){
+.v2-b .v2-a::before{content:none}
+.v2-b :is(.v2-a,.v2-values,.v2-hist){position:relative;z-index:1;background:none}
+.v2-amb{display:block;position:sticky;z-index:0;top:0;height:100vh;margin-bottom:-100vh;overflow:hidden;pointer-events:none;opacity:var(--v2-night,1);contain:strict}
+/* What is drawn in the layer (v2.js, "the lights"): two soft masses where the lights have been from the start (the larger at
+   the right of the window, the smaller at the lower left), drawn by a few lines of shader in one small canvas. A slow
+   field of noise bends them, so they have no outline to speak of and flow like something fluid, and each also rides
+   slowly up and down and a little sideways. This is the well-known way such backgrounds are made on the web (flowing
+   noise that warps a gradient, as in the "mesh gradient" backgrounds); BJ, 7 Dec, on CSS ovals and then CSS clouds:
+   "it kind of obviously looks like oval shapes", "more ambient movements ... going a little bit up and down", "not to
+   the quality that I want", "there are some great resources on the internet ... As long as it's lightweight".
+   Light: the canvas has a sixth of the window's width and height (about 250 x 150 points, stretched smooth), is drawn
+   every second frame, only while the block is in the window, and once for readers who asked for less motion. Without
+   WebGL the layer shows two still lights (.is-css). About .14 at the brightest. */
+.v2-amb canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+.v2-amb.is-css canvas{display:none}
+.v2-amb.is-css{background:radial-gradient(35vw 29vh at 84vw 47vh,rgba(125,125,134,.14),transparent 70%),radial-gradient(30vw 22vh at 7vw 72vh,rgba(100,100,108,.11),transparent 72%)}
+/* a label row only has its plain ground while it stands at the top of the window (where it covers what passes under it);
+   on its way there it crosses the lights and would show as a dark band, so there it has none */
+.v2-b :is(.v2-values,.v2-hist)>.v2-rowhead{background:linear-gradient(var(--bg),var(--bg)) fixed 0 0/100% 4.2rem no-repeat}
+}
+.v2-b .v2-a-text{position:relative;z-index:1;display:grid;grid-template-rows:auto minmax(min-content,1fr) auto;padding:calc(var(--bu) * 24px) calc(var(--bu) * 38px) calc(var(--bu) * 26px);background:linear-gradient(160deg,#2a2a2e,#18181a 60%);opacity:var(--v2-night,1)}
+.v2-b .v2-a-rail{z-index:1}
+.v2-b .v2-pn{top:16px;height:calc(100vh - 32px);margin:0}      /* same 16px margin as the card beside it (desktop: in card units, below) */
+/* the card's top row follows the caption rows of the Values and the History: the Japanese label, the number in brackets,
+   the English word, in the same bold type (BJ, 7 Dec: "we're using numbers in brackets. For example, 05 and 06 ... But for
+   mission, vision, philosophy, and policy section, we no longer follow this pattern. I'd like to continue following this
+   pattern"). The two arrows stand either side of the number, which they change. */
+.v2-btop{grid-row:1;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;line-height:1.2;color:#fff}
+.v2-btop .v2-ben{justify-self:end}
+.v2-btop .v2-bno{display:flex;align-items:center;gap:.5em;font-variant-numeric:tabular-nums}
+.v2-btop .v2-bno b::before{content:"("}.v2-btop .v2-bno b::after{content:")"}
+/* the number's two digits sit in a box of one fixed width, so the brackets and the arrows never move when the number changes:
+   in this font a 1 is narrower than a 2 (BJ 8 Dec: the bracket number must not shift between tabs; his iPhone showed 1px) */
+.v2-about .v2-n{display:inline-block;width:1.05em;text-align:center}      /* 1.05em: the widest pair, 08, measured in this font (Chrome and Safari alike) */
+.v2-b :where(.v2-btop button,.v2-bprog button){all:unset;box-sizing:border-box;cursor:pointer}
+/* the arrows: the round white button with the sliding caret of the homepage map (its Back button; the site's
+   "hover_caret" button), the newest piece of the site's branding (BJ: "it kind of has to look a little bit similar, or at
+   least use some similar elements"). Same size, same caret, same slide on hover; the left one is the mirror of the right. */
+.v2-vbar :where(button){all:unset;box-sizing:border-box;cursor:pointer}
+.v2-barrow{position:relative;display:flex;align-items:center;justify-content:center;width:2.25rem;height:2.25rem;color:#000}
+.v2-barrow::before{content:"";position:absolute;left:50%;top:50%;width:1.5625rem;height:1.5625rem;border-radius:1000rem;background:#fff;transform:translate(-50%,-50%)}
+.v2-bcaret{position:relative;display:block;width:1rem;height:1rem;overflow:hidden}
+.v2-bprev .v2-bcaret{transform:scaleX(-1)}
+.v2-bcaret svg{position:absolute;left:0;top:0;width:1rem;height:1rem;transition:transform .9s cubic-bezier(.86,0,.07,1)}
+.v2-bcaret svg+svg{transform:translateX(-100%)}
+.v2-barrow:hover .v2-bcaret svg{transform:translateX(100%)}
+.v2-barrow:hover .v2-bcaret svg+svg{transform:translateX(0)}
+.v2-b .v2-st{grid-area:2/1;min-height:0;display:flex;flex-direction:column;padding-top:calc(var(--bu) * 10px);visibility:hidden}
+.v2-b .v2-st.v2-cur{visibility:visible}
+/* changing statement has two beats (BJ, 7 Dec: "changing slides has no real weight to it. It should feel just a little bit
+   more dramatic. When you press it, it should have a animate out and then an animate in"): the statement on show leaves
+   first, its title lifting away and fading and its text a moment after it; only then the chosen one draws in as always
+   (v2.js OUT). Both go forward; nothing is played backwards. */
+.v2-anim.v2-b .v2-st.v2-out :is(.v2-hd,.v2-tx){animation:v2leave .36s cubic-bezier(.55,0,.8,.2) both}
+.v2-anim.v2-b .v2-st.v2-out .v2-tx{animation-delay:.08s}
+@keyframes v2leave{to{opacity:0;transform:translateY(-26px)}}
+.v2-b .v2-st .v2-rowhead,.v2-b .v2-hd>.v2-mk{display:none}
+.v2-b .v2-st-body{flex:1;display:flex;flex-direction:column;padding:0}
+/* type: the site's service-title vision-and-mission; it is orange and centred there, white and to the left here */
+.v2-b .v2-hd-j{margin:0;text-align:left;color:#fff;-webkit-text-stroke:0}
+.v2-b .v2-hd-w{font-size:calc(var(--bu) * 84px)}
+.v2-b .v2-tx{margin-top:auto;padding-top:calc(var(--bu) * 26px);columns:2;column-gap:calc(var(--bu) * 30px)}
+.v2-b .v2-tx p{margin-bottom:1em}
+.v2-b .v2-tx p:last-child{margin-bottom:0}
+/* the line under the text: four parts, each with its statement's name over it, so it is plain what they choose (BJ:
+   "people will still be confused as to what those bars mean"). The names are set like the captions of the homepage map
+   (France, Japan, USA: bold Zen Kaku, the ones not in use dimmed). Every part's line is the same thin line; the one in use
+   is simply white and the others dim ("I don't like how the active bars or the indicator is thicker than the non-active
+   ones"), with clear air between the four ("widen the gap a little bit more so it breathes"). */
+.v2-bprog{grid-row:3;display:grid;grid-template-columns:repeat(4,1fr);gap:calc(var(--bu) * 28px);margin-top:calc(var(--bu) * 12px)}
+.v2-bprog button{position:relative;display:block;padding:0 0 calc(var(--bu) * 9px + 2px);font:700 calc(var(--bu) * 15px)/1.5 "Zen Kaku Gothic New",sans-serif;letter-spacing:.02em;color:#fff;opacity:.4;transition:opacity .3s}
+.v2-bprog button::before{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:#fff}
+.v2-bprog button[aria-pressed=true]{opacity:1;cursor:default}
+.v2-b :is(.v2-btop,.v2-bprog) button:focus-visible{outline:1px solid var(--o);outline-offset:3px}
+@media (hover:hover){.v2-bprog button[aria-pressed=false]:hover{opacity:.8}}
+@media (max-width:991.98px){.v2-b .v2-a{grid-template-columns:minmax(0,1fr);padding:16px var(--pad)}.v2-b .v2-a-text{padding:22px 20px 24px}.v2-b .v2-tx{columns:1}.v2-b .v2-hd-w{font-size:11vw}.v2-btop{font-size:15px}.v2-bprog button{font-size:.75rem}}
+/* ONE RULE FOR THE CARD ON A DESKTOP (BJ 8 Dec: "a clean bullet proof fix, not just for MY browser").
+   The card is one composition, drawn for a 1512 x 900 window and scaled as a whole to the window it is in: every size in it
+   is a multiple of the card's unit --bu = the smaller of (window width / 1512) and (window height / 900), set by v2.js. So it
+   is never taller than the window, at any size, and nothing in it pins or scrolls; the History's 3D view works the same way.
+   The type is the site's own classes (hero-caption, service-title vision-and-mission, rich-text-blog japanese); at 1512 x 900
+   their sizes are exactly the classes' own (20px, 40px, 16px), and on other windows they scale with everything else in the
+   card. (Earlier today the type was fixed while the spacing scaled, so the text outgrew the card on windows under ~860px
+   tall.) The card can still grow if its type cannot load (rows: min-content), so text never runs over the selector.
+   Phones and tablets (under 992px) stack the card and use the classes at their own sizes. */
+@media (min-width:992px){
+.v2-b .v2-a{padding-top:calc(var(--bu) * 16px);padding-bottom:calc(var(--bu) * 16px)}
+.v2-b .v2-pn{top:calc(var(--bu) * 16px);height:calc(100vh - var(--bu) * 32px)}
+.v2-b .v2-btop .hero-caption{font-size:calc(var(--bu) * 1.25rem)}
+.v2-b .v2-barrow{width:calc(var(--bu) * 2.25rem);height:calc(var(--bu) * 2.25rem)}
+.v2-b .v2-barrow::before{width:calc(var(--bu) * 1.5625rem);height:calc(var(--bu) * 1.5625rem)}
+.v2-b .v2-bcaret,.v2-b .v2-bcaret svg{width:calc(var(--bu) * 1rem);height:calc(var(--bu) * 1rem)}
+.v2-b .v2-hd-j.service-title{font-size:calc(var(--bu) * 2.5rem)}
+.v2-b .v2-tx .rich-text-blog.japanese{font-size:calc(var(--bu) * 1rem)}
+}
+/* PHONES AND TABLETS, card version (BJ 8 Dec: "it is currently depending on how much text content the layout will shift,
+   and introduce a lot of empty spaces. This needs to be a bulletproof section ... I will need to have the illustrations or
+   animations that we have on the desktop also available here"). The base for his pick below: each statement with its caption
+   row, its own drawing in the desktop's framed panel (the same thin line, darker ground), its title and its text, top to bottom, as
+   tall as its own text. The desktop's top row with the arrows stays desktop only. */
+.v2-stpn{display:none}
+@media (max-width:991.98px){
+.v2-b .v2-a{min-height:0}      /* on a phone the section is as tall as what it holds (the desktop card is one window high) */
+.v2-b .v2-a-text{display:flex;flex-direction:column;gap:12px;padding:0;background:none}
+.v2-b .v2-btop,.v2-b .v2-bprog{display:none}
+.v2-b .v2-st{display:block;visibility:visible;padding:18px 20px 30px;background:linear-gradient(160deg,#2a2a2e,#18181a 60%)}
+.v2-b .v2-st .v2-rowhead{display:grid;position:static;height:auto;margin:0;padding:0 0 18px;background:none}
+.v2-b .v2-stpn{display:block;position:relative;width:100%;aspect-ratio:6/7;max-height:30rem;margin:0 0 26px;border:1px solid rgb(255 255 255/.15);background:linear-gradient(rgb(255 255 255/.02),rgb(255 255 255/.02)),var(--bg)}
+.v2-b .v2-stpn canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.v2-b .v2-st-body{display:block}
+.v2-b .v2-tx{margin-top:20px;padding-top:0}
+}
+/* PHONES AND TABLETS, card version: BJ's pick of three options (8 Dec, "B, named line"). One card, one statement at a time,
+   chosen with the desktop's named line at the top of the card (it stays where the thumb is); the card is as tall as the
+   statement chosen. The caption row keeps its three parts in place whichever statement is chosen (BJ: "centralize the bracket
+   number so that it doesn't shift every time you change tabs"): the label at the left, the number in the middle of the card,
+   the English word at the right, and every caption row as tall as the tallest of the four (v2.js fixCaps). */
+@media (max-width:991.98px){
+.v2-b .v2-a-text{gap:0;background:linear-gradient(160deg,#2a2a2e,#18181a 60%)}
+.v2-b .v2-bprog{display:grid;order:-1;gap:12px;margin:0;padding:18px 20px 0}
+.v2-b .v2-bprog button{font-size:.8125rem;padding-bottom:10px}
+.v2-b .v2-st{background:none}
+.v2-b .v2-st:not(.v2-cur){display:none}
+/* until the card comes into the window no statement is chosen yet: the first holds its place (its text draws in on arrival),
+   so nothing below it drops when it does (second reviewer, 8 Dec: the page below fell about 1,000px) */
+.v2-b .v2-a-text:not(:has(.v2-cur))>.v2-st:first-of-type{display:block}
+.v2-b .v2-st .v2-rowhead{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-content:start;min-height:var(--caph,0)}
+}
+@media (min-width:992px){.v2-vbar{display:none}}
+/* Stefan's illustrations (8 Dec, look B, parallel lines; v2-ripples.js): the lines fill the panel and fade out softly before
+   all four edges. The ground stays the panel's own (2% white over the page's colour), which is his #101011 once the page is
+   dark and follows the page while it turns dark (BJ, 4 Dec: no black panel before the rest has faded in); the drawing, which
+   paints that same colour, fades in with the dark. Desktop panel and phone panels. */
+.v2-b .v2-pn canvas{left:0;top:0;width:100%;height:100%}
+/* ---- The panel's frame (BJ's pick, 8 Dec: A, the hairline, of four looks taken from the live site's own lines; the four
+   corner squares it replaces were "taken from another site and doesn't fit ours"; he first chose B, the same line with the
+   card's light, then A). The line of the site's ABOUT TAIMATSU card: 1px, 15% white, square corners, nothing on them
+   (.v2-pn and .v2-stpn above). The other looks: archive/frame-options-2026-12-08. ---- */
+.v2-b :is(.v2-pn,.v2-stpn) canvas{-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent),linear-gradient(0deg,transparent,#000 12%,#000 88%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent),linear-gradient(0deg,transparent,#000 12%,#000 88%,transparent);mask-composite:intersect;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.v2-b .v2-stpn canvas{opacity:var(--v2-night,1)}
+.v2-par{font-size:1.0625rem;font-weight:500}
+.v2-par b{font-weight:500}
+
+/* ---- About Us: the eight Values (BJ: sideways rows on 3 Dec, then "one at a time" on 4 Dec) ----
+   Three states of the same markup:
+   plain           no script, or the reader asked for less motion: a grid with the title as its first cell, every number full.
+   .v2-go, desktop the script is running: one at a time; the screen holds while the open column moves from 01 to 08.
+   .v2-go, <992px  a row to swipe sideways with the finger, one screen tall; nothing holds. The script sets --p on each card
+                   (how far its number is filled).
+   The versions he passed on are in archive/values-options-2026-12-03 and archive/values-options-2026-12-04. */
+/* --num: the height of a card's number in this state */
+.v2-values{--bg:var(--v2-bgv,#0b0b0c);--ink:#fff;--soft:rgba(255,255,255,.58);--body:rgba(255,255,255,.82);--line:rgba(255,255,255,.22);--num:min(7.2vw,13vh);background:var(--bg);color:#fff}
+/* a card's number: a hollow white outline, no fill and no glow (BJ chose it on 6 Dec from three styles not in orange; the
+   others are in archive/number-options-2026-12-06). BRAND VALUES stays orange. */
+/* The Values' numbers: words, ONE to EIGHT, hollow, in the site's Latin display face (BJ, 6 Dec: not the caption rows' 01, 02,
+   03, "the same type of number convention ... could be quite confusing for viewers"; of 001, words, 壱 弐 参 and letters he
+   chose the words; the others: archive/values-numbers-options-2026-12-06). A word is longer than a figure, so it is set
+   smaller than the figures were. */
+.v2-vnum{--h:var(--num);display:flex;height:var(--h);overflow:hidden;font:800 calc(var(--h) * .6)/calc(var(--h) * .8) Monasans,Arial,sans-serif;letter-spacing:-.01em;user-select:none}
+.v2-vnum .v2-d{display:block;height:var(--h);color:transparent;-webkit-text-stroke:1px rgb(255 255 255/.85)}
+/* the section's title */
+.v2-vhead-en{color:#fff}      /* white (BJ 6 Dec: "For the brand values title, let's keep it white as well") */
+.v2-vc-head p{margin-top:1.1rem;font-size:1.125rem}      /* the page's body size, which paragraph japanese takes on the live site (this block starts from 1rem) */
+/* the three lines under a value's title: each line its own block; where a card is narrow and a line has to wrap, it breaks
+   between phrases and never leaves a word alone */
+.v2-vt{max-width:none;color:var(--body)}
+.v2-vt>span{display:block;word-break:auto-phrase;text-wrap:pretty}
+
+/* plain: a grid. A card has no fill and no box: a thin line at its left divides it from the one before (BJ chose it on
+   4 Dec, option F of the card styles, from the rules in Archivio Garonzi's strip; the others are in
+   archive/card-options-2026-12-04) */
+.v2-vc-track{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);padding:1.25rem var(--pad) 6rem}
+/* the title starts level with the figures in the cards: the figures begin 13.1% below their box, the title's capitals 13.2% of
+   its size below its own */
+.v2-vc-head{padding:calc(1.75rem + var(--num) * .131 - 5rem * .132) 0 1.9rem}
+.v2-vc-card{--p:1;display:flex;flex-direction:column;min-height:min(27rem,50vh);padding:1.75rem 1.75rem 1.9rem;box-shadow:inset 1px 0 0 rgb(255 255 255/.2)}
+.v2-vc-card h3{margin-top:auto;padding-top:2rem;font-weight:900;font-size:clamp(1.5rem,2.15vw,2.125rem);line-height:1.32}
+.v2-vc-card .v2-vt{margin-top:1.05rem}
+/* a card's slim face (one at a time, desktop): its number in brackets and its title set vertically */
+.v2-vslim{display:none}
+/* the small number on a closed value: the same word, small; no brackets (those belong to the caption rows) */
+.v2-vslim b{font:800 .625rem/1.8 Monasans,Arial,sans-serif;letter-spacing:.05em}
+.v2-vslim span{writing-mode:vertical-rl;font-weight:900;font-size:1.3rem;line-height:1;letter-spacing:.14em}
+
+/* the script is running, desktop: one at a time (BJ chose it on 4 Dec, option D of the second Values round, from Goodpatch's
+   Core Values and Archivio Garonzi's columns in the research). The title panel stays on the left and the eight values stand
+   beside it as slim columns. The screen holds for seven steps of 36% of the window; the script sets --fi on each column (1 for
+   the one being read): the focus rests on each value and moves quickly between two. The open column is 10 parts of the width
+   to a slim one's 1; its number, title and lines keep the open width while it opens, so nothing reflows.
+   The script places the columns (--cx, --cw, --sw, --vx; 8 Dec): each column stands at the row's start and is moved to its
+   place, and a slim column's label is centred by moving it too, so as a column opens nothing is pushed along. The places are
+   rounded to the screen's pixels, as the row's own layout did, so the column lines stay crisp 1px lines. The look is the same as
+   when the row laid them out itself; Google's layout-shift score no longer counts the opening as the page jumping (it did:
+   0.31 on the desktop, "poor"). */
+@media (min-width:992px){
+.v2-values.v2-go{--num:min(9.6vw,17vh,11rem);--head:min(27vw,33.5rem);--open:calc((100vw - 2 * var(--pad) - var(--head) - 8 * var(--gap)) * 10 / 17)}
+.v2-go .v2-vc-run{height:calc(100vh + 7 * 36vh)}
+.v2-go .v2-vc-pin{position:sticky;top:0;height:100vh}
+/* the row's window: it fades out over the page margin at both sides, so a card never ends in a hard cut at the window's edge */
+.v2-go .v2-vc-view{position:absolute;left:0;right:0;top:calc(3.5rem + 5vh);bottom:13vh;max-height:50rem;margin:auto 0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 var(--pad),#000 calc(100% - var(--pad)),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 var(--pad),#000 calc(100% - var(--pad)),transparent 100%)}
+.v2-go .v2-vc-track{position:absolute;left:var(--pad);right:var(--pad);top:1px;bottom:1px;display:flex;gap:var(--gap);padding:0}      /* 1px in, so a card's edge never lies on the cut */
+.v2-go .v2-vc-head{flex:none;width:var(--head)}
+.v2-go .v2-vc-card{--p:1!important;position:absolute;top:0;bottom:0;left:0;width:var(--cw,0px);transform:translateX(var(--cx,0px));flex:none;min-width:0;min-height:0;padding-left:0;padding-right:0;overflow:hidden}
+.v2-go .v2-vc-card>:not(.v2-vslim){flex:none;width:calc(var(--open) * .97 - 3.5rem);margin-left:1.75rem;opacity:clamp(0,calc((var(--fi,0) - .62) * 3.6),1)}
+.v2-go .v2-vslim{display:flex;position:absolute;top:1.75rem;bottom:1.9rem;left:0;width:var(--sw,100%);transform:translateX(var(--vx,0px));flex-direction:column;align-items:center;gap:1.2rem;opacity:clamp(0,calc((.62 - var(--fi,0)) * 5),1);pointer-events:none}
+.v2-go .v2-vc-card h3{padding-top:0}
+/* the three lines close up a little on a short window, so a card's text always ends inside the card */
+}
+@media (prefers-reduced-motion:reduce){.v2-hd-w{display:none}.v2-anim .v2-hd-j>span>span,.v2-anim .v2-tx{transform:none;opacity:1;animation:none!important}.v2-anim .v2-hd-j .v2-ch{-webkit-text-stroke-color:rgb(255 255 255/.85);animation:none!important}}
+
+/* ---- Business: three numbered sections ----
+   Type and lines are the site's own classes (BJ 8 Dec): the intro is paragraph-large no-text-indent japanese (as "Contact
+   Us"), each section starts with section-title (black line, label, number), the name is heading-small, its line is
+   paragraph japanese (as the live "Our Brands" text). Only position is set here. */
+/* the page's own type comes through unchanged (the block's base type is for About Us) */
+.v2-biz{padding-bottom:5rem;font-family:inherit;font-size:inherit;line-height:inherit;letter-spacing:inherit}
+.v2-intro{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:2rem;margin:0 var(--pad);padding:5.5rem 0 6.5rem}
+.v2-intro p{grid-column:1/3}
+/* the label row sits at the head of its section, in the page's side margins. (It was meant to stay at the top of the window,
+   but the page's own wrapper, .section-brands, clips its content, so it never did; BJ approved it as it shows. QA 8 Dec.) */
+.v2-bizhead{margin:0 var(--pad)}
+/* the name over the first two cards, its line over the third, as the cards below */
+.v2-sechead{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:2rem;align-items:end;margin:0 var(--pad);padding:2.75rem 0 3.25rem}
+.v2-sechead .heading-small{grid-column:1/3;margin:0}
+.v2-secline{grid-column:3/4;padding-bottom:.4rem}
+/* the page's own cards, three per section: grey cover with the logo; on hover the cover lifts and the video or photo shows with the text.
+   Same rules as in the tab version (business-page/src/business-embed.html). They inherit what they inherit on the live page. */
+.v2-cardwrap{padding:0 var(--pad) 7.5rem;font-size:18px;line-height:1.5;letter-spacing:-.63px;color:#000}
+/* on the live page the three cards are held to 1350px in the middle; here they follow the section's columns, in line with its heading */
+.v2-cardwrap .hover-components{max-width:none;margin-left:0;margin-right:0}
+.v2-cardwrap .tmb-photo{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;filter:brightness(82%)}
+.v2-cardwrap .vertical-cards{background:#141414}
+.v2-cardwrap .vertical-cards>.hover_video_wrapper::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(to bottom,rgba(8,8,8,.34) 0%,rgba(8,8,8,0) 26%),linear-gradient(to top,rgba(8,8,8,.76) 0%,rgba(8,8,8,.58) 44%,rgba(8,8,8,0) 84%)}
+.v2-cardwrap .hover_video-cover{transform:translateZ(0)}
+.v2-cardwrap .tmb-nolink{cursor:default}
+.v2-cardwrap .tmb-nolink .hover_caret{display:none}
+.v2-cardwrap .vertical-cards:focus-visible{outline:none}
+.v2-cardwrap .vertical-cards:focus-visible::after{content:"";position:absolute;inset:0;z-index:5;border:2px solid #e8741f;pointer-events:none}
+.v2-cardwrap .brand--logo-thumbnail[data-tmb-logo="fe"]{width:27%}
+.v2-cardwrap .brand--logo-thumbnail[data-tmb-logo="exp"]{width:33%}
+.v2-cardwrap .brand--logo-thumbnail[data-tmb-logo="itto"]{width:37%}
+.v2-cardwrap .brand--logo-thumbnail[data-tmb-logo="st"]{width:44%}
+/* desktop: with the label row at the top of the window, the three cards fit the window under it */
+@media (min-width:992px){.v2-cardwrap .hover_video_wrapper{height:max(30rem,min(90vh,calc(100vh - 3.875rem - 3rem)))}}
+@media (max-width:767px){
+.v2-cardwrap .brand--logo-thumbnail-mob.blend-normal{filter:brightness(0) invert(1)}
+.v2-cardwrap .brand--logo-thumbnail-mob[data-tmb-logo="fe"]{width:17%}
+.v2-cardwrap .brand--logo-thumbnail-mob[data-tmb-logo="exp"]{width:21%}
+.v2-cardwrap .brand--logo-thumbnail-mob[data-tmb-logo="itto"]{width:23%}
+.v2-cardwrap .brand--logo-thumbnail-mob[data-tmb-logo="st"]{width:28%}
+}
+
+/* ---- Business: Projects and Initiatives. Each section stays at the top of the window while the next one slides
+   over it; the covered one fades a little and moves back a little (BJ 2 Dec). The script sets --v2-cover (0 to 1). ---- */
+.v2-stack>.initiatives-section{position:sticky;top:0;transform-origin:50% 0;transform:scale(calc(1 - var(--v2-cover,0) * .07));will-change:transform}
+.v2-stack>.initiatives-section:not(.grey){background:#fff}
+.v2-stack>.initiatives-section::after{content:"";position:absolute;inset:0;z-index:20;pointer-events:none;background:#fff;opacity:calc(var(--v2-cover,0) * .62)}
+
+/* tablets and phones: a first pass only. One column; the dot panel is left out for now. */
+@media (max-width:991.98px){
+.v2-a{grid-template-columns:minmax(0,1fr)}
+.v2-a-rail{display:none}
+.v2-st-body{padding:3.5rem 0 5rem}
+.v2-hd-w{font-size:11vw}
+.v2-tx{columns:1;margin-top:2.5rem}
+/* the caption rows: label, number, English word on one line; the label takes its own width and wraps only if it must */
+.v2-about .v2-rowhead{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:start;align-content:center;height:auto;min-height:3.8rem}      /* the number in the middle of every row, as on the desktop, so it does not jump sideways when one row takes over from another (8 Dec) */
+.v2-about .v2-rl b{justify-self:center}
+.v2-about .v2-rl .v2-jp{word-break:keep-all}      /* when a phone is too narrow, a label breaks only between its phrases (content.py PHRASES, <wbr>), in every browser; the number and the English word stay on its first line */
+/* the Values under 992px: a row to swipe sideways with the finger, one screen tall; nothing holds */
+.v2-vc-track{grid-template-columns:repeat(2,minmax(0,1fr));padding-bottom:4.5rem}
+.v2-vc-card{min-height:0}
+.v2-values{--num:6rem}
+.v2-go .v2-vc-view{overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-left:var(--pad);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.v2-go .v2-vc-view::-webkit-scrollbar{display:none}
+.v2-go .v2-vc-track{display:flex;width:max-content;padding:1.5rem var(--pad) 0}
+.v2-go .v2-vc-head,.v2-go .v2-vc-card{flex:none;width:44vw;scroll-snap-align:start}
+/* taller (BJ 8 Dec): the cards stand most of a screen high, the head card with them; the line and the arrows follow */
+.v2-go .v2-vc-card{min-height:clamp(26rem,calc(100vh - 14rem),42rem);min-height:clamp(26rem,calc(100svh - 14rem),42rem)}
+.v2-go .v2-vc-view{padding-bottom:1.75rem}
+.v2-vbar{display:flex;align-items:center;gap:1.25rem;padding:0 var(--pad) 5.5rem}      /* room under the arrows for the caption row, which stays at the top until its section ends, so it never covers them */
+.v2-vbar-line{position:relative;flex:1;height:1px;overflow:hidden;background:rgb(255 255 255/.22)}
+.v2-vbar-line i{position:absolute;left:0;top:0;width:0;height:1px;background:#fff;will-change:transform}
+.v2-vbar-btns{display:flex;gap:.25rem}
+.v2-vbar .v2-barrow{transition:opacity .3s}
+.v2-vbar .v2-barrow[data-end]{opacity:.35;cursor:default}
+.v2-vbar button:focus-visible{outline:1px solid var(--o);outline-offset:3px}
+.v2-intro p{grid-column:1/-1}
+.v2-sechead{row-gap:1.25rem}
+.v2-sechead .heading-small{grid-column:1/-1}
+.v2-secline{grid-column:1/-1}
+.v2-cardwrap{padding-bottom:4.5rem}
+}
+@media (max-width:767px){
+.v2{--pad:1.25rem}
+.v2-vc-track{grid-template-columns:minmax(0,1fr)}
+.v2-go .v2-vc-head{width:72vw}
+.v2-go .v2-vc-card{width:78vw}
+}
+
+/* ---- hist.css ---- */
+/* The History section inside the About Us block (6 Dec 2026). Preview only.
+   BJ's picks: the rock from his reference with a plain summit, a white slanted title, read from the top down, newest year
+   first; every event of a year shown, nothing to open; the years smaller than the title; the rock on the left and the text on
+   the right for every year; it moves with the page, with no stops ("it snaps to like a year. I don't want that feature"); a
+   month written once; and a quiet switch between the rock and a plain list that stays where it is and does not change the
+   page's length.
+   Three states of the same markup (content.py history_section):
+   plain            no script, a phone or tablet, a reader who asked for less motion, or no 3D on this machine: the title and
+                    the years as a list in the page's own flow, newest first.
+   .hs-go, desktop  the script is running: the screen holds and everything in it moves up with the page, pixel for pixel. The
+                    script places the text; sizes are set against a 1512 x 900 window and scale with --u.
+     3D             the rock at the left; each year's text hangs, slanted, from its level's right corner.
+     .hs-flat       List: the rock is gone and the same years stand straight across the page, each at the height its level
+                    has in 3D, so the two views are the same length and the page stays where it is when the reader changes. */
+.v2-hist{--bg:var(--v2-bgv,#0b0b0c);--ink:#fff;--body:rgba(255,255,255,.84);--line:rgba(255,255,255,.4);--u:1;background:var(--bg);color:#fff}
+/* the site's own stylesheet sets every list as a flex column with gaps and a left padding, and styles every button: both undone here */
+.v2-hist ul{display:block;margin:0;padding:0;gap:0;list-style:none}
+.v2-hist :where(button){all:unset;box-sizing:border-box;cursor:pointer}
+
+/* ---- plain ---- */
+.hs-stage{position:relative;padding:3rem var(--pad) 5rem}
+.hs-stage canvas{display:none}
+/* the title is the site's heading-small, as BRAND VALUES and the Business section names (BJ 8 Dec). In the 3D view it is
+   80px at the 1512 x 900 the layout is drawn for, scales down with smaller windows like everything else in it, and never grows
+   past the class's 80px (so it matches BRAND VALUES on large screens; 8 Dec). */
+.hs-title{margin-bottom:2.75rem;color:#fff}
+.hs-row{position:relative;padding:1.1rem 0 2.5rem;border-top:1px solid var(--line)}
+/* the year: a hollow number, as the Values' numbers, clearly smaller than the title */
+.hs-yr{position:relative;font:800 3rem/1 Monasans,Arial,sans-serif;letter-spacing:-.02em;color:transparent;-webkit-text-stroke:1px rgb(255 255 255/.85)}
+/* no orange mark before the years (BJ, 8 Dec: "can we drop the little orange symbol before all the years? I don't want that
+   anymore"; it stood there from 6 Dec). The rows have the spacing they had before it. */
+.hs-lists{margin-top:.9rem}
+/* a year's events, one line each. Where the year has months, a month is written once, in a narrow column, with its events
+   beside it; a month is never split between two columns. */
+.hs-ev{font-weight:500;font-size:.9375rem;line-height:1.85;letter-spacing:.03em;color:var(--body);line-break:strict}
+.hs-ev li{break-inside:avoid}
+/* a line that has to wrap breaks between phrases and never leaves one character alone (as the Values' lines) */
+.hs-ev span{display:block;word-break:auto-phrase;text-wrap:pretty}
+.hs-m .hs-ev li{display:grid;grid-template-columns:3.1em minmax(0,1fr)}
+.hs-ev b{font-weight:700;color:#fff;font-variant-numeric:tabular-nums}
+.hs-view{display:none}
+@media (min-width:768px){.hs-ev{columns:2;column-gap:2.5rem}}
+
+/* ---- the script is running, desktop ---- */
+@media (min-width:992px){
+/* the run's height is set by the script: the window plus the distance the content travels */
+/* when the page turns light again after the block (--v2-night, 1 to 0, set by the page fade in v2.js) the rock and the text
+   are gone by the time the page is half way there, so they never stand dark on a grey page */
+.hs-go .hs-stage{position:sticky;top:0;height:100vh;padding:0;overflow:hidden;opacity:calc(var(--v2-night,1) * 2 - 1)}
+.hs-go .hs-stage canvas{display:block;position:absolute;left:0;top:0;width:100%;height:100%;transition:opacity .45s}
+.hs-go .hs-rows{position:absolute;inset:0;z-index:2}
+/* The edges of the held screen. What comes in at the foot of the window and leaves under the label row is dimmed, softly: over
+   a long distance (--ft under the label row, --fb at the foot), eased at both ends, and never all the way: at the very edge
+   the content still has about a third of its strength (0.32), so nothing goes to black. The content runs to the very foot of the
+   window (no black strip).
+   How it got here. 6 Dec, a short straight fade over a black strip: "too stark". Long ones to full black (5.5rem, 8.5rem),
+   with the lit band on the rock: "too strong ... like I am looking at things from a telescope". None at all: "I didn't ask
+   for you to completely take out the fade. It's about a balance." Half as long, still to black: "it is going from 0%
+   opacity to 100% at a very short height. I think if you make the height a little taller and the other end of the spectrum
+   is not set at 100% blackness, it would look less stark" (7 Dec). --cap: the label row's height, set by the script. */
+.hs-go .hs-stage canvas,.hs-go .hs-rows{-webkit-mask-image:var(--edge);mask-image:var(--edge)}
+.hs-go .hs-stage{--c:var(--cap,3.8rem);--ft:5.5rem;--fb:8.5rem;--edge:linear-gradient(to bottom,rgb(0 0 0/0.32) 0,rgb(0 0 0/0.32) var(--c),rgb(0 0 0/0.361) calc(var(--c) + var(--ft) * 0.15),rgb(0 0 0/0.47) calc(var(--c) + var(--ft) * 0.3),rgb(0 0 0/0.612) calc(var(--c) + var(--ft) * 0.45),rgb(0 0 0/0.762) calc(var(--c) + var(--ft) * 0.6),rgb(0 0 0/0.891) calc(var(--c) + var(--ft) * 0.75),rgb(0 0 0/0.98) calc(var(--c) + var(--ft) * 0.9),rgb(0 0 0/1) calc(var(--c) + var(--ft) * 1),rgb(0 0 0/1) calc(100% - var(--fb) * 1),rgb(0 0 0/0.98) calc(100% - var(--fb) * 0.9),rgb(0 0 0/0.891) calc(100% - var(--fb) * 0.75),rgb(0 0 0/0.762) calc(100% - var(--fb) * 0.6),rgb(0 0 0/0.612) calc(100% - var(--fb) * 0.45),rgb(0 0 0/0.47) calc(100% - var(--fb) * 0.3),rgb(0 0 0/0.361) calc(100% - var(--fb) * 0.15),rgb(0 0 0/0.32) 100%)}
+/* 3D: a year's text hangs under a line that runs out of its level's right corner, slanted like the level (the script places
+   and slants it). Every year has the same width and type. */
+.hs-go .hs-row{position:absolute;left:0;top:0;transform-origin:0 0;width:calc(var(--u) * 756px);padding:calc(var(--u) * 14px) 0 0 calc(var(--u) * 40px);border-top:0;will-change:transform}
+.hs-go .hs-row::before{content:"";position:absolute;left:0;top:0;width:100%;height:1px;background:var(--line)}
+.hs-go .hs-yr{font-size:calc(var(--u) * 44px)}
+.hs-go .hs-lists{margin-top:calc(var(--u) * 12px)}
+/* the text scales with the window but never goes under 11px (the List: 14px); a year then simply takes more room */
+.hs-go .hs-ev{columns:2;column-gap:calc(var(--u) * 36px);font-size:max(calc(var(--u) * 13px),.6875rem);line-height:1.66}
+/* the section's title: white, on the same slant as the year text, standing on the first year's line (BJ, 6 Dec: "should not
+   be orange, and it should also be kind of the same skewed as the yearly facts") */
+.hs-go .hs-title{position:absolute;left:0;top:0;z-index:2;transform-origin:0 0;margin:0;padding-left:calc(var(--u) * 40px);font-size:min(5rem,calc(var(--u) * 80px));white-space:nowrap;pointer-events:none;will-change:transform}
+/* the switch between the two views: small and quiet (BJ: "less prominent. It doesn't have to be so like out there"), two
+   words in the corner, the one in use white. It stands at the same place in both views. The fade at the foot is short now,
+   so the text is still half there where it passes behind the switch: it stands on a patch of the page's colour whose sides
+   are soft, so there is no box to see and no text runs through its words. */
+.hs-go .hs-view{display:flex;align-items:center;gap:.6em;position:absolute;z-index:4;right:var(--pad);bottom:calc(var(--u) * 26px);font:600 .75rem/1 Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;background:var(--bg);box-shadow:0 0 .55rem .6rem var(--bg)}
+.hs-view button{padding:.45em 0;color:rgba(255,255,255,.4);transition:color .25s}
+.hs-view button[aria-pressed=true]{color:#fff;cursor:default}
+.hs-view i{font-style:normal;color:rgba(255,255,255,.28)}
+.hs-view button:focus-visible{outline:1px solid var(--o);outline-offset:4px}
+@media (hover:hover){.hs-view button[aria-pressed=false]:hover{color:rgba(255,255,255,.8)}}
+/* List: the same years, straight, across the page's twelve columns: the year at the left, its events beside it */
+.hs-go.hs-flat .hs-stage canvas{opacity:0}
+.hs-go.hs-flat .hs-row{left:var(--pad);width:calc(100% - 2 * var(--pad));padding:calc(var(--u) * 20px) 0 0;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap)}
+.hs-go.hs-flat .hs-yr{grid-column:1/4}
+.hs-go.hs-flat .hs-lists{grid-column:4/13;margin-top:calc(var(--u) * 4px)}
+/* one event per line: the plainest way to read a year (and it uses the length the 3D view needs, so the two are as long) */
+.hs-go.hs-flat .hs-ev{columns:1;font-size:clamp(.875rem,calc(var(--u) * 16px),1.0625rem);line-height:1.9}
+.hs-go.hs-flat .hs-title{left:var(--pad);padding-left:0}
+}
+
+/* ---- phones and tablets: the rock behind the list (hist-page.js .hs-back; BJ 8 Dec: "The 3D torch animation should show
+   behind the text in low opacity so that mobile and desktop version are both like similar"). The canvas is a layer one
+   window high that stays in the window while the list passes over it, and takes no room in the page (the same way as the
+   lights behind the block). Faint: about a third of its light, and it goes with the dark as the page turns light again. */
+@media (max-width:991.98px){
+.hs-back .hs-stage canvas{display:block;position:sticky;top:0;z-index:0;width:calc(100% + 2 * var(--pad));height:100vh;margin:0 calc(-1 * var(--pad)) -100vh;opacity:calc(var(--v2-night,1) * .3);pointer-events:none}
+.hs-back .hs-rows{position:relative;z-index:1}
+}
