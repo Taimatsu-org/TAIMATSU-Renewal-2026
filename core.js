@@ -840,16 +840,41 @@ function initPieChart() {
             cy = chart.height / 2,
             r = meta.data[0].outerRadius,
             gap = window.innerWidth <= 768 ? 50 : 60;
-          meta.data.forEach((arc, i) => {
-            const mid = (arc.startAngle + arc.endAngle) / 2,
-              x = cx + Math.cos(mid) * (r + gap),
-              y = cy + Math.sin(mid) * (r + gap);
+          const R = r + gap;
+          const items = meta.data.map((arc, i) => {
             const lbl = document.createElement("div");
             lbl.className = "chart-label";
             lbl.innerHTML = `<div class="pie--numbers-container"><div class="pie-numbers-top"><div class="pie-numbers-number">${data[i]}</div><h4 class="pie-numbers--card-heading">%</h4></div><h4 class="pie-numbers--card-heading">${labels[i]}</h4></div>`;
-            lbl.style.left = x + "px";
-            lbl.style.top = y + "px";
             wrapper.appendChild(lbl);
+            return { lbl, a: (arc.startAngle + arc.endAngle) / 2, w: lbl.offsetWidth, h: lbl.offsetHeight };
+          });
+          // small slices side by side put their labels on top of each other: walk them apart along the circle
+          const place = (it) => {
+            it.x = cx + Math.cos(it.a) * R;
+            it.y = cy + Math.sin(it.a) * R;
+          };
+          items.forEach(place);
+          const ring = [...items].sort((p, q) => p.a - q.a);
+          const clash = (p, q) =>
+            Math.abs(p.x - q.x) < (p.w + q.w) / 2 + 8 &&
+            Math.abs(p.y - q.y) < (p.h + q.h) / 2 + 2;
+          for (let k = 0; k < 40 && ring.length > 1; k++) {
+            let moved = false;
+            ring.forEach((p, i) => {
+              const q = ring[(i + 1) % ring.length];
+              if (p !== q && clash(p, q)) {
+                p.a -= 0.02;
+                q.a += 0.02;
+                place(p);
+                place(q);
+                moved = true;
+              }
+            });
+            if (!moved) break;
+          }
+          items.forEach((it) => {
+            it.lbl.style.left = it.x + "px";
+            it.lbl.style.top = it.y + "px";
           });
         },
       },
