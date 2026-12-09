@@ -1,4 +1,4 @@
-/* TAIMATSU corporate site: styles of the About Us and Business sections. Built 2026-12-09 15:47 (build-webflow.py). */
+/* TAIMATSU corporate site: styles of the About Us and Business sections. Built 2026-12-09 16:06 (build-webflow.py). */
 @import url("https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@900&display=swap");
 
 /* ---- v2.css ---- */
@@ -548,13 +548,14 @@
    and slants it). Every year has the same width and type. */
 .hs-go .hs-row{position:absolute;left:0;top:0;transform-origin:0 0;width:calc(var(--u) * 756px);padding:calc(var(--u) * 14px) 0 0 calc(var(--u) * 40px);border-top:0;will-change:transform}
 .hs-go .hs-row::before{content:"";position:absolute;left:0;top:0;width:100%;height:1px;background:var(--line)}
-.hs-go .hs-yr{font-size:calc(var(--u) * 44px)}
+/* the right side's sizes are Stefan's (BJ 9 Dec: "the same as his version"): years 35.2px, title 45px at the design size */
+.hs-go .hs-yr{font-size:calc(var(--u) * 35.2px)}
 .hs-go .hs-lists{margin-top:calc(var(--u) * 12px)}
 /* the text scales with the window but never goes under 11px (the List: 14px); a year then simply takes more room */
 .hs-go .hs-ev{columns:2;column-gap:calc(var(--u) * 36px);font-size:max(calc(var(--u) * 13px),.6875rem);line-height:1.66}
 /* the section's title: white, on the same slant as the year text, standing on the first year's line (BJ, 6 Dec: "should not
    be orange, and it should also be kind of the same skewed as the yearly facts") */
-.hs-go .hs-title{position:absolute;left:0;top:0;z-index:2;transform-origin:0 0;margin:0;padding-left:calc(var(--u) * 40px);font-size:min(5rem,calc(var(--u) * 80px));white-space:nowrap;pointer-events:none;will-change:transform}
+.hs-go .hs-title{position:absolute;left:0;top:0;z-index:2;transform-origin:0 0;margin:0;padding-left:calc(var(--u) * 40px);font-size:calc(var(--u) * 45px);white-space:nowrap;pointer-events:none;will-change:transform}
 /* the switch between the two views: small and quiet (BJ: "less prominent. It doesn't have to be so like out there"), two
    words in the corner, the one in use white. It stands at the same place in both views. The fade at the foot is short now,
    so the text is still half there where it passes behind the switch: it stands on a patch of the page's colour whose sides
@@ -573,9 +574,27 @@
 /* one event per line: the plainest way to read a year (and it uses the length the 3D view needs, so the two are as long) */
 .hs-go.hs-flat .hs-ev{columns:1;font-size:clamp(.875rem,calc(var(--u) * 16px),1.0625rem);line-height:1.9}
 .hs-go.hs-flat .hs-title{left:var(--pad);padding-left:0}
+/* 3D: the canvas draws each year's line on the same 5 degree slant as the text (Stefan's flame, hist3d.js), so the row's own
+   line is not shown; the lines also fade out at both sides (his), over the top and foot fades settled on 7 Dec */
+.hs-go:not(.hs-flat) .hs-row::before{content:none}
+.hs-go .hs-stage canvas{-webkit-mask-image:var(--edge),linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);-webkit-mask-composite:source-in;mask-image:var(--edge),linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-composite:intersect}
+.hs-go:not(.hs-flat) .hs-summary{columns:1;font-size:max(calc(var(--u) * 12px),.75rem);line-height:1.65}
 }
 
-/* ---- phones and tablets: the rock behind the list (hist-page.js .hs-back; BJ 8 Dec: "The 3D torch animation should show
+/* ---- a short summary of each year in the 3D view, the full month-by-month list everywhere else (BJ 9 Dec: "for every year
+   that there's links and a short message to the important events ... And when you switch to the listing view, you can keep
+   the existing very detailed month by month"). Stefan's summaries and link style (content.py, history-summaries.json). */
+.hs-short{display:none}
+.hs-go:not(.hs-flat) .hs-short{display:block}
+.hs-go:not(.hs-flat) .hs-full{display:none}
+.hs-summary{columns:1;font-size:.8125rem;line-height:1.65;letter-spacing:.015em}
+.hs-m .hs-short .hs-summary li{display:block}
+.hs-summary li+li{margin-top:.45em}
+.hs-source{color:inherit;text-decoration:underline;text-decoration-color:rgb(255 255 255/.42);text-underline-offset:.2em;text-decoration-thickness:1px}
+.hs-source:hover{color:#ffb765;text-decoration-color:currentColor}
+.hs-source:focus-visible{outline:1px solid #e8741f;outline-offset:3px}
+
+/* ---- phones and tablets: the artwork behind the list (since 9 Dec Stefan's flame, without year lines; hist-page.js .hs-back; BJ 8 Dec: "The 3D torch animation should show
    behind the text in low opacity so that mobile and desktop version are both like similar"). The canvas is a layer one
    window high that stays in the window while the list passes over it, and takes no room in the page (the same way as the
    lights behind the block). Faint: about a third of its light, and it goes with the dark as the page turns light again. */
