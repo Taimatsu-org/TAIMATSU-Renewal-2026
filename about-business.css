@@ -1,4 +1,4 @@
-/* TAIMATSU corporate site: styles of the About Us and Business sections. Built 2026-12-09 16:06 (build-webflow.py). */
+/* TAIMATSU corporate site: styles of the About Us and Business sections. Built 2026-12-09 16:25 (build-webflow.py). */
 @import url("https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@900&display=swap");
 
 /* ---- v2.css ---- */
@@ -591,8 +591,10 @@
 .hs-m .hs-short .hs-summary li{display:block}
 .hs-summary li+li{margin-top:.45em}
 .hs-source{color:inherit;text-decoration:underline;text-decoration-color:rgb(255 255 255/.42);text-underline-offset:.2em;text-decoration-thickness:1px}
-.hs-source:hover{color:#ffb765;text-decoration-color:currentColor}
-.hs-source:focus-visible{outline:1px solid #e8741f;outline-offset:3px}
+/* hover: white, not orange (BJ 9 Dec: "the hover colors for the articles in the yearly summary should not be orange. It
+   should just be white"); the link goes full white with a full white underline */
+.hs-source:hover{color:#fff;text-decoration-color:#fff}
+.hs-source:focus-visible{outline:1px solid #fff;outline-offset:3px}
 
 /* ---- phones and tablets: the artwork behind the list (since 9 Dec Stefan's flame, without year lines; hist-page.js .hs-back; BJ 8 Dec: "The 3D torch animation should show
    behind the text in low opacity so that mobile and desktop version are both like similar"). The canvas is a layer one

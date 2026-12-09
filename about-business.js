@@ -1,4 +1,4 @@
-/* TAIMATSU corporate site: the About Us and Business sections and the Home page's brand cards. Built 2026-12-09 16:06
+/* TAIMATSU corporate site: the About Us and Business sections and the Home page's brand cards. Built 2026-12-09 16:25
    from the project's preview (worklog/corporate-site-briefing/mockups-v2, build-webflow.py); change it there and rebuild,
    not here. Each page has an empty slot in Webflow (<div data-v2-slot="about">, "business" or "home"); the section goes
    there. The old blocks it stands in for stay in Webflow: on About Us our script hides them, elsewhere they carry
@@ -308,7 +308,10 @@ window.V2Ripples={Field,render,names:NAMES,period:PERIOD,speed:MOTION_SPEED,play
    the three.js rock (archive/history-rock-2026-12-08). Added here, 9 Dec, so it works as the rock did on every device:
    setCap / setRate (hist-page.js lowers the sharpness and then the frame rate on a device that cannot keep up; a device that
    keeps up is never touched), and tails:false (phones and tablets, where it stands faint behind the list: no year lines run
-   across the text and no light beam). frame() reports whether it drew. */
+   across the text and no light beam). frame() reports whether it drew.
+   9 Dec, BJ: "as you enter each year, the animation of the pulsing gets stopped ... even if I scroll by really fast, the
+   animation still plays out": set({pulses}) takes every running pulse, each on its own year line and at its own phase, so a
+   pulse that has started always runs to its end while the next year's starts beside it. */
 (function () {
 'use strict';
 const DEG=5, ALPHA=DEG*Math.PI/180, SE=Math.tan(ALPHA), RISE=Math.sqrt(1-SE*SE), SQRT2=Math.SQRT2;
@@ -398,7 +401,7 @@ function create(canvas,opts) {
   if(!g)throw new Error('History line canvas is unavailable');
   const o=Object.assign({g:1.145,S:1,foot:-.12,tails:true},opts||{});
   let W=0,H=0,dpr=1,scale=226,cx=0,cy=0,yRef=0;
-  let reveal=1e6,formation=0,win=null,planes=[],pulse={index:-1,phase:1},dirty=true,dead=false;
+  let reveal=1e6,formation=0,win=null,planes=[],pulses=[],dirty=true,dead=false;
   let motionActive=false,motionTime=0;
   let cap=2,fpsMove=Infinity,fpsRest=Infinity,acc=1,moved=true;
   let pose=poseAt(motionTime);
@@ -451,19 +454,18 @@ function create(canvas,opts) {
     const hi=yRef+(cy+40)/(scale*RISE)+maxLift;
     const levels=rowLevels(lo,hi,step);
     const paths=PAINT.map(()=>new Path2D()),yearPaths=PAINT.map(()=>new Path2D()),halos=GLOW.map(()=>new Path2D());
-    const beam=new Path2D();
     const horizon=new Float32Array(cols+1);horizon.fill(H+500);
     const py=new Float32Array(cols+1),energy=new Float32Array(cols+1),clearance=new Float32Array(cols+1);
     const {mid,half}=profile();
-    const pulseOn=o.tails&&formation>0&&pulse.index>=0&&pulse.index<api.ys.length;
-    const pulseY=pulseOn?clamp(api.ys[pulse.index],mid-half*.35,mid+half*.35):mid;
-    // The broad central beat sends one narrow light stroke along its actual year row.
-    const beat=pulseOn?smooth(0,.16,pulse.phase)*(1-smooth(.36,.68,pulse.phase)):0;
+    // Every running pulse: its year row, the broad beat it sends through the lines near it, and its own light stroke.
+    const beams=o.tails&&formation>0?pulses.filter(pl=>pl.index>=0&&pl.index<api.ys.length).map(pl=>({phase:pl.phase,y:api.ys[pl.index],path:new Path2D(),
+      centre:clamp(api.ys[pl.index],mid-half*.35,mid+half*.35),beat:smooth(0,.16,pl.phase)*(1-smooth(.36,.68,pl.phase))})):[];
+    const beatWidth=Math.max(.55,half*.55);
     for(const y of levels){
       const isYear=api.ys.some(level=>same(level,y)),rowPaths=isYear?yearPaths:paths;
-      const activeYear=pulseOn&&same(api.ys[pulse.index],y),row=rowProfile(y);
+      const active=beams.filter(bm=>same(bm.y,y)),row=rowProfile(y);
       const light=.65+.35*Math.exp(-.8*Math.pow((y-mid)/half,2));
-      const pulseLight=beat*Math.exp(-Math.pow((y-pulseY)/Math.max(.55,half*.55),2));
+      let pulseLight=0;for(const bm of beams)pulseLight=Math.max(pulseLight,bm.beat*Math.exp(-Math.pow((y-bm.centre)/beatWidth,2)));
       for(let i=0;i<=cols;i++){
         const u=-span+i*2*span/cols;
         const {shape,heat,formed,lift}=displacement(u,y,row);
@@ -483,13 +485,13 @@ function create(canvas,opts) {
         const left=cx+scale*(-span+(i-1)*2*span/cols),right=cx+scale*(-span+i*2*span/cols);
         const x0=lerp(left,right,a),x1=lerp(left,right,b),y0=lerp(py[i-1],py[i],a),y1=lerp(py[i-1],py[i],b);
         rowPaths[k].moveTo(x0,y0);rowPaths[k].lineTo(x1,y1);
-        if(activeYear){beam.moveTo(x0,y0);beam.lineTo(x1,y1);}
+        for(const bm of active){bm.path.moveTo(x0,y0);bm.path.lineTo(x1,y1);}
         for(let q=0;q<GLOW.length&&e>GLOW[q].from;q++){halos[q].moveTo(x0,y0);halos[q].lineTo(x1,y1);}
       }
       if(o.tails&&isYear&&clearance[cols]>0){
         const a=fieldPoint(span,y,0),endU=(W-30-cx)/scale,b=fieldPoint(endU,y,0);
         yearPaths[0].moveTo(a[0],a[1]);yearPaths[0].lineTo(b[0],b[1]);
-        if(activeYear){beam.moveTo(a[0],a[1]);beam.lineTo(b[0],b[1]);}
+        for(const bm of active){bm.path.moveTo(a[0],a[1]);bm.path.lineTo(b[0],b[1]);}
       }
     }
     // Discrete under-strokes leave dark gaps, as in the selected B illustrations.
@@ -502,12 +504,15 @@ function create(canvas,opts) {
     // The beat below reuses these exact culled segments, including the flat tail.
     for(let k=0;k<yearPaths.length;k++){g.strokeStyle=ink(PAINT[k].color,PAINT[k].opacity,true);g.stroke(yearPaths[k]);}
     const beamWidth=clamp(W*.12,100,180),start=cx-scale*.05,end=W-30;
-    const head=lerp(start,end+beamWidth,clamp((pulse.phase-.12)/.80));
-    const beamStrength=pulseOn?formation*smooth(.12,.23,pulse.phase)*(1-smooth(.76,.94,pulse.phase))*(.88+.08*Math.sin(motionTime*8.1)+.04*Math.sin(motionTime*13.7)):0;
-    for(const [width,alpha] of [[5.5,.09],[3,.22],[1,.85]]){
-      const gradient=g.createLinearGradient(head-beamWidth,0,head,0);
-      for(const [at,a] of [[0,0],[.28,.12],[.72,.75],[.88,1],[1,0]])gradient.addColorStop(at,'rgba(255,158,72,'+a*alpha*beamStrength+')');
-      g.strokeStyle=gradient;g.lineWidth=width;g.stroke(beam);
+    for(const bm of beams){
+      const head=lerp(start,end+beamWidth,clamp((bm.phase-.12)/.80));
+      const beamStrength=formation*smooth(.12,.23,bm.phase)*(1-smooth(.76,.94,bm.phase))*(.88+.08*Math.sin(motionTime*8.1)+.04*Math.sin(motionTime*13.7));
+      if(beamStrength<=0)continue;
+      for(const [width,alpha] of [[5.5,.09],[3,.22],[1,.85]]){
+        const gradient=g.createLinearGradient(head-beamWidth,0,head,0);
+        for(const [at,a] of [[0,0],[.28,.12],[.72,.75],[.88,1],[1,0]])gradient.addColorStop(at,'rgba(255,158,72,'+a*alpha*beamStrength+')');
+        g.strokeStyle=gradient;g.lineWidth=width;g.stroke(bm.path);
+      }
     }
     g.restore();dirty=false;
   }
@@ -544,10 +549,10 @@ function create(canvas,opts) {
       win=next?next.slice():null;
     }
     if(st.planes){if(st.planes.length!==planes.length||st.planes.some((v,i)=>!same(v,planes[i])))dirty=true;planes=st.planes.slice();}
-    if(st.pulse){
-      const next={index:Number.isFinite(st.pulse.index)?Math.round(st.pulse.index):-1,phase:clamp(Number.isFinite(st.pulse.phase)?st.pulse.phase:1)};
-      if(next.index!==pulse.index||!same(next.phase,pulse.phase))dirty=true;
-      pulse=next;
+    if(st.pulses||st.pulse){
+      const list=(st.pulses||[st.pulse]).map(pl=>({index:Number.isFinite(pl.index)?Math.round(pl.index):-1,phase:clamp(Number.isFinite(pl.phase)?pl.phase:1)})).filter(pl=>pl.index>=0);
+      if(list.length!==pulses.length||list.some((pl,i)=>pl.index!==pulses[i].index||!same(pl.phase,pulses[i].phase)))dirty=true;
+      pulses=list;
     }
   };
   /* the most canvas pixels per page pixel (2, less on a slow device or a phone) and the most drawings a second while the view
@@ -628,6 +633,9 @@ const smooth = t => { t = clamp(t); return t * t * (3 - 2 * t); };
              the first year, where the oldest year's line ends, and the least air between two years */
 const CX = .262, CY_OPEN = .62, CY_END = .28, WIN = [.06, .15, .62, .8], DIM = .68, MIN = 241, GAP = 46, FOOT = .12;
 const F_TOP_REM = 6.5, F_TOP = 10, F_TITLE = 36, F_END = .42, F_GAP = 56;
+/* 3D: the air between the title and the first year's line (it was 10; BJ 9 Dec: the title "is too close to the first year
+   item ... move history of taimatsu up without shifting the rest of the layout": only the title moves) */
+const TITLE_AIR = 46;
 const DEG = 5, SE = Math.tan(DEG * Math.PI / 180), RISE = Math.sqrt(1 - SE * SE);   /* shared with the Canvas2D renderer; text and year anchors use this same perspective */
 const expo = t => (t >= 1 ? 1 : 1 - Math.pow(2, -10 * clamp(t)));                   /* a fast start and a long, soft arrival */
 /* Phones and tablets: the list stays in the page's flow; behind it the same lines and flame, faint, in a layer that stays in
@@ -672,24 +680,30 @@ function setup(sec, ctx) {
   let ys = [], off3 = [], offF = [], lineY = 0, lineYF = 0, topF = 0, titleH = 0, T = 0, runH = 0;      /* off3, offF: how far below the first line each year's line is, px (3D, List) */
   let formation = 0, at = 0, revealed = 0;
   let motionActive = false;
-  let pulseIndex = -1, pulsePhase = 0;
+  let pulseIndex = -1, pulsePhase = 0, pulses = [];      /* pulseIndex: the year being read; pulses: every light that is running, each to its end */
   let choice = 'rock';
   try { if (window.sessionStorage.getItem(KEY) === 'list') choice = 'list'; } catch (e) {}
   let flat = choice === 'list', fade = 1, flip = null, flatFor = flat ? 9 : 0;        /* flip: the view to change to once the text has faded out */
 
+  /* The light along the year being read (Stefan). BJ, 9 Dec: "as you enter each year, the animation of the pulsing gets
+     stopped. And ideally, even if I scroll by really fast, the animation still plays out." So a pulse is never cut short:
+     each one, once started, runs to its end on its own year line; reaching a new year starts that year's pulse beside the
+     ones still running (scrolling fast past several years leaves each of them its full pulse); and the year being read
+     gets a new pulse whenever its last one has ended, as before. All of it rests while the artwork is out of sight. */
   const readingPulse = (centre, dt, visible) => {
-    if (!visible) return { index: -1, phase: pulsePhase };
+    if (!visible) return pulses;
+    const speed = window.V2Ripples && Number.isFinite(window.V2Ripples.speed) && window.V2Ripples.speed > 0 ? window.V2Ripples.speed : 2.25;
+    const step = clamp(dt, 0, .05) * speed / 10;
+    pulses.forEach(pl => { pl.phase += step; });
+    pulses = pulses.filter(pl => pl.phase < 1);
     let nearest = 0;
     for (let i = 1; i < ys.length; i++) if (Math.abs(ys[i] - centre) < Math.abs(ys[nearest] - centre)) nearest = i;
     const current = pulseIndex >= 0 && pulseIndex < ys.length;
     const margin = current ? Math.min(20 / v, Math.abs(ys[nearest] - ys[pulseIndex]) * .08) : 0;
-    if (!current || (nearest !== pulseIndex && Math.abs(ys[pulseIndex] - centre) - Math.abs(ys[nearest] - centre) > margin)) {
-      pulseIndex = nearest; pulsePhase = 0;
-    } else {
-      const speed = window.V2Ripples && Number.isFinite(window.V2Ripples.speed) && window.V2Ripples.speed > 0 ? window.V2Ripples.speed : 2.25;
-      pulsePhase = (pulsePhase + clamp(dt, 0, .05) * speed / 10) % 1;
-    }
-    return { index: pulseIndex, phase: pulsePhase };
+    if (!current || (nearest !== pulseIndex && Math.abs(ys[pulseIndex] - centre) - Math.abs(ys[nearest] - centre) > margin)) pulseIndex = nearest;
+    if (!pulses.some(pl => pl.index === pulseIndex)) pulses.push({ index: pulseIndex, phase: 0 });
+    pulsePhase = pulses.find(pl => pl.index === pulseIndex).phase;
+    return pulses;
   };
 
   const press = () => { if (view) Array.from(view.querySelectorAll('button')).forEach(b => b.setAttribute('aria-pressed', b.getAttribute('data-view') === choice ? 'true' : 'false')); };
@@ -754,7 +768,7 @@ function setup(sec, ctx) {
     formation = expo(arrive); revealed = formation;
     const half = .3 * Hc / vB;
     motionActive = formation > 0 && sr.top < vh && sr.bottom > 0 && !document.hidden;
-    sc.set({ reveal: -1e6, formation, motionActive, window: [yc - half, yc + half], pulse: { index: -1, phase: 1 } });
+    sc.set({ reveal: -1e6, formation, motionActive, window: [yc - half, yc + half], pulses: [] });
     sc.frame(dt); watch();
   };
   const setMode = m => {
@@ -763,7 +777,7 @@ function setup(sec, ctx) {
     sec.classList.toggle('hs-go', m === 'hold'); sec.classList.toggle('hs-flat', m === 'hold' && flat);
     if (m !== 'hold') {
       pauseMotion();
-      pulseIndex = -1; pulsePhase = 0;
+      pulseIndex = -1; pulsePhase = 0; pulses = [];
       formation = 0; revealed = 0; arrived = false; arrive = 0;
       rows.forEach(rw => { rw.style.transform = ''; rw.style.opacity = ''; });
       title.style.transform = ''; title.style.opacity = '';
@@ -809,7 +823,7 @@ function setup(sec, ctx) {
     flatFor = flat ? flatFor + dt : 0;
     const base = flat ? lineYF : lineY, offs = flat ? offF : off3;
     byYear.forEach((rw, j) => put(rw, base - p + offs[j]));
-    put(title, flat ? capH + topF - p : lineY - p - titleH - 10 * u);
+    put(title, flat ? capH + topF - p : lineY - p - titleH - TITLE_AIR * u);
     if (flat && flatFor > .7) { pauseMotion(); return; }                              /* the settled List does not draw or advance the flame */
     /* Nothing rises before the stage is held. Formation follows scroll and reverses to a flat
        field at p=0; the renderer evolves the formed flame's pose independently with time. */
@@ -817,7 +831,7 @@ function setup(sec, ctx) {
     const top = ys[N - 1], start = sc.summit + sc.revealSoft, end = sc.foot - sc.revealSoft;
     const reveal = top - (p + Hu * .28) / v;
     revealed = formation * clamp((start - reveal) / Math.max(.001, start - end));
-    if (formation === 0) { pulseIndex = -1; pulsePhase = 0; }
+    if (formation === 0) { pulseIndex = -1; pulsePhase = 0; pulses = []; }
     /* A parallel artwork row and the DOM year rule share one -5-degree line. Its endpoint
        at U=sqrt(2) rises by scale*SE*sqrt(2), so offset the canvas camera by the same amount. */
     sc.view(scale, W * CX, lineY + scale * SE * Math.SQRT2, top - p / v);
@@ -828,8 +842,8 @@ function setup(sec, ctx) {
     const on = f => top - (p + Hu * (f - CY_OPEN)) / v, grown = smooth(p / (.6 * Hu));
     const lo = on(lerp(WIN[2], WIN[3], grown)), hi = on(lerp(WIN[0], WIN[1], grown)), c = (lo + hi) / 2, half = (hi - lo) / 2;
     motionActive = !flat && formation > 0 && r.top < vh && r.bottom > 0 && !document.hidden;
-    const pulse = readingPulse(c, dt, motionActive);
-    sc.set({ reveal, formation, motionActive, window: [lo, hi], pulse, planes: ys.map(y => DIM + (1 - DIM) * clamp(1 - Math.max(0, Math.abs(y - c) - half) / (.5 * sc.g))) });
+    const running = readingPulse(c, dt, motionActive);
+    sc.set({ reveal, formation, motionActive, window: [lo, hi], pulses: running, planes: ys.map(y => DIM + (1 - DIM) * clamp(1 - Math.max(0, Math.abs(y - c) - half) / (.5 * sc.g))) });
     sc.frame(dt); watch();
   };
   /* if this ever fails, the years go back to the plain list: no reader is left with a stage that does not move */
@@ -857,7 +871,7 @@ function setup(sec, ctx) {
     if (sc) { try { sc.destroy(); } catch (e) {} sc = null; }
   });
   frame.push(safe);
-  return { state: () => ({ cap: sc ? sc.cap : null, scFor, mode, choice, flat, fade: +fade.toFixed(2), travel: Math.round(T), run: runH, levels: N, p: Math.round(at), arrive: +formation.toFixed(2), formation: +formation.toFixed(4), progress: T > 0 ? +(at / T).toFixed(4) : 0, motionActive, revealed: +revealed.toFixed(3), pulse: { index: pulseIndex, phase: +pulsePhase.toFixed(4) }, failed, ready: !!sc, built,
+  return { state: () => ({ cap: sc ? sc.cap : null, scFor, mode, choice, flat, fade: +fade.toFixed(2), travel: Math.round(T), run: runH, levels: N, p: Math.round(at), arrive: +formation.toFixed(2), formation: +formation.toFixed(4), progress: T > 0 ? +(at / T).toFixed(4) : 0, motionActive, revealed: +revealed.toFixed(3), pulse: { index: pulseIndex, phase: +pulsePhase.toFixed(4) }, pulses: pulses.map(pl => [pl.index, +pl.phase.toFixed(3)]), failed, ready: !!sc, built,
     lines3: off3.map(o => Math.round(lineY - at + o)), linesF: offF.map(o => Math.round(lineYF - at + o)), cornerX: Math.round(cornerX),
     corner: sc ? sc.px(sc.S, ys[N - 1], -sc.S).map(Math.round) : null, corner2: sc ? sc.px(sc.S, ys[N - 1], sc.S).map(Math.round) : null }) };
 }
