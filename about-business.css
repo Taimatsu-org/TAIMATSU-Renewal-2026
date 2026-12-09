@@ -1,4 +1,4 @@
-/* TAIMATSU corporate site: styles of the About Us and Business sections. Built 2026-12-10 00:05 (build-webflow.py). */
+/* TAIMATSU corporate site: styles of the About Us and Business sections. Built 2026-12-10 01:31 (build-webflow.py). */
 @import url("https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@900&display=swap");
 
 /* ---- v2.css ---- */
@@ -273,7 +273,7 @@
 .v2-b .v2-barrow{width:calc(var(--bu) * 2.25rem);height:calc(var(--bu) * 2.25rem)}
 .v2-b .v2-bcaret,.v2-b .v2-bcaret svg{width:calc(var(--bu) * 1rem);height:calc(var(--bu) * 1rem)}
 .v2-b .v2-hd-j.service-title{font-size:calc(var(--bu) * 2.5rem)}
-.v2-b .v2-tx .rich-text-blog.japanese{font-size:calc(var(--bu) * .9375rem)}      /* 15px at 1512: the History list size (font audit 9 Dec); BJ: the small MVPP text stays small */
+.v2-b .v2-tx .rich-text-blog.japanese{font-size:calc(var(--bu) * 1rem)}      /* 16px at 1512, the History list's desktop size; phones 15px, its phone size (font audit 9 and 10 Dec; BJ: the small MVPP text stays small) */
 }
 /* PHONES AND TABLETS, card version (BJ 8 Dec: "it is currently depending on how much text content the layout will shift,
    and introduce a lot of empty spaces. This needs to be a bulletproof section ... I will need to have the illustrations or
@@ -553,11 +553,23 @@
 
 /* Font audit (BJ 9 Dec: "remove near-duplicates; the small MVPP text stays small"). Sizes 1 to 2px apart in the same
    typeface and weight became one: the Values texts take the intro's 18px at full width (were 17.6px), the Mission to
-   Policy body the History list's 15px on every size (was 16px: smaller, never larger), the slim titles the caption 20px,
-   and the Mission to Policy tabs the History months' letter spacing. */
+   Policy body the History list's size (16px on desktop as before, 15px on phones where the list is 15px), the slim titles
+   the caption 20px, and the Mission to Policy tabs the History months' letter spacing. */
 @media (min-width:992px){.v2-about .v2-vt.paragraph.japanese.vw{font-size:min(1.2vw,1.125rem)}}
 @media (max-width:991.98px){.v2-about .v2-tx .rich-text-blog.japanese{font-size:.9375rem}}
 .v2-bprog button{letter-spacing:.03em}
+
+/* QA 10 Dec. The History's caption row fades with the rock as the page turns light after it (it stayed white on the light
+   grey). The Home brand cards line up with the recruitment cards below them (1350px, as the old cards did). A leader's
+   text over the photo: every division they lead with its own line; where a photo is too short for it, the lines get
+   smaller, then only the division names stay (v2.js fit), so nothing is ever cut. */
+.v2-hist>.v2-rowhead{opacity:clamp(0,calc(var(--v2-night,1) * 2 - 1),1)}
+.v2-home .v2-cardwrap>.hover-components{max-width:1350px;margin-left:auto;margin-right:auto}
+@media (max-width:767px){.v2-home .v2-cardwrap{padding-left:.9375rem;padding-right:.9375rem}}      /* the site's 15px phone margin, as the recruitment cards */      /* the wrapper itself is held full width by the site's container-fluid */
+.v2-cov b+span+b{margin-top:.7rem}
+.v2-cov.v2-tight span{margin-top:.45rem;font-size:clamp(10.5px,5.9cqw,12.5px);line-height:1.5}
+.v2-cov.v2-tight b+span+b{margin-top:.5rem}
+.v2-cov.v2-short span{display:none}
 
 /* ---- hist.css ---- */
 /* The History section inside the About Us block (6 Dec 2026). Preview only.
