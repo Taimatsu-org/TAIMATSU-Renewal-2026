@@ -1,4 +1,4 @@
-/* TAIMATSU corporate site: styles of the About Us and Business sections. Built 2026-12-09 15:15 (build-webflow.py). */
+/* TAIMATSU corporate site: styles of the About Us and Business sections. Built 2026-12-09 15:41 (build-webflow.py). */
 @import url("https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@900&display=swap");
 
 /* ---- v2.css ---- */
@@ -30,9 +30,11 @@
 .v2-introwrap,.v2-sec{position:relative}
 .v2-cols{z-index:-1;--fi:12rem;--fo:0rem;-webkit-mask-image:var(--fm);mask-image:var(--fm);
   --fm:linear-gradient(to bottom,transparent 0,rgb(0 0 0/.06) calc(var(--fi) * .15),rgb(0 0 0/.22) calc(var(--fi) * .3),rgb(0 0 0/.45) calc(var(--fi) * .45),rgb(0 0 0/.68) calc(var(--fi) * .6),rgb(0 0 0/.86) calc(var(--fi) * .75),rgb(0 0 0/.97) calc(var(--fi) * .9),#000 var(--fi),#000 calc(100% - var(--fo)),rgb(0 0 0/.97) calc(100% - var(--fo) * .9),rgb(0 0 0/.86) calc(100% - var(--fo) * .75),rgb(0 0 0/.68) calc(100% - var(--fo) * .6),rgb(0 0 0/.45) calc(100% - var(--fo) * .45),rgb(0 0 0/.22) calc(100% - var(--fo) * .3),rgb(0 0 0/.06) calc(100% - var(--fo) * .15),transparent 100%)}
-/* in a section the lines start under its label row and come in over the section name */
-.v2-sec>.v2-cols{top:3.875rem;--fi:9rem}
-.v2-sec:last-of-type>.v2-cols{--fo:12rem}
+/* in a section the lines live with the cards: they start 3rem above them, just under the section name, and come in over that
+   gap, so they never run behind the name or its line (BJ 9 Dec). The intro has none. */
+.v2-cardwrap{position:relative}
+.v2-cardwrap>.v2-cols{top:-3rem;--fi:3rem}
+.v2-sec:last-of-type .v2-cols{--fo:12rem}
 /* no numbers on the cards: only the sections are numbered, as on the other pages (BJ 8 Dec, option B) */
 .v2-biz .v2-cardwrap .project_number-container{display:none}
 @media (max-width:767px){.v2-cols{display:none}}
