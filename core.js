@@ -48,6 +48,22 @@ function initLenis() {
 function destroyLenis() {
   if (window.lenis?.destroy) window.lenis.destroy();
 }
+// The home hero's fire (FluidSimulation, from the site's head script). That script starts it by itself only when the address
+// is "/" or ends in "/home", so the English home (/en) never got it on a fresh load: switching language loads the page
+// afresh, as do a reload and any outside link (BJ 9 Dec: "most of the time the homepage hero section will not have the WebGL
+// fire interaction"). This starts it on every home page, Japanese or English, unless it already runs on this canvas, and
+// clears the script's "initializing" lock first so a start that failed half way can never block the next one.
+function startHomeFire() {
+  if (typeof initFluidSimulation !== "function") return;
+  const c = document.getElementById("fire");
+  if (!c) return;
+  const F = window.FluidSimulation;
+  if (F && !F.isDestroyed && F.canvas === c) return;
+  if (c._fluidSimInitialized) c._fluidSimDestroyed = true;
+  window._fluidSimInitializing = false;
+  window._fluidSimAttempts = 0;
+  initFluidSimulation();
+}
 // UnicornStudio fade in
 function initUnicornFadeIn() {
   const container = document.querySelector("[data-us-project]");
@@ -1179,10 +1195,7 @@ function resetWebflow(data) {
     }, 200);
     setTimeout(() => {
       if (window.FluidSimulation?.destroy) window.FluidSimulation.destroy();
-      window._fluidSimAttempts = 0;
-      if (typeof initFluidSimulation === "function") {
-        initFluidSimulation();
-      }
+      startHomeFire();
     }, 200);
   } else if (ns === "company") {
     if (typeof initCountUpAnimations === "function") initCountUpAnimations();
@@ -1432,6 +1445,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     if (ns === "home" && typeof initSplitLines === "function") initSplitLines();
     if (ns === "home" && typeof initBestVentureButton === "function")
       initBestVentureButton();
+    if (ns === "home") startHomeFire();
     if (ns === "recruit") {
       if (typeof initRecruitSVG === "function") initRecruitSVG();
       if (typeof initRecruitSwiper === "function") initRecruitSwiper();
