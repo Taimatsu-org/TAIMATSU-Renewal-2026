@@ -523,27 +523,27 @@ function initCountUpAnimations() {
   const nums = [
     [1, 2023, { useGrouping: false }],
     [2, 274],
-    [3, 5],
-    [4, 300],
-    [5, 57],
-    [6, 43],
-    [7, 20],
-    [8, 1],
-    [9, 79],
+    [3, 7],
+    [4, 332],
+    [5, 59],
+    [6, 41],
+    [7, 31],
+    [8, 6],
+    [9, 63],
     [10, 239],
     [11, 126],
     [12, 1],
-    [13, 19],
+    [13, 30],
     [14, 9000, { useGrouping: false }],
     [15, 4.9, { decimalPlaces: 1 }],
-    [16, 80],
-    [17, 15],
-    [18, 5],
+    [16, 52],
+    [17, 38],
+    [18, 7],
     [19, 166],
     [20, 15],
     [21, 12],
-    [22, 300],
-    [23, 56],
+    [22, 332],
+    [23, 53],
     [24, 9],
   ];
   nums.forEach((n) => {
@@ -788,9 +788,9 @@ function initPieChart() {
     Chart.register(ChartDeferred);
   const lang = document.documentElement.lang;
   const labels = lang.startsWith("en")
-    ? ["20s", "30s", "40s", "10s"]
-    : ["20代", "30代", "40代", "10代"];
-  const data = [59, 32, 3, 6],
+    ? ["20s", "30s", "40s+", "10s"]
+    : ["20代", "30代", "40代以上", "10代"];
+  const data = [52, 38, 7, 3],
     colors = ["#e8741f", "#ED9652", "#F2B885", "#F7DAB8"];
   let labelsCreated = false;
   pieChartInstance = new Chart(canvas.getContext("2d"), {
