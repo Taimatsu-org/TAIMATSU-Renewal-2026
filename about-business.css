@@ -1,4 +1,4 @@
-/* TAIMATSU corporate site: styles of the About Us and Business sections. Built 2026-12-09 16:25 (build-webflow.py). */
+/* TAIMATSU corporate site: styles of the About Us and Business sections. Built 2026-12-09 23:20 (build-webflow.py). */
 @import url("https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@900&display=swap");
 
 /* ---- v2.css ---- */
@@ -411,12 +411,38 @@
 .v2-cardwrap{padding:0 var(--pad) 7.5rem;font-size:18px;line-height:1.5;letter-spacing:-.63px;color:#000}
 /* on the live page the three cards are held to 1350px in the middle; here they follow the section's columns, in line with its heading */
 .v2-cardwrap .hover-components{max-width:none;margin-left:0;margin-right:0}
-.v2-cardwrap .tmb-photo{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;filter:brightness(82%)}
+.v2-cardwrap .tmb-photo{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;filter:brightness(92%)}
 .v2-cardwrap .vertical-cards{background:#141414}
-.v2-cardwrap .vertical-cards>.hover_video_wrapper::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(to bottom,rgba(8,8,8,.34) 0%,rgba(8,8,8,0) 26%),linear-gradient(to top,rgba(8,8,8,.76) 0%,rgba(8,8,8,.58) 44%,rgba(8,8,8,0) 84%)}
+/* lighter on hover (BJ 9 Dec: "a little bit too dark ... the video on the back is hard to see"): the videos at 90% instead of the
+   site's 70%, a clear top half, and the shade only under the words, with a soft shadow on the words themselves */
+.v2-cardwrap .video-d,.v2-cardwrap .video-m{filter:brightness(90%)}
+.v2-cardwrap .vertical-cards>.hover_video_wrapper::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(to bottom,rgba(8,8,8,.22) 0%,rgba(8,8,8,0) 18%),linear-gradient(to top,rgba(8,8,8,.66) 0%,rgba(8,8,8,.52) 24%,rgba(8,8,8,.3) 44%,rgba(8,8,8,.08) 60%,rgba(8,8,8,0) 72%)}
+.v2-cardwrap .hover_video-info{text-shadow:0 1px 2px rgba(0,0,0,.32),0 0 24px rgba(0,0,0,.34)}
+.v2-cardwrap .v2-photo>.hover_video_wrapper::after{background:linear-gradient(to bottom,rgba(8,8,8,.22) 0%,rgba(8,8,8,0) 18%),linear-gradient(to top,rgba(8,8,8,.78) 0%,rgba(8,8,8,.66) 28%,rgba(8,8,8,.44) 48%,rgba(8,8,8,.14) 62%,rgba(8,8,8,0) 76%)}
 .v2-cardwrap .hover_video-cover{transform:translateZ(0)}
 .v2-cardwrap .tmb-nolink{cursor:default}
 .v2-cardwrap .tmb-nolink .hover_caret{display:none}
+/* every arrow in the same corner at the same size, whether a card has one place to go or two (BJ 9 Dec) */
+.v2-cardwrap .hover_caret{right:28px;bottom:24px}
+/* MUSASHI JAPAN: a bar in two halves across the foot, the online store and the brand site (BJ 9 Dec, option B). Its
+   arrows make the site's own move: once the cover has lifted they slide out and a copy slides in (about 0.85 s in, 1 s long) */
+.v2-cardwrap .v2-two{cursor:default}
+.v2-cardwrap .v2-two .hover_caret{visibility:hidden}
+.v2-cardwrap .v2-two .hover_video-info{bottom:calc(64px + 9%)}
+.v2-bar{position:absolute;z-index:4;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr 1fr;height:64px;border-top:1px solid rgba(0,0,0,.14);transition:border-color .5s}
+.v2-bl{display:flex;justify-content:space-between;align-items:center;padding:0 28px;color:#000;text-decoration:none;font:700 14px/14px Inter,sans-serif;letter-spacing:-.63px;transition:background-color .4s,color .4s}      /* the card's own label style ("Brand") */
+.v2-bl+.v2-bl{border-left:1px solid rgba(0,0,0,.14);transition:background-color .4s,color .4s,border-color .5s}
+.v2-ar{position:relative;flex:none;display:block;width:1rem;height:1rem;overflow:hidden}
+.v2-ar i{position:absolute;inset:0;display:block}
+.v2-ar svg{display:block;width:1rem;height:1rem}
+.v2-c2{transform:translateX(-100%)}
+.v2-two:hover .v2-bar{border-top-color:rgba(255,255,255,.3)}
+.v2-two:hover .v2-bl{color:#fff}
+.v2-two:hover .v2-bl+.v2-bl{border-left-color:rgba(255,255,255,.3)}
+.v2-two:hover .v2-c1{transform:translateX(100%);transition:transform 1s cubic-bezier(.645,.045,.355,1) .85s}
+.v2-two:hover .v2-c2{transform:translateX(0);transition:transform 1s cubic-bezier(.645,.045,.355,1) .85s}
+.v2-two .v2-bl:hover{background:#fff;color:#000}
+.v2-bl:focus-visible{outline:2px solid #e8741f;outline-offset:-2px}
 .v2-cardwrap .vertical-cards:focus-visible{outline:none}
 .v2-cardwrap .vertical-cards:focus-visible::after{content:"";position:absolute;inset:0;z-index:5;border:2px solid #e8741f;pointer-events:none}
 .v2-cardwrap .brand--logo-thumbnail[data-tmb-logo="fe"]{width:27%}
@@ -427,6 +453,10 @@
 @media (min-width:992px){.v2-cardwrap .hover_video_wrapper{height:max(30rem,min(90vh,calc(100vh - 3.875rem - 3rem)))}}
 @media (max-width:767px){
 .v2-cardwrap .brand--logo-thumbnail-mob.blend-normal{filter:brightness(0) invert(1)}
+.v2-bl{color:#fff}
+.v2-bar{border-top-color:rgba(255,255,255,.3)}
+.v2-bl+.v2-bl{border-left-color:rgba(255,255,255,.3)}
+.v2-cardwrap .v2-two .hover_video-info{bottom:calc(64px + 6%)}
 .v2-cardwrap .brand--logo-thumbnail-mob[data-tmb-logo="fe"]{width:17%}
 .v2-cardwrap .brand--logo-thumbnail-mob[data-tmb-logo="exp"]{width:21%}
 .v2-cardwrap .brand--logo-thumbnail-mob[data-tmb-logo="itto"]{width:23%}
