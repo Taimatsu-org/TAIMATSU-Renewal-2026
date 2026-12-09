@@ -803,11 +803,12 @@ function initPieChart() {
   )
     Chart.register(ChartDeferred);
   const lang = document.documentElement.lang;
+  // age split from Ryohei Akamune, 9 Dec 2026 (289 people): 10s 8, 20s 149, 30s 110, 40s 18, 50s 2, 60s 2
   const labels = lang.startsWith("en")
-    ? ["20s", "30s", "40s+", "10s"]
-    : ["20代", "30代", "40代以上", "10代"];
-  const data = [52, 38, 7, 3],
-    colors = ["#e8741f", "#ED9652", "#F2B885", "#F7DAB8"];
+    ? ["20s", "30s", "40s", "50s", "60s", "10s"]
+    : ["20代", "30代", "40代", "50代", "60代", "10代"];
+  const data = [51.6, 38.1, 6.2, 0.7, 0.7, 2.8],
+    colors = ["#e8741f", "#ED9652", "#F2B885", "#F4C39C", "#F6CFAB", "#F7DAB8"];
   let labelsCreated = false;
   pieChartInstance = new Chart(canvas.getContext("2d"), {
     type: "doughnut",
@@ -874,7 +875,7 @@ function initPieChart() {
           const clash = (p, q) =>
             Math.abs(p.x - q.x) < (p.w + q.w) / 2 + 8 &&
             Math.abs(p.y - q.y) < (p.h + q.h) / 2 + 2;
-          for (let k = 0; k < 40 && ring.length > 1; k++) {
+          for (let k = 0; k < 240 && ring.length > 1; k++) {
             let moved = false;
             ring.forEach((p, i) => {
               const q = ring[(i + 1) % ring.length];
