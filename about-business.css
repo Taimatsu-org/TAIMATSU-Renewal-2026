@@ -1,4 +1,4 @@
-/* TAIMATSU corporate site: styles of the About Us and Business sections. Built 2026-12-09 23:20 (build-webflow.py). */
+/* TAIMATSU corporate site: styles of the About Us and Business sections. Built 2026-12-09 23:29 (build-webflow.py). */
 @import url("https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@900&display=swap");
 
 /* ---- v2.css ---- */
@@ -424,8 +424,9 @@
 .v2-cardwrap .tmb-nolink .hover_caret{display:none}
 /* every arrow in the same corner at the same size, whether a card has one place to go or two (BJ 9 Dec) */
 .v2-cardwrap .hover_caret{right:28px;bottom:24px}
-/* MUSASHI JAPAN: a bar in two halves across the foot, the online store and the brand site (BJ 9 Dec, option B). Its
-   arrows make the site's own move: once the cover has lifted they slide out and a copy slides in (about 0.85 s in, 1 s long) */
+/* the arrow points up and to the right and travels that way: its sliding window is turned 45 degrees (BJ 9 Dec) */
+.v2-cardwrap .hover_caret .svg-wrap,.v2-ar{transform:rotate(-45deg)}
+/* MUSASHI JAPAN: a bar in two halves across the foot, the online store and the brand site (BJ 9 Dec, option B) */
 .v2-cardwrap .v2-two{cursor:default}
 .v2-cardwrap .v2-two .hover_caret{visibility:hidden}
 .v2-cardwrap .v2-two .hover_video-info{bottom:calc(64px + 9%)}
@@ -435,12 +436,14 @@
 .v2-ar{position:relative;flex:none;display:block;width:1rem;height:1rem;overflow:hidden}
 .v2-ar i{position:absolute;inset:0;display:block}
 .v2-ar svg{display:block;width:1rem;height:1rem}
+.v2-ar i{display:flex;align-items:center}
 .v2-c2{transform:translateX(-100%)}
 .v2-two:hover .v2-bar{border-top-color:rgba(255,255,255,.3)}
 .v2-two:hover .v2-bl{color:#fff}
 .v2-two:hover .v2-bl+.v2-bl{border-left-color:rgba(255,255,255,.3)}
-.v2-two:hover .v2-c1{transform:translateX(100%);transition:transform 1s cubic-bezier(.645,.045,.355,1) .85s}
-.v2-two:hover .v2-c2{transform:translateX(0);transition:transform 1s cubic-bezier(.645,.045,.355,1) .85s}
+/* each arrow moves only while its own button is pointed at (BJ 9 Dec), with the site's movement: out along the diagonal and a copy in, 1 s */
+.v2-two .v2-bl:hover .v2-c1{transform:translateX(100%);transition:transform 1s cubic-bezier(.645,.045,.355,1)}
+.v2-two .v2-bl:hover .v2-c2{transform:translateX(0);transition:transform 1s cubic-bezier(.645,.045,.355,1)}
 .v2-two .v2-bl:hover{background:#fff;color:#000}
 .v2-bl:focus-visible{outline:2px solid #e8741f;outline-offset:-2px}
 .v2-cardwrap .vertical-cards:focus-visible{outline:none}
