@@ -312,8 +312,14 @@ function initColorReveal() {
       });
       return Array.from(existing);
     }
+    // English (mostly Latin letters, words between spaces) is split into words first, then letters, so a line can only
+    // break between words; letters alone let the English home break "divers / e" (UX review, 10 Dec). Japanese stays
+    // letters only: it breaks between any two characters and has no spaces to split words on.
+    const txt0 = el.textContent || "";
+    const latin = (txt0.match(/[A-Za-z]/g) || []).length > 0.5 * txt0.replace(/\s/g, "").length;
     if (typeof SplitText !== "undefined") {
-      const s = new SplitText(el, { type: "chars", charsClass: "reveal-char" });
+      const s = new SplitText(el, latin ? { type: "words,chars", wordsClass: "reveal-word", charsClass: "reveal-char" } : { type: "chars", charsClass: "reveal-char" });
+      if (latin && s.words) s.words.forEach((w) => { w.style.display = "inline-block"; w.style.whiteSpace = "nowrap"; });
       el._splitInstance = s;
       s.chars.forEach((c) => gsap.set(c, { color: CFG.colors.initial }));
       return s.chars;
@@ -321,7 +327,15 @@ function initColorReveal() {
     const txt = el.textContent || el.innerText;
     el.innerHTML = "";
     const chars = [];
+    let word = null;
     for (let i = 0; i < txt.length; i++) {
+      if (txt[i] === " ") {
+        word = null;
+        if (latin) {
+          el.appendChild(document.createTextNode(" "));
+          continue;
+        }
+      }
       const span = document.createElement("span");
       span.className = "reveal-char";
       span.style.display = "inline-block";
@@ -331,7 +345,16 @@ function initColorReveal() {
       } else span.textContent = txt[i];
       span.style.color = CFG.colors.initial;
       chars.push(span);
-      el.appendChild(span);
+      if (latin) {
+        if (!word) {
+          word = document.createElement("span");
+          word.className = "reveal-word";
+          word.style.display = "inline-block";
+          word.style.whiteSpace = "nowrap";
+          el.appendChild(word);
+        }
+        word.appendChild(span);
+      } else el.appendChild(span);
     }
     return chars;
   }
