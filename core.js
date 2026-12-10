@@ -23,7 +23,7 @@ if (typeof SplitText !== "undefined") gsap.registerPlugin(SplitText);
     }
     // Re-measure whenever the page height changes (accordion expand, Finsweet
     // render/filter, late images, pin-spacing). lenis's built-in observer
-    // watches <html>, which can miss scrollHeight growth — so its scroll
+    // watches <html>, which can miss scrollHeight growth, so its scroll
     // limit gets stuck too short and you can't scroll to the bottom.
     if (typeof ResizeObserver !== "undefined") {
       let resizeT;
@@ -201,6 +201,20 @@ function initWebflowURLCleanup() {
   if (window.location.hash)
     history.replaceState(null, null, window.location.pathname);
 }
+// Flash letters: each letter fades in (or out) while a short flicker runs beside it on its own timeline, and that flicker
+// ends on the opposite state. After a late frame (a busy page, a slow phone, a tab brought to the front) the flicker could
+// finish after the fade and leave letters of a page title hidden for good (BJ 10 Dec: "it will not display all of the flashing
+// texts"). When a letter's own fade ends, its flicker is stopped and the letter is set to where the fade ends.
+function flashEnd(alpha) {
+  return function () {
+    const char = this.targets()[0];
+    if (char._flashTl) {
+      char._flashTl.kill();
+      char._flashTl = null;
+    }
+    gsap.set(char, { autoAlpha: alpha });
+  };
+}
 // Flash unreveal
 function unreavealFlashElements() {
   return new Promise((resolve) => {
@@ -230,7 +244,9 @@ function unreavealFlashElements() {
               ftl
                 .to(char, { autoAlpha: 0, duration: 0.08, ease: "none" })
                 .to(char, { autoAlpha: 1, duration: 0.08, ease: "none" });
+            char._flashTl = ftl;
           },
+          onComplete: flashEnd(0),
         },
       });
     });
@@ -281,7 +297,9 @@ function initFlashReveal() {
             ftl
               .to(char, { autoAlpha: 1, duration: 0.08, ease: "none" })
               .to(char, { autoAlpha: 0, duration: 0.08, ease: "none" });
+          char._flashTl = ftl;
         },
+        onComplete: flashEnd(1),
       },
     });
     if (trigger === "load") tl.play();
@@ -1033,7 +1051,7 @@ function reinitWebflowLottie() {
     els.forEach((el) => {
       if (el.hasAttribute("data-lottie-initialized")) return;
       const src = el.getAttribute("data-src");
-      if (!src) return; // no source — skip WITHOUT clearing (don't break native Lottie)
+      if (!src) return; // no source, skip WITHOUT clearing (don't break native Lottie)
       el.innerHTML = "";
       el.setAttribute("data-lottie-initialized", "true");
       const anim = lottie.loadAnimation({
@@ -1328,7 +1346,7 @@ function resetWebflow(data) {
     if (typeof initCountUpAnimations === "function") initCountUpAnimations();
     if (typeof initPieChart === "function") initPieChart();
   }
-  // barba swapped the DOM — tell Finsweet to re-scan it so the new page's
+  // barba swapped the DOM, tell Finsweet to re-scan it so the new page's
   // list (filter / pagination / items) re-renders. Only here, never on first
   // load (resetWebflow runs only on barba navigation).
   if (typeof window.reinitFinsweet === "function") window.reinitFinsweet();
@@ -1577,7 +1595,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     if (typeof window.initPageFromMain === "function") {
       window.initPageFromMain(ns);
     }
-    // render Lottie on first load (the only renderer in this codebase — it
+    // render Lottie on first load (the only renderer in this codebase, it
     // was defined but never called, so Lottie never got drawn)
     if (typeof reinitWebflowLottie === "function") reinitWebflowLottie();
   }, 100);

@@ -19,7 +19,7 @@ function fillEmptyPositionDescriptions() {
 }
 
 // The staff-voices swiper uses a fade effect, which stacks every slide in the
-// same place — so a click always lands on the topmost (last) slide and every
+// same place, so a click always lands on the topmost (last) slide and every
 // link goes to the last article. Make ONLY the active slide clickable so the
 // click reaches the slide you actually see. (Covers recruit + interview.)
 (function () {
@@ -52,7 +52,7 @@ function setFinsweetFilterValues() {
 }
 
 // Barba swaps the DOM without a page reload, so Finsweet (already loaded from
-// the first page) must be told to re-scan the new container — otherwise the
+// the first page) must be told to re-scan the new container, otherwise the
 // list never re-renders and filter / pagination / the items themselves are
 // missing. Call this ONLY on a barba navigation (not first load, where
 // Finsweet auto-initializes). @finsweet/attributes@2.7 exposes destroy + load.
@@ -168,7 +168,7 @@ function initRecruitPageFeatures() {
     );
   }
 
-  // 2. Division filter — Close + scroll to list top
+  // 2. Division filter: Close + scroll to list top
   const FILTER_SCROLL_OFFSET = 100;
   function scrollToPositionListTop() {
     const listEl =
@@ -217,7 +217,7 @@ function initRecruitPageFeatures() {
     filterClearBtn.addEventListener("click", scrollToPositionListTop);
   }
 
-  // 3. Division description switcher — delegated on the recruit container so it
+  // 3. Division description switcher: delegated on the recruit container so it
   // fires no matter when the filter radios / .division-desc actually render
   // (direct binding missed them when they weren't in the DOM yet).
   function updateDivisionDesc() {
@@ -387,7 +387,7 @@ function cleanupRecruitSwiper() {
 }
 
 // Build the interview links on the staff-voices swiper from each slide's slug
-// (locale-aware). Idempotent — just sets href on existing anchors, safe to
+// (locale-aware). Idempotent, just sets href on existing anchors, safe to
 // re-run and a no-op on pages without the swiper.
 function initStaffVoicesSwiperLinks() {
   document
@@ -1314,6 +1314,16 @@ function playFlashRevealIn(container) {
               .to(char, { autoAlpha: 1, duration: 0.08, ease: "none" })
               .to(char, { autoAlpha: 0, duration: 0.08, ease: "none" });
           }
+          char._flashTl = ftl;
+        },
+        // the letter's own fade decides where it ends (core.js flashEnd): its flicker can no longer leave it hidden
+        onComplete: function () {
+          var char = this.targets()[0];
+          if (char._flashTl) {
+            char._flashTl.kill();
+            char._flashTl = null;
+          }
+          gsap.set(char, { autoAlpha: 1 });
         },
       },
     });
@@ -1512,7 +1522,7 @@ function initTabContentReveal() {
 }
 
 // ============================================
-// Company Page — Division SVG Color Effect
+// Company Page: Division SVG Color Effect
 // ============================================
 let _companyObserver = null;
 
@@ -1548,7 +1558,7 @@ function initCompanyPage() {
       });
     },
     // Detection zone collapsed to a 1px line at the vertical center of the
-    // viewport. A section is "active" when it crosses that center line —
+    // viewport. A section is "active" when it crosses that center line,
     // works for any section height (threshold:0.5 never fired for sections
     // taller than the viewport, which is why the effect didn't run).
     { rootMargin: "-50% 0px -50% 0px", threshold: 0 },
@@ -1582,6 +1592,7 @@ function initLocalizationSwitcher() {
     link.dataset.localeInit = "true";
 
     link.addEventListener("click", function (e) {
+      syncLocalizationLinks();
       const href = this.getAttribute("href");
       if (!href) return;
       try {
@@ -1595,6 +1606,9 @@ function initLocalizationSwitcher() {
           return;
         }
       } catch (_) {}
+
+      // switching language reloads the page: the home intro (site loader) has been seen, it does not play again (BJ 10 Dec)
+      markSiteVisited();
 
       if (window.innerWidth < 768) {
         return;
@@ -1636,6 +1650,7 @@ function initLocalizationSwitcher() {
 }
 
 function restoreLocalizationCurrent() {
+  syncLocalizationLinks();
   const getLocale = (path) => {
     const m = path.match(/^\/([a-z]{2})(\/|$)/);
     return m ? m[1] : "default";
@@ -1649,7 +1664,55 @@ function restoreLocalizationCurrent() {
       ).pathname;
       const isMatch = getLocale(linkPath) === currentLocale;
       link.classList.toggle("w--current", isMatch);
+      if (isMatch) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
     } catch (_) {}
+  });
+}
+
+// The language links (JA / EN) live in the header, which stays in place when the site changes pages (Barba), so they kept
+// the addresses of the page first opened: switching language went back to that page, often the home page (BJ 10 Dec). They
+// now follow the page on show: the twin addresses from the new page's own header (Webflow writes them, CMS pages included),
+// or, before that page has arrived or if it has none, the same address with /en added or taken away.
+let _localeTwins = null;
+function syncLocalizationLinks(html) {
+  if (html) {
+    try {
+      const doc = new DOMParser().parseFromString(html, "text/html");
+      const twins = {};
+      doc.querySelectorAll(".localization-link").forEach((a) => {
+        const lang = (a.getAttribute("hreflang") || "").toLowerCase();
+        if (lang && a.getAttribute("href")) twins[lang] = a.getAttribute("href");
+      });
+      _localeTwins = Object.keys(twins).length ? { path: null, twins } : null;
+    } catch (_) {
+      _localeTwins = null;
+    }
+  }
+  const path = window.location.pathname;
+  if (_localeTwins && _localeTwins.path === null) _localeTwins.path = path;
+  const own = _localeTwins && _localeTwins.path === path ? _localeTwins.twins : null;
+  const base = path.replace(/^\/en(?=\/|$)/, "") || "/";
+  document.querySelectorAll(".localization-link").forEach((link) => {
+    const lang = (link.getAttribute("hreflang") || "").toLowerCase();
+    if (!lang) return;
+    const href = (own && own[lang]) || (lang.indexOf("en") === 0 ? (base === "/" ? "/en" : "/en" + base) : base);
+    if (link.getAttribute("href") !== href) link.setAttribute("href", href);
+  });
+}
+
+// The home intro (site loader) plays once per visit: core.js skips it when this is set, which nothing did before, so it
+// played on every reload of the home page and after every language switch (BJ 10 Dec: "I don't like that").
+function markSiteVisited() {
+  try {
+    sessionStorage.setItem("barba-navigated", "1");
+  } catch (_) {}
+}
+if (window.barba && window.barba.hooks) {
+  window.barba.hooks.after((data) => {
+    markSiteVisited();
+    syncLocalizationLinks(data && data.next && data.next.html);
+    restoreLocalizationCurrent();
   });
 }
 
@@ -1809,6 +1872,8 @@ Object.assign(window, {
   initLocalizationSwitcher,
   cleanupLocalizationState,
   restoreLocalizationCurrent,
+  syncLocalizationLinks,
+  markSiteVisited,
   initBorderGlow,
   initShinyBtn,
   initHoverPlayOnce,
