@@ -1,4 +1,4 @@
-/* TAIMATSU corporate site: the About Us and Business sections and the Home page's brand cards. Built 2026-12-10 16:21
+/* TAIMATSU corporate site: the About Us and Business sections and the Home page's brand cards. Built 2026-12-10 16:29
    from the project's preview (worklog/corporate-site-briefing/mockups-v2, build-webflow.py); change it there and rebuild,
    not here. Each page has an empty slot in Webflow (<div data-v2-slot="about">, "business" or "home"); the section goes
    there. The old blocks it stands in for stay in Webflow: on About Us our script hides them, elsewhere they carry
@@ -1325,6 +1325,19 @@ function setupCompany(root, off, reduce, page) {
       const had = people.find(x => x.key === key);
       if (had) { had.roles.push(role); had.divs.push(div); } else people.push({ card, roleEl, role, roles: [role], key, divs: [div] });
     });
+  });
+  /* A division head whose division has no section on the page yet (HR org chart of 25 Nov; BJ 10 Dec sent Suzuki-san's
+     photo). His card is a copy of a manager's card with his photo and title. It steps aside by itself as soon as the page has
+     an Internal Control section of its own (a CMS division and its list), so he is never shown twice. */
+  const EXTRA = [{ name: 'Suzuki', role: 'Internal Control Division Manager', div: 'Internal Control Division',
+    img: 'https://cdn.prod.website-files.com/68edcfe95180e579dd4518d4/6b1a529dda0b4def3507dcb3_suzuki-internal-control.webp' }];
+  EXTRA.forEach(x => {
+    if (!people.length || people.some(p => p.roles.some(r => r.indexOf(x.div.replace(' Division', '')) >= 0))) return;
+    const card = people[0].card.cloneNode(true);
+    const h = card.querySelector('.team-title'), r = card.querySelector('.team-role') || h.nextElementSibling, im = card.querySelector('img');
+    h.textContent = x.name; if (r) r.textContent = x.role;
+    if (im) { im.removeAttribute('srcset'); im.removeAttribute('sizes'); im.src = x.img; im.alt = x.name + ', ' + x.role; }
+    people.push({ card, roleEl: r, role: x.role, roles: [x.role], key: x.img, divs: [{ name: x.div, line: '' }] });
   });
   const joined = roles => {
     const tail = ' Division Manager';
