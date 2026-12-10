@@ -1,4 +1,4 @@
-/* TAIMATSU corporate site: styles of the About Us and Business sections. Built 2026-12-10 20:09 (build-webflow.py). */
+/* TAIMATSU corporate site: styles of the About Us and Business sections. Built 2026-12-10 20:26 (build-webflow.py). */
 @import url("https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@900&display=swap");
 
 /* ---- v2.css ---- */
@@ -542,6 +542,21 @@
 .v2-co .v2-person.v2-on .team-image{filter:brightness(.88)}
 .v2-co .v2-person:focus-visible .team-image-wrapper{box-shadow:inset 0 0 0 2px #000}
 @media (hover:hover){.v2-co-stores .v2-person:hover .team-image{filter:brightness(.94)}}
+/* a manager or leader card that opens their interview (BJ 10 Dec, option A; v2.js INTERVIEWS): the whole card is the link,
+   the Business cards' diagonal arrow beside the name (its window turned 45 degrees; on pointing the arrow leaves along the
+   diagonal and a copy comes in, 1 s, only on the way in) */
+.v2-co a.v2-person{display:block;color:inherit;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.v2-nrow{display:flex;align-items:center;justify-content:space-between;gap:.75rem}
+.v2-nrow .team-title{min-width:0}
+.v2-iar{position:relative;flex:none;display:block;width:1rem;height:1rem;overflow:hidden;transform:rotate(-45deg);color:#000;margin-right:.125rem}
+.v2-iar i{position:absolute;inset:0;display:flex;align-items:center}
+.v2-iar svg{display:block;width:1rem;height:1rem}
+.v2-iar .v2-i2{transform:translateX(-100%)}
+@media (hover:hover){.v2-co a.v2-person:hover .v2-iar .v2-i1{transform:translateX(100%);transition:transform 1s cubic-bezier(.645,.045,.355,1)}
+  .v2-co a.v2-person:hover .v2-iar .v2-i2{transform:translateX(0);transition:transform 1s cubic-bezier(.645,.045,.355,1)}}
+.v2-co a.v2-person:active .team-image{filter:brightness(.76);transition-duration:.15s}
+.v2-co a.v2-person:active .v2-nrow{opacity:.6}
+.v2-co a.v2-person:focus-visible{outline:2px solid #000;outline-offset:4px}
 @media (min-width:768px) and (max-width:991.98px){.v2-co-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.v2-co-stores{grid-template-columns:repeat(5,minmax(0,1fr))}}
 @media (max-width:767px){
 .v2-co{padding-bottom:5rem}
