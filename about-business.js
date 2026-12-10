@@ -1,4 +1,4 @@
-/* TAIMATSU corporate site: the About Us and Business sections and the Home page's brand cards. Built 2026-12-10 17:40
+/* TAIMATSU corporate site: the About Us and Business sections and the Home page's brand cards. Built 2026-12-10 17:43
    from the project's preview (worklog/corporate-site-briefing/mockups-v2, build-webflow.py); change it there and rebuild,
    not here. Each page has an empty slot in Webflow (<div data-v2-slot="about">, "business" or "home"); the section goes
    there. The old blocks it stands in for stay in Webflow: on About Us our script hides them, elsewhere they carry
@@ -1364,9 +1364,10 @@ function setupCompany(root, off, reduce, page) {
     c.querySelectorAll('[id]').forEach(e => e.removeAttribute('id'));
     /* the photo's real width in this grid (performance check, 10 Dec): the cards come from the old full-width layout and told
        the browser 940px, so phones fetched the full-size originals (500 to 750 KB each) for a 173px picture. Leaders: 4 across
-       (2 on phones, 3 on tablets); store managers: 7 across (3 on phones, 5 on tablets). */
+       (2 on phones, 3 on tablets); store managers: 7 across (3 on phones, 5 on tablets). On phones the leaders say 160px, a
+       little under their 173px: a sharp iPhone screen then takes Webflow's 500px copy (about 50 KB) instead of the original. */
     const im = c.querySelector('img');
-    if (im && im.getAttribute('srcset')) im.setAttribute('sizes', store ? '(max-width: 767px) 30vw, (max-width: 991px) 19vw, 13vw' : '(max-width: 767px) 45vw, (max-width: 991px) 31vw, 23vw');
+    if (im && im.getAttribute('srcset')) im.setAttribute('sizes', store ? '(max-width: 767px) 30vw, (max-width: 991px) 19vw, 13vw' : '(max-width: 767px) 160px, (max-width: 991px) 31vw, 23vw');
     // a photo with no description gets the person's name and title (screen readers and search; content check 10 Dec)
     if (im && !(im.getAttribute('alt') || '').trim()) {
       const nm = (c.querySelector('.team-title') || {}).textContent || '', rl = role ? role.textContent.trim() : '';
