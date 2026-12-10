@@ -781,8 +781,13 @@ function initRecruitSVG() {
   });
 }
 // Pie chart
-let pieChartInstance = null;
+let pieChartInstance = null,
+  pieSizeWatch = null;
 function cleanupPieChart() {
+  if (pieSizeWatch) {
+    pieSizeWatch.disconnect();
+    pieSizeWatch = null;
+  }
   if (pieChartInstance) {
     pieChartInstance.destroy();
     pieChartInstance = null;
@@ -809,7 +814,12 @@ function initPieChart() {
     : ["20代", "30代", "40代", "50代", "60代", "10代"];
   const data = [51.6, 38.1, 6.2, 0.7, 0.7, 2.8],
     colors = ["#e8741f", "#ED9652", "#F2B885", "#F4C39C", "#F6CFAB", "#F7DAB8"];
-  let labelsCreated = false;
+  // The labels around the ring are page elements. They are laid out again whenever the chart is drawn at a new size (a
+  // window made narrower after loading left them where they were and they ran out of the card; BJ 10 Dec), and always
+  // inside the card, under its title: if one would cross the edge, the ring is drawn a little smaller until all of them fit.
+  // Their places come from the data and the chart's final size, never from a frame of the opening animation.
+  let items = null, fitKey = "", pad = 0, tries = 0;
+  const total = data.reduce((s, v) => s + v, 0);
   pieChartInstance = new Chart(canvas.getContext("2d"), {
     type: "doughnut",
     data: {
@@ -828,6 +838,7 @@ function initPieChart() {
       cutout: "50%",
       aspectRatio: 1,
       events: [],
+      layout: { padding: 0 },
       animation: {
         animateRotate: true,
         animateScale: true,
@@ -849,21 +860,54 @@ function initPieChart() {
       {
         id: "outsideLabels",
         afterRender: (chart) => {
-          if (labelsCreated || !chart.isDatasetVisible(0)) return;
-          const meta = chart.getDatasetMeta(0);
-          if (!meta.data[0] || meta.data[0].outerRadius === 0) return;
-          labelsCreated = true;
-          const cx = chart.width / 2,
-            cy = chart.height / 2,
-            r = meta.data[0].outerRadius,
-            gap = window.innerWidth <= 768 ? 50 : 60;
-          const R = r + gap;
-          const items = meta.data.map((arc, i) => {
-            const lbl = document.createElement("div");
-            lbl.className = "chart-label";
-            lbl.innerHTML = `<div class="pie--numbers-container"><div class="pie-numbers-top"><div class="pie-numbers-number">${data[i]}</div><h4 class="pie-numbers--card-heading">%</h4></div><h4 class="pie-numbers--card-heading">${labels[i]}</h4></div>`;
-            wrapper.appendChild(lbl);
-            return { lbl, a: (arc.startAngle + arc.endAngle) / 2, w: lbl.offsetWidth, h: lbl.offsetHeight };
+          const ca = chart.chartArea;
+          if (!chart.isDatasetVisible(0) || !ca || ca.right - ca.left <= 0) return;
+          if (!items) {
+            let cum = 0;
+            items = data.map((v, i) => {
+              const lbl = document.createElement("div");
+              lbl.className = "chart-label";
+              lbl.innerHTML = `<div class="pie--numbers-container"><div class="pie-numbers-top"><div class="pie-numbers-number">${data[i]}</div><h4 class="pie-numbers--card-heading">%</h4></div><h4 class="pie-numbers--card-heading">${labels[i]}</h4></div>`;
+              wrapper.appendChild(lbl);
+              const a0 = -Math.PI / 2 + (2 * Math.PI * (cum + v / 2)) / total;
+              cum += v;
+              return { lbl, a0 };
+            });
+          }
+          const card = wrapper.closest(".stats-card") || wrapper.parentElement;
+          const wr = wrapper.getBoundingClientRect(), cr = card.getBoundingClientRect(), cs = getComputedStyle(card);
+          const key = [wr.width, wr.height, cr.width, window.innerWidth <= 768].map((v) => (typeof v === "number" ? Math.round(v) : v)).join();
+          if (key !== fitKey) {
+            fitKey = key;
+            tries = 0;
+            if (pad) {
+              pad = 0;
+              chart.options.layout.padding = 0;
+              requestAnimationFrame(() => chart.update("none"));
+              return;
+            }
+          }
+          // the room the labels may use, in the wrapper's own coordinates: the card inside its padding, below its title
+          let top = cr.top + parseFloat(cs.paddingTop) - wr.top;
+          card.querySelectorAll("h4, .numbers--card-heading, [class*=heading]").forEach((h) => {
+            if (wrapper.contains(h)) return;
+            const r = h.getBoundingClientRect();
+            if (r.height && r.bottom <= wr.top + 4) top = Math.max(top, r.bottom - wr.top + 6);
+          });
+          const box = {
+            l: cr.left + parseFloat(cs.paddingLeft) - wr.left,
+            r: cr.right - parseFloat(cs.paddingRight) - wr.left,
+            t: top,
+            b: cr.bottom - parseFloat(cs.paddingBottom) - wr.top,
+          };
+          const cx = (ca.left + ca.right) / 2,
+            cy = (ca.top + ca.bottom) / 2,
+            r = Math.min(ca.right - ca.left, ca.bottom - ca.top) / 2,
+            R = r + (window.innerWidth <= 768 ? 50 : 60);
+          items.forEach((it) => {
+            it.a = it.a0;
+            it.w = it.lbl.offsetWidth;
+            it.h = it.lbl.offsetHeight;
           });
           // small slices side by side put their labels on top of each other: walk them apart along the circle
           const place = (it) => {
@@ -889,14 +933,35 @@ function initPieChart() {
             });
             if (!moved) break;
           }
+          // how far the furthest label would cross the room's edge; if it would, draw the ring smaller and try again
+          const over = Math.max(0, ...items.map((it) => Math.max(box.l - (it.x - it.w / 2), it.x + it.w / 2 - box.r, box.t - (it.y - it.h / 2), it.y + it.h / 2 - box.b)));
+          if (over > 0.5 && tries < 8 && pad < r) {
+            tries++;
+            pad += Math.ceil(over / 0.7) + 1;
+            chart.options.layout.padding = pad;
+            requestAnimationFrame(() => chart.update("none"));
+            return;
+          }
           items.forEach((it) => {
-            it.lbl.style.left = it.x + "px";
-            it.lbl.style.top = it.y + "px";
+            it.lbl.style.left = Math.min(Math.max(it.x, box.l + it.w / 2), box.r - it.w / 2) + "px";
+            it.lbl.style.top = Math.min(Math.max(it.y, box.t + it.h / 2), box.b - it.h / 2) + "px";
           });
         },
       },
     ],
   });
+  // the chart notices a narrower box by itself but not a wider one (a phone turned sideways, a window made wider): watch
+  // the box and redraw at its new size, which also lays the labels out again
+  if (window.ResizeObserver) {
+    let lastW = wrapper.clientWidth;
+    pieSizeWatch = new ResizeObserver(() => {
+      const w = wrapper.clientWidth;
+      if (Math.abs(w - lastW) < 1 || !pieChartInstance) return;
+      lastW = w;
+      pieChartInstance.resize();
+    });
+    pieSizeWatch.observe(wrapper);
+  }
 }
 // Lottie
 let lottieInstances = [];
