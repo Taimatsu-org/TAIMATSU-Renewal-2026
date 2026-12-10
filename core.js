@@ -797,10 +797,37 @@ function cleanupPieChart() {
     ?.querySelectorAll(".chart-label")
     .forEach((el) => el.remove());
 }
+// The chart library is fetched only where the chart is, In Numbers (performance check, 10 Dec: it was loaded on every page
+// as a blocking script, 60 KB before the page's own scripts could start on a slow phone).
+let chartLib = null;
+function loadChartLib() {
+  if (typeof Chart !== "undefined") return Promise.resolve();
+  if (chartLib) return chartLib;
+  const add = (src) =>
+    new Promise((ok, fail) => {
+      const s = document.createElement("script");
+      s.src = src;
+      s.onload = ok;
+      s.onerror = fail;
+      document.head.appendChild(s);
+    });
+  chartLib = add("https://cdn.jsdelivr.net/npm/chart.js@4.2.1/dist/chart.umd.min.js")
+    .then(() => add("https://cdn.jsdelivr.net/npm/chartjs-plugin-deferred@2.0.0/dist/chartjs-plugin-deferred.js"))
+    .catch(() => {
+      chartLib = null;
+    });
+  return chartLib;
+}
 function initPieChart() {
   const wrapper = document.querySelector(".chart-wrapper"),
     canvas = document.getElementById("pieChart");
-  if (!wrapper || !canvas || typeof Chart === "undefined") return;
+  if (!wrapper || !canvas) return;
+  if (typeof Chart === "undefined") {
+    loadChartLib().then(() => {
+      if (typeof Chart !== "undefined" && document.getElementById("pieChart") === canvas) initPieChart();
+    });
+    return;
+  }
   cleanupPieChart();
   if (
     typeof ChartDeferred !== "undefined" &&
