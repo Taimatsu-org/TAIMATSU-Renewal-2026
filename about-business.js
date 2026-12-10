@@ -1,4 +1,4 @@
-/* TAIMATSU corporate site: the About Us and Business sections and the Home page's brand cards. Built 2026-12-10 01:31
+/* TAIMATSU corporate site: the About Us and Business sections and the Home page's brand cards. Built 2026-12-10 10:36
    from the project's preview (worklog/corporate-site-briefing/mockups-v2, build-webflow.py); change it there and rebuild,
    not here. Each page has an empty slot in Webflow (<div data-v2-slot="about">, "business" or "home"); the section goes
    there. The old blocks it stands in for stay in Webflow: on About Us our script hides them, elsewhere they carry
@@ -1385,10 +1385,10 @@ function start() {
     const history = page.querySelector('.section.history');
     const olds = Array.from(page.querySelectorAll('section.shortened')).filter(s => !root.contains(s) && (!history || (s.compareDocumentPosition(history) & 4)));
     if (history && root.querySelector('.v2-hist')) olds.push(history);      /* the block now carries its own History (BJ 6 Dec: "replace the current history section") */
-    olds.forEach(s => s.classList.add('v2-old')); page.classList.add('v2-live');
+    olds.forEach(s => s.classList.add('v2-old')); page.classList.add('v2-live', 'v2-dusk');      /* v2-dusk: the page fades to dark and back around the block (About Us only) */
     const anchor = olds.find(s => s.id === 'Scroll-down');
     if (anchor && !root.id) { anchor.removeAttribute('id'); root.id = 'Scroll-down'; }
-    undo = () => { page.classList.remove('v2-live'); olds.forEach(s => s.classList.remove('v2-old')); if (anchor && root.id === 'Scroll-down') { root.removeAttribute('id'); anchor.id = 'Scroll-down'; } };
+    undo = () => { page.classList.remove('v2-live', 'v2-dusk'); olds.forEach(s => s.classList.remove('v2-old')); if (anchor && root.id === 'Scroll-down') { root.removeAttribute('id'); anchor.id = 'Scroll-down'; } };
   } else {
     /* Business: the card grids and headings this block stands in for carry data-v2-old (set in Webflow; in the preview by serve.py) */
     page.classList.add('v2-live');

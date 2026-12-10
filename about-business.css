@@ -1,4 +1,4 @@
-/* TAIMATSU corporate site: styles of the About Us and Business sections. Built 2026-12-10 01:31 (build-webflow.py). */
+/* TAIMATSU corporate site: styles of the About Us and Business sections. Built 2026-12-10 10:36 (build-webflow.py). */
 @import url("https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@900&display=swap");
 
 /* ---- v2.css ---- */
@@ -64,9 +64,9 @@
    background of the block and of the Values, one and the same black (BJ 4 Dec: the Values were a darker black than the rest). The sections above and below take the same colour. */
 .v2-about{padding-bottom:0}
 .v2-about[data-skin=dark]{--bg:var(--v2-bg,#0b0b0c)}
-.v2-live>.section-top{background-color:var(--v2-bg,#fff)}
+.v2-dusk>.section-top{background-color:var(--v2-bg,#fff)}      /* About Us only (10 Dec: as .v2-live it also painted the Company page's CONTACT white over its orange) */
 /* the section after the block takes the fading colour: the News, now that the block carries its own History (6 Dec) */
-.v2-live>.section.history,.v2-live>.section.history>.white-background,.v2-live>.section.history+.section{background-color:var(--v2-bgv,#fff)}
+.v2-dusk>.section.history,.v2-dusk>.section.history>.white-background,.v2-dusk>.section.history+.section{background-color:var(--v2-bgv,#fff)}
 
 /* Mission to Policy reads like a page (BJ 3 Dec: option A, with the two-column text of B and C). The text scrolls on the left;
    the dot panel stays on the right and takes each statement's movement. Animations only run once the script has started
