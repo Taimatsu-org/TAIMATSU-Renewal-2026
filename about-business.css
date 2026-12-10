@@ -1,4 +1,4 @@
-/* TAIMATSU corporate site: styles of the About Us and Business sections. Built 2026-12-10 18:25 (build-webflow.py). */
+/* TAIMATSU corporate site: styles of the About Us and Business sections. Built 2026-12-10 20:09 (build-webflow.py). */
 @import url("https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@900&display=swap");
 
 /* ---- v2.css ---- */
@@ -598,6 +598,16 @@
 
 /* Company executives on phones: photo above its own name and bio (it stood after the bio, over the next person's name) */
 @media (max-width:767px){.v2-exec>.section-content{grid-row:2!important}.v2-exec>.v2-exec-photo{grid-row:1!important;margin-bottom:8px}}
+
+/* ---- English pages (10 Dec, content.py english / en=True): the same sections with English words. The captions as written
+   (the site's caption style capitalizes every word, "Of" and "To" too); each headline line may wrap inside itself; the Values'
+   slim titles turn sideways like a book spine, untracked and on one line (Japanese stands upright, letter-spaced). ---- */
+.v2-en .hero-caption{text-transform:none}
+.v2-en .v2-hd-j.service-title{white-space:normal;text-wrap:balance}
+.v2-en .v2-vslim span{text-orientation:sideways;letter-spacing:.02em;font-weight:700;font-size:clamp(.8125rem,1.75vh,1rem);white-space:nowrap;min-height:0;flex:0 1 auto;overflow:hidden;text-overflow:ellipsis}
+/* the statement card on a desktop holds the longest English statement within the window, as it does the Japanese one (English
+   runs about a fifth longer): its text a step smaller and closer, 15px at 1512 (Japanese 16px) */
+@media (min-width:992px){.v2-en.v2-b .v2-tx .rich-text-blog.japanese{font-size:calc(var(--bu) * .9375rem);line-height:1.55}}
 
 /* ---- hist.css ---- */
 /* The History section inside the About Us block (6 Dec 2026). Preview only.
