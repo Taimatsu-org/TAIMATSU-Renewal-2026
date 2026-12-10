@@ -1,4 +1,4 @@
-/* TAIMATSU corporate site: the About Us and Business sections and the Home page's brand cards. Built 2026-12-10 17:43
+/* TAIMATSU corporate site: the About Us and Business sections and the Home page's brand cards. Built 2026-12-10 18:25
    from the project's preview (worklog/corporate-site-briefing/mockups-v2, build-webflow.py); change it there and rebuild,
    not here. Each page has an empty slot in Webflow (<div data-v2-slot="about">, "business" or "home"); the section goes
    there. The old blocks it stands in for stay in Webflow: on About Us our script hides them, elsewhere they carry
@@ -1305,6 +1305,14 @@ function setupBiz(root, off, reduce, page) {
    division and the first sentence of its text over the photo. The grids sit inside the page's orange section, so the
    orange background comes in as before. CMS changes flow through: a new manager in a division appears here. */
 function setupCompany(root, off, reduce, page) {
+  /* The executives at the top of the page (their own Webflow blocks, untouched): on phones each photo stood after its own
+     bio, right above the next person's name, so faces read as the wrong people (UX review, 10 Dec). Their rows are marked
+     here and v2.css puts the photo first on phones only; desktop keeps photo and text side by side. */
+  page.querySelectorAll('.grid-12-columns').forEach(row => {
+    const kids = Array.from(row.children), text = kids.find(k => k.classList.contains('section-content'));
+    const photo = kids.find(k => k !== text && k.querySelector('img'));
+    if (text && photo && /(CEO|CPO|CMO|CCO|CFO|COO)\s*[\uFF5C|]/.test(text.textContent)) { row.classList.add('v2-exec'); photo.classList.add('v2-exec-photo'); }
+  });
   const secs = Array.from(page.querySelectorAll('section[data-v2-old]')).filter(s => s.querySelector('.team-title'));
   if (!secs.length) return;
   const lead = /\b(manager|leader)\b/i, en = /^\/en(\/|$)/.test(window.location.pathname);

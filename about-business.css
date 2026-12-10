@@ -1,4 +1,4 @@
-/* TAIMATSU corporate site: styles of the About Us and Business sections. Built 2026-12-10 17:43 (build-webflow.py). */
+/* TAIMATSU corporate site: styles of the About Us and Business sections. Built 2026-12-10 18:25 (build-webflow.py). */
 @import url("https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@900&display=swap");
 
 /* ---- v2.css ---- */
@@ -595,6 +595,9 @@
 .v2-tx-rows .v2-pr{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr);column-gap:calc(var(--bu) * 24px);padding-top:calc(var(--bu) * 6px);border-top:1px solid rgb(255 255 255/.16);margin-bottom:calc(var(--bu) * 5px)!important;line-height:1.6}
 /* phones breathe more (BJ 10 Dec: "Mobile view of this should breathe a little more") */
 @media (max-width:991.98px){.v2-tx-rows .v2-pr{grid-template-columns:minmax(0,1fr);padding-top:18px;margin-bottom:26px!important;line-height:1.85}.v2-tx-rows .v2-pr:last-child{margin-bottom:0!important}.v2-tx-rows .v2-pr b{margin-bottom:.6em}}
+
+/* Company executives on phones: photo above its own name and bio (it stood after the bio, over the next person's name) */
+@media (max-width:767px){.v2-exec>.section-content{grid-row:2!important}.v2-exec>.v2-exec-photo{grid-row:1!important;margin-bottom:8px}}
 
 /* ---- hist.css ---- */
 /* The History section inside the About Us block (6 Dec 2026). Preview only.
