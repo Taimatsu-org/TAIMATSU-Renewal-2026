@@ -1,4 +1,4 @@
-/* TAIMATSU corporate site: styles of the About Us and Business sections. Built 2026-12-10 10:36 (build-webflow.py). */
+/* TAIMATSU corporate site: styles of the About Us and Business sections. Built 2026-12-10 12:00 (build-webflow.py). */
 @import url("https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@900&display=swap");
 
 /* ---- v2.css ---- */
@@ -433,7 +433,7 @@
 .v2-bl{display:flex;justify-content:space-between;align-items:center;padding:0 28px;color:#000;text-decoration:none;font:700 14px/14px Inter,sans-serif;letter-spacing:-.63px;transition:background-color .4s,color .4s}      /* the card's own label style ("Brand") */
 .v2-bl+.v2-bl{border-left:1px solid rgba(0,0,0,.14);transition:background-color .4s,color .4s,border-color .5s}
 .v2-ar{position:relative;flex:none;display:block;width:1rem;height:1rem;overflow:hidden}
-.v2-ar i{position:absolute;inset:0;display:block}
+.v2-ar i{position:absolute;inset:0;display:block;will-change:transform;backface-visibility:hidden}      /* own layers: no repaint flashes in Safari while they slide */
 .v2-ar svg{display:block;width:1rem;height:1rem}
 .v2-ar i{display:flex;align-items:center}
 .v2-c2{transform:translateX(-100%)}
@@ -571,6 +571,10 @@
 .v2-cov.v2-tight b+span+b{margin-top:.5rem}
 .v2-cov.v2-short span{display:none}
 
+/* the News after the History comes up closer (BJ 10 Dec: the empty space after the History); the site's section spacing is 12.5rem */
+.v2-dusk>.section.history+.section{padding-top:6rem}
+@media (max-width:767px){.v2-dusk>.section.history+.section{padding-top:4.5rem}}
+
 /* ---- hist.css ---- */
 /* The History section inside the About Us block (6 Dec 2026). Preview only.
    BJ's picks: the rock from his reference with a plain summit, a white slanted title, read from the top down, newest year
@@ -620,7 +624,7 @@
 /* the run's height is set by the script: the window plus the distance the content travels */
 /* when the page turns light again after the block (--v2-night, 1 to 0, set by the page fade in v2.js) the rock and the text
    are gone by the time the page is half way there, so they never stand dark on a grey page */
-.hs-go .hs-stage{position:sticky;top:0;height:100vh;padding:0;overflow:hidden;opacity:calc(var(--v2-night,1) * 2 - 1)}
+.hs-go .hs-stage{position:sticky;top:0;height:100vh;padding:0;overflow:hidden;opacity:calc(var(--v2-night,1) * 1.5 - .5)}      /* gone a third of the way to light (was half; 10 Dec, shorter empty space after the History) */
 .hs-go .hs-stage canvas{display:block;position:absolute;left:0;top:0;width:100%;height:100%;transition:opacity .45s}
 .hs-go .hs-rows{position:absolute;inset:0;z-index:2}
 /* The edges of the held screen. What comes in at the foot of the window and leaves under the label row is dimmed, softly: over
