@@ -1,4 +1,4 @@
-/* TAIMATSU corporate site: the About Us and Business sections and the Home page's brand cards. Built 2026-12-10 14:25
+/* TAIMATSU corporate site: the About Us and Business sections and the Home page's brand cards. Built 2026-12-10 15:35
    from the project's preview (worklog/corporate-site-briefing/mockups-v2, build-webflow.py); change it there and rebuild,
    not here. Each page has an empty slot in Webflow (<div data-v2-slot="about">, "business" or "home"); the section goes
    there. The old blocks it stands in for stay in Webflow: on About Us our script hides them, elsewhere they carry
@@ -1299,8 +1299,9 @@ function setupBiz(root, off, reduce, page) {
 
 /* Company page, OUR DIVISIONS (BJ 9 Dec, option A): only the C-class (the profiles at the top, untouched), the managers and
    the leaders. Built from the page's own division sections, which stay in Webflow (marked data-v2-old, hidden): every
-   person whose role says Manager or Leader, each once (a person who leads two divisions shows both), in one grid of the
-   site's own member cards; the Store Managers in a second grid. Pointing at a person (a tap on a phone) shows their
+   person whose role says Manager or Leader, each once (a person who leads two divisions shows both), in the site's own
+   member cards: the division managers first, the group leaders in their own section after them (BJ 10 Dec), then the
+   Store Managers one size down. Pointing at a manager or leader (a tap on a phone) shows their
    division and the first sentence of its text over the photo. The grids sit inside the page's orange section, so the
    orange background comes in as before. CMS changes flow through: a new manager in a division appears here. */
 function setupCompany(root, off, reduce, page) {
@@ -1357,16 +1358,24 @@ function setupCompany(root, off, reduce, page) {
     if (t) t.textContent = text; if (n) n.textContent = no;
     return c;
   };
+  /* BJ 10 Dec: managers and leaders each in their own section, managers first, same cards; then the store managers.
+     The captions count on from the Company Overview (01); the page's own CONTACT caption after them reads 05. */
+  const managers = people.filter(p => p.roles.some(r => /\bmanager\b/i.test(r)));
+  const leaders = people.filter(p => managers.indexOf(p) < 0);
   const box = document.createElement('div'); box.className = 'container-fluid v2-co';
-  const grid = document.createElement('div'); grid.className = 'v2-co-grid';
-  people.forEach(p => grid.appendChild(make(p)));
-  box.appendChild(cap(en ? 'Divisions' : 'Divisions', '02')); box.appendChild(grid);
-  if (stores.length) {
-    const sub = document.createElement('div'); sub.className = 'v2-co-sub';
-    const g2 = document.createElement('div'); g2.className = 'v2-co-grid v2-co-stores';
-    stores.forEach(p => g2.appendChild(make(p, true)));
-    sub.appendChild(cap('Store Managers', '03')); sub.appendChild(g2); box.appendChild(sub);
-  }
+  let no = 2;
+  const section = (list, text, store) => {
+    if (!list.length) return;
+    const holder = box.children.length ? document.createElement('div') : box;
+    if (holder !== box) holder.className = 'v2-co-sub';
+    const g = document.createElement('div'); g.className = 'v2-co-grid' + (store ? ' v2-co-stores' : '');
+    list.forEach(p => g.appendChild(make(p, store)));
+    holder.appendChild(cap(text, String(no++).padStart(2, '0'))); holder.appendChild(g);
+    if (holder !== box) box.appendChild(holder);
+  };
+  section(managers, 'Division Managers');
+  section(leaders, 'Group Leaders');
+  section(stores, 'Store Managers', true);
   root.appendChild(box);
   off.push(() => { if (box.parentNode) box.parentNode.removeChild(box); });
   /* the text over a photo must never be cut: smaller lines where it does not fit, then the division names alone */
