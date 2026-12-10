@@ -1,4 +1,4 @@
-/* TAIMATSU corporate site: the About Us and Business sections and the Home page's brand cards. Built 2026-12-10 12:41
+/* TAIMATSU corporate site: the About Us and Business sections and the Home page's brand cards. Built 2026-12-10 14:25
    from the project's preview (worklog/corporate-site-briefing/mockups-v2, build-webflow.py); change it there and rebuild,
    not here. Each page has an empty slot in Webflow (<div data-v2-slot="about">, "business" or "home"); the section goes
    there. The old blocks it stands in for stay in Webflow: on About Us our script hides them, elsewhere they carry
@@ -1330,15 +1330,23 @@ function setupCompany(root, off, reduce, page) {
     return roles.every(r => r.endsWith(tail)) ? roles.map(r => r.slice(0, -tail.length)).join(' & ') + tail : roles.join(' / ');
   };
   const esc = t => t.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const make = p => {
+  /* store = a store manager's card (BJ 10 Dec, option A): one size down from the leaders, no text over the photo, and the
+     store alone under the name ("Kyoto Sanjo", not "Kyoto Sanjo Store Manager"; the title above already says it). The
+     Members CMS keeps the full title from the company org chart. */
+  const make = (p, store) => {
     const c = p.card.cloneNode(true);
-    c.classList.add('v2-person'); c.setAttribute('tabindex', '0');
+    c.classList.add('v2-person');
     const role = c.querySelector('.team-role') || c.querySelector('.team-title').nextElementSibling;
-    if (role && p.roles && p.roles.length > 1) role.textContent = joined(p.roles);
-    const wrap = c.querySelector('.team-image-wrapper') || c;
-    const cov = document.createElement('div'); cov.className = 'v2-cov'; cov.setAttribute('aria-hidden', 'true');
-    cov.innerHTML = p.divs.map(d => '<b>' + esc(d.name) + '</b>' + (d.line ? '<span>' + esc(d.line) + '</span>' : '')).join('');
-    wrap.appendChild(cov);
+    if (store) {
+      if (role) role.textContent = role.textContent.trim().replace(/\s+Store Manager$/i, '');
+    } else {
+      c.setAttribute('tabindex', '0');
+      if (role && p.roles && p.roles.length > 1) role.textContent = joined(p.roles);
+      const wrap = c.querySelector('.team-image-wrapper') || c;
+      const cov = document.createElement('div'); cov.className = 'v2-cov'; cov.setAttribute('aria-hidden', 'true');
+      cov.innerHTML = p.divs.map(d => '<b>' + esc(d.name) + '</b>' + (d.line ? '<span>' + esc(d.line) + '</span>' : '')).join('');
+      wrap.appendChild(cov);
+    }
     c.querySelectorAll('[id]').forEach(e => e.removeAttribute('id'));
     return c;
   };
@@ -1355,8 +1363,8 @@ function setupCompany(root, off, reduce, page) {
   box.appendChild(cap(en ? 'Divisions' : 'Divisions', '02')); box.appendChild(grid);
   if (stores.length) {
     const sub = document.createElement('div'); sub.className = 'v2-co-sub';
-    const g2 = document.createElement('div'); g2.className = 'v2-co-grid v2-co-five';
-    stores.forEach(p => g2.appendChild(make(p)));
+    const g2 = document.createElement('div'); g2.className = 'v2-co-grid v2-co-stores';
+    stores.forEach(p => g2.appendChild(make(p, true)));
     sub.appendChild(cap('Store Managers', '03')); sub.appendChild(g2); box.appendChild(sub);
   }
   root.appendChild(box);

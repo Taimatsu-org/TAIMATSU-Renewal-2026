@@ -1,4 +1,4 @@
-/* TAIMATSU corporate site: styles of the About Us and Business sections. Built 2026-12-10 12:41 (build-webflow.py). */
+/* TAIMATSU corporate site: styles of the About Us and Business sections. Built 2026-12-10 14:25 (build-webflow.py). */
 @import url("https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@900&display=swap");
 
 /* ---- v2.css ---- */
@@ -520,9 +520,12 @@
 .v2-co{padding-bottom:7.5rem}
 .v2-co .v2-cocap{margin-bottom:2.5rem}
 .v2-co-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:1.5rem;row-gap:3.5rem}      /* as option A, which BJ chose */
-.v2-co-five{grid-template-columns:repeat(5,minmax(0,1fr));column-gap:1.25rem}
-.v2-co-five .team-title{font-size:1.375rem}
-.v2-co-five .team-role{font-size:.9375rem}
+/* the store managers (BJ 10 Dec, option A): the same cards one size down, seven across (five on tablets, three on phones),
+   so the weight reads C-class, then managers and leaders, then store managers. No text over their photos. */
+.v2-co-stores{grid-template-columns:repeat(7,minmax(0,1fr));column-gap:1rem;row-gap:2.5rem}
+.v2-co-stores .team-image-wrapper{margin-bottom:.875rem}
+.v2-co-stores .team-title{margin-bottom:.125rem;font-size:1.125rem;line-height:1.3}
+.v2-co-stores .team-role{font-size:.8125rem;line-height:1.45}
 .v2-co-sub{margin-top:6.875rem}
 .v2-co .v2-person{position:relative;outline:none;cursor:default}
 .v2-co .team-image-wrapper{overflow:hidden;container-type:inline-size}
@@ -538,12 +541,18 @@
 .v2-co .v2-person.v2-on .v2-cov,.v2-co .v2-person:focus-visible .v2-cov{opacity:1;transform:none}
 .v2-co .v2-person.v2-on .team-image{filter:brightness(.88)}
 .v2-co .v2-person:focus-visible .team-image-wrapper{box-shadow:inset 0 0 0 2px #000}
-@media (min-width:768px) and (max-width:991.98px){.v2-co-grid,.v2-co-five{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (hover:hover){.v2-co-stores .v2-person:hover .team-image{filter:brightness(.94)}}
+@media (min-width:768px) and (max-width:991.98px){.v2-co-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.v2-co-stores{grid-template-columns:repeat(5,minmax(0,1fr))}}
 @media (max-width:767px){
 .v2-co{padding-bottom:5rem}
-.v2-co-grid,.v2-co-five{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:.875rem;row-gap:2.25rem}
+.v2-co-grid{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:.875rem;row-gap:2.25rem}
+.v2-co-stores{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:.625rem;row-gap:1.5rem}
+.v2-co-stores .team-image-wrapper{margin-bottom:.625rem}
+.v2-co-stores .team-title{font-size:.875rem}
+.v2-co-stores .team-role{font-size:.71875rem;line-height:1.4}
 .v2-co-sub{margin-top:4.5rem}
 .v2-co .v2-person{cursor:pointer}
+.v2-co-stores .v2-person{cursor:default}
 }
 
 /* Home brand cards (BJ 9 Dec): the button under them sits as far from the cards as "View Recruit Page" sits from the recruit
