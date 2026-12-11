@@ -1,4 +1,4 @@
-/* TAIMATSU corporate site: styles of the About Us and Business sections. Built 2026-12-11 14:45 (build-webflow.py). */
+/* TAIMATSU corporate site: styles of the About Us and Business sections. Built 2026-12-11 15:37 (build-webflow.py). */
 @import url("https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@900&display=swap");
 
 /* ---- v2.css ---- */
@@ -812,8 +812,8 @@ html.v2-k-co body{transition:background-color .6s cubic-bezier(.215,.61,.355,1)}
 .v2c-col:focus-visible{outline:2px solid #000;outline-offset:-2px}
 .v2c-ph{position:absolute;left:0;top:0;bottom:0;width:var(--phw);overflow:hidden;background:var(--ink);transform:translateX(var(--shift));transition:transform 1s var(--ease)}
 .v2c-col.v2c-on .v2c-ph{transform:translateX(var(--shiftOn,0px))}
-.v2c-ph img{position:absolute;left:0;top:0;display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:var(--pos,50% 0);filter:saturate(.45) brightness(.92);transition:filter 1s var(--ease)}
-@media (hover:hover){.v2c-col:not(.v2c-on):hover .v2c-ph img{filter:saturate(.78) brightness(.97)}}
+.v2c-ph img{position:absolute;left:0;top:0;display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:var(--pos,50% 0);filter:saturate(.75) brightness(.97);transition:filter 1s var(--ease)}
+@media (hover:hover){.v2c-col:not(.v2c-on):hover .v2c-ph img{filter:saturate(.9) brightness(1)}}
 .v2c-col.v2c-on .v2c-ph img{filter:none}
 .v2c-ph::after{content:"";position:absolute;left:0;right:0;bottom:0;height:36%;background:linear-gradient(to top,rgba(12,10,9,.68),rgba(12,10,9,.34) 40%,rgba(12,10,9,0));transition:opacity .7s var(--ease)}
 .v2c-col.v2c-on .v2c-ph::after{opacity:0}
