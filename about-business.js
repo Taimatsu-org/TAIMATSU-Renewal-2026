@@ -1,4 +1,4 @@
-/* TAIMATSU corporate site: the About Us and Business sections and the Home page's brand cards. Built 2026-12-11 18:37
+/* TAIMATSU corporate site: the About Us and Business sections and the Home page's brand cards. Built 2026-12-11 19:11
    from the project's preview (worklog/corporate-site-briefing/mockups-v2, build-webflow.py); change it there and rebuild,
    not here. Each page has an empty slot in Webflow (<div data-v2-slot="about">, "business" or "home"); the section goes
    there. The old blocks it stands in for stay in Webflow: on About Us our script hides them, elsewhere they carry
@@ -75,6 +75,9 @@
   function rebind(root) {
     var wf = window.Webflow, ix = wf && wf.require && wf.require('ix2');
     var mine = root.querySelector('.hover_video-cover');
+    /* the hover exists from 768px up (Webflow's 'main' and 'medium'); on phones the cover is hidden and nothing is set up, and
+       setting Webflow up again there would replay nothing and leave the page title invisible (found in the 11 Dec site pass) */
+    if (!window.matchMedia || !window.matchMedia('(min-width: 768px)').matches) return;
     if (!ix || !ix.init || !armed() || !mine || !root.isConnected || /opacity/.test(mine.getAttribute('style') || '')) return;
     try { if (ix.destroy) ix.destroy(); ix.init(); } catch (e) {}
   }
