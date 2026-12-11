@@ -1,4 +1,4 @@
-/* TAIMATSU corporate site: the About Us and Business sections and the Home page's brand cards. Built 2026-12-12 01:01
+/* TAIMATSU corporate site: the About Us and Business sections and the Home page's brand cards. Built 2026-12-12 01:28
    from the project's preview (worklog/corporate-site-briefing/mockups-v2, build-webflow.py); change it there and rebuild,
    not here. Each page has an empty slot in Webflow (<div data-v2-slot="about">, "business" or "home"); the section goes
    there. The old blocks it stands in for stay in Webflow: on About Us our script hides them, elsewhere they carry
@@ -1873,8 +1873,25 @@ function recruitBlock() {
   /* the site's own entrance animations for what is new here (they skip what is already set up) */
   try { if (typeof window.initFlashReveal === 'function') window.initFlashReveal(); if (typeof window.initColorReveal === 'function') window.initColorReveal(); } catch (e) {}
 }
+/* Recruit form: its first sentence on a line of its own (type consolidation, BJ 12 Dec). At the old 26 px size the line
+   happened to end after it; at 18 px the two sentences ran together, since the text has only a space there. */
+function formIntroBreak() {
+  var ps = document.querySelectorAll('.paragraph-large');
+  for (var i = 0; i < ps.length; i++) {
+    var p = ps[i], t = p.firstChild;
+    if (p.querySelector('br.v2-brk') || !t || t.nodeType !== 3) continue;
+    var m = t.nodeValue.match(/^(\s*(?:お気軽にお問い合わせください|Feel free to contact us))\s+/);
+    if (!m) continue;
+    var rest = document.createTextNode(t.nodeValue.slice(m[0].length));
+    t.nodeValue = m[1];
+    var br = document.createElement('br'); br.className = 'v2-brk';
+    p.insertBefore(br, t.nextSibling); p.insertBefore(rest, br.nextSibling);
+  }
+}
+
 function start() {
   try { recruitBlock(); } catch (e) { if (window.console) console.error('v2: recruitment block', e); }
+  try { formIntroBreak(); } catch (e) { if (window.console) console.error('v2: form intro', e); }
   const root = document.querySelector('[data-v2]');
   newsDates(); watchNews();
   heroSizes();
