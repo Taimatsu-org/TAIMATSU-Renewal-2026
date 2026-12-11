@@ -576,10 +576,11 @@ function initBrandsHeroReveal() {
 function initCountUpAnimations() {
   if (typeof countUp === "undefined" || !document.getElementById("number1"))
     return;
-  const needsLocale = [20, 21];
+  // these follow the number written on the page (so they can be changed in Webflow alone); the list is the fallback
+  const needsLocale = [2, 20, 21];
   const nums = [
     [1, 2023, { useGrouping: false }],
-    [2, 274],
+    [2, 184],
     [3, 7],
     [4, 332],
     [5, 59],
