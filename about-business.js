@@ -1,4 +1,4 @@
-/* TAIMATSU corporate site: the About Us and Business sections and the Home page's brand cards. Built 2026-12-11 20:54
+/* TAIMATSU corporate site: the About Us and Business sections and the Home page's brand cards. Built 2026-12-11 21:54
    from the project's preview (worklog/corporate-site-briefing/mockups-v2, build-webflow.py); change it there and rebuild,
    not here. Each page has an empty slot in Webflow (<div data-v2-slot="about">, "business" or "home"); the section goes
    there. The old blocks it stands in for stay in Webflow: on About Us our script hides them, elsewhere they carry
@@ -1741,7 +1741,126 @@ function companyBlur(cv, showing) {
    For a quick comparison a look can still be forced from the address: ?skin=white or ?skin=dark. */
 function skinFor(kind) { const q = /[?&]skin=(white|dark)/.exec(window.location.search); return q ? q[1] : (kind === 'about' ? 'dark' : 'white'); }
 
+/* ---- Recruitment and credentials, Home and Recruit, both languages (BJ 12 Dec, "Two doors", picked from three layouts after
+   he called the section "one of the ugliest" on 11 Dec). Built from the page's own content, which stays in Webflow and is
+   hidden: the two recruitment cards (their words, links and photos) and the S認証 / 100億宣言 block (logos and words), so
+   both are still edited in Webflow. The label row is the page's own (on Home a copy of NEWS's, which becomes 05). Home has
+   no line of its own under the title, so it carries the Recruit page's (kept here in both languages; on Recruit it is read
+   from the page). The link to the Recruit page is the site's own, moved in. Nothing moves but the arrows and a slow
+   enlargement of a photo while it is pointed at. ---- */
+const REC_LINE = {
+  ja: '私たちTAIMATSU株式会社では、伝統と革新を重視する情熱的なメンバーを探しています。新しいアイデアと視点をもたらすことができる人材が必要です。',
+  en: 'We at TAIMATSU Co., Ltd., are looking for passionate members who value tradition and innovation. We need people who can bring new ideas and perspectives.'
+};
+/* its styles travel with it: the Recruit page does not load the package's stylesheet (loading it there woke an unrelated
+   error in Safari's engine), and the site already has both fonts */
+const REC_CSS = `/* ---- Recruitment and credentials, Home and Recruit (BJ 12 Dec, "Two doors"; built by v2.js recruitBlock): the label row;
+   the title on the left, its line and the Recruit page link on the right (as the Business headings); the two recruitment
+   routes as wide photos with their words under them; the two credentials as a quiet band under a thin line, each logo in
+   the same box so both texts start level. ---- */
+.v2-rec{--pad:1.875rem;--jp:"Zen Kaku Gothic New","Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;position:relative;display:block;padding:0 0 7.5rem;color:#000}
+.v2-rec *{box-sizing:border-box}
+.v2-rec a{color:inherit;text-decoration:none}
+.v2-rec-hd{margin:0 var(--pad)}
+.v2-rec-hd .section-title{margin:0}
+.v2-rec-top{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:2rem;align-items:start;margin:4rem var(--pad) 0}
+.v2-rec-top .heading-small{grid-column:1/3;margin:0}
+.v2-rec-tx{grid-column:3/4;padding-top:.5rem}
+.v2-rec-tx .paragraph{margin:0;max-width:36em;text-align:left}
+.v2-rec-tx .project-button{margin-top:2rem;max-width:20rem}
+.v2-rec-doors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:2rem;margin:3.5rem var(--pad) 0}
+.v2-rec-door{display:block;min-width:0}
+.v2-rec-ph{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:#141414}
+.v2-rec-ph img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;transition:transform 1.4s cubic-bezier(.16,1,.3,1)}
+.v2-rec-door:hover .v2-rec-ph img{transform:scale(1.03)}
+.v2-rec-cap{display:grid;grid-template-columns:minmax(0,1fr) 1rem;column-gap:1rem;padding-top:1.3rem}
+.v2-rec-nm{grid-column:1;font:700 24px/1.2 var(--jp);letter-spacing:.03em}
+.v2-rec-sub{grid-column:1;margin-top:.45rem;font:700 13px/1.2 Inter,sans-serif;letter-spacing:-.2px;color:#767676}
+.v2-rec-ln{grid-column:1;margin-top:.75rem;font:400 14px/1.8 var(--jp);letter-spacing:.04em}
+.v2-rec-ar{grid-column:2;grid-row:1;align-self:center;position:relative;display:block;width:1rem;height:1rem;overflow:hidden;transform:rotate(-45deg)}
+.v2-rec-ar i{position:absolute;inset:0;display:flex;align-items:center;will-change:transform;backface-visibility:hidden}
+.v2-rec-ar svg{display:block;width:1rem;height:1rem}
+.v2-rec-ar i+i{transform:translateX(-100%)}
+.v2-rec-door:hover .v2-rec-ar i:first-child{transform:translateX(100%);transition:transform 1s cubic-bezier(.645,.045,.355,1)}
+.v2-rec-door:hover .v2-rec-ar i+i{transform:translateX(0);transition:transform 1s cubic-bezier(.645,.045,.355,1)}
+.v2-rec-door:focus-visible{outline:2px solid #e8741f;outline-offset:4px}
+.v2-rec-band{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:2rem;margin:4.5rem var(--pad) 0;padding-top:2.25rem;border-top:1px solid #d9d9d9}
+.v2-rec-cr{display:grid;grid-template-columns:5.5rem minmax(0,1fr);column-gap:1.75rem;align-items:start;align-content:start}
+.v2-rec-lg{display:flex;align-items:flex-start;height:5.5rem}
+.v2-rec-lg img{display:block;width:auto;height:auto;max-width:5.5rem;max-height:100%;object-fit:contain}
+.v2-rec-ct{margin:0;max-width:32em;font:400 13px/1.9 var(--jp);letter-spacing:.03em;color:#1c1c1c;line-break:strict;word-break:auto-phrase;text-wrap:pretty}
+.v2-rec-en .v2-rec-nm{font-family:Inter,sans-serif;letter-spacing:-.02em}
+.v2-rec-en .v2-rec-ln,.v2-rec-en .v2-rec-ct{font-family:Inter,sans-serif;letter-spacing:0}
+.v2-rec-en .v2-rec-ct{font-size:14px;line-height:1.7}
+@media (max-width:991px){
+  .v2-rec-top{display:block;margin-top:3rem}
+  .v2-rec-tx{margin-top:1.5rem;padding:0}
+  .v2-rec-band{grid-template-columns:minmax(0,1fr);row-gap:2.25rem}
+}
+@media (max-width:767px){
+  .v2-rec{--pad:1.25rem;padding-bottom:5rem}
+  .v2-rec-doors{grid-template-columns:minmax(0,1fr);row-gap:2.75rem;margin-top:2.75rem}
+  .v2-rec-ph{aspect-ratio:4/3}
+  .v2-rec-nm{font-size:22px}
+  .v2-rec-band{margin-top:3.5rem}
+  /* the logo above its words, which get the full width */
+  .v2-rec-cr{grid-template-columns:minmax(0,1fr)}
+  .v2-rec-lg{height:4rem;margin-bottom:1rem}
+  .v2-rec-lg img{max-width:4.5rem}
+}
+@media (max-width:479px){.v2-rec{--pad:.9375rem}}`;
+function recruitBlock() {
+  const pages = document.querySelectorAll('[data-barba="container"]');
+  const page = pages.length ? pages[pages.length - 1] : document.body;
+  if (page.querySelector('.v2-rec')) return;
+  if (!document.getElementById('v2-rec-css')) { const st = document.createElement('style'); st.id = 'v2-rec-css'; st.textContent = REC_CSS; document.head.appendChild(st); }
+  const grid = page.querySelector('.section--block-2-grid'), aw = page.querySelector('.socialawards');
+  if (!grid || !aw || !grid.querySelector('a.recruit--grid-block')) return;
+  const en = /^\/en(\/|$)/.test(window.location.pathname), recSec = page.querySelector('.recruit-section'), home = !recSec;
+  const esc = t => String(t || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const photo = el => { const m = (getComputedStyle(el).backgroundImage || '').match(/url\(["']?[^"')]+["']?\)/g); return m ? m[m.length - 1].replace(/^url\(["']?/, '').replace(/["']?\)$/, '') : ''; };
+  /* the doors: "Mid-Career Recruitment（中途採用）" on the Japanese page gives the Japanese name and the English under it;
+     the English page has the English name only */
+  const doors = Array.from(grid.querySelectorAll('a.recruit--grid-block')).map(a => {
+    const t = ((a.querySelector('.recruit--card-title') || a).textContent || '').trim(), m = t.match(/^(.*?)（(.*?)）\s*$/), sm = a.querySelector('.recruit--card-small-text');
+    return { href: a.getAttribute('href'), name: m ? m[2].trim() : t, sub: m ? m[1].trim() : '', line: sm ? sm.textContent.trim() : '', img: photo(a) };
+  });
+  const texts = aw.querySelectorAll('.paragraph');
+  const creds = Array.from(aw.querySelectorAll('img')).map((im, i) => ({ logo: im.getAttribute('src') || '', alt: /selections/.test(im.getAttribute('src') || '') ? 'S認証' : '100億宣言', text: texts[i] ? texts[i].textContent.trim() : '' }));
+  let line = REC_LINE[en ? 'en' : 'ja'];
+  if (recSec) { const p = Array.from(recSec.querySelectorAll('p')).find(x => !aw.contains(x) && !grid.contains(x) && x.textContent.trim().length > 20); if (p) line = p.textContent.trim(); }
+  /* the label row */
+  let hd = null, news = null;
+  if (home) {
+    page.querySelectorAll('.section-title').forEach(s => { const n = s.querySelector('.section-title-number'); if (n && n.textContent.trim() === '04') news = s; });
+    if (news) { hd = news.cloneNode(true); const tx = hd.querySelector('.section-title-text'); if (tx) tx.textContent = en ? 'Recruitment' : '採用情報'; }
+  } else hd = recSec.querySelector('.section-title') ? recSec.querySelector('.section-title').cloneNode(true) : null;
+  if (hd) [hd].concat(Array.from(hd.querySelectorAll('*'))).forEach(e => { e.removeAttribute('style'); e.removeAttribute('data-w-id'); e.removeAttribute('id'); });
+  const SVG = '<svg width="1rem" height="1rem" viewBox="0 0 137 113" fill="none" aria-hidden="true"><path d="M0 56.4444H127.604M75.4025 108.646L101.503 82.5453L127.604 56.4444L75.4025 4.24268" stroke="currentColor" stroke-width="12"/></svg>';
+  const sec = document.createElement('section');
+  sec.className = 'v2-rec' + (en ? ' v2-rec-en' : '');
+  sec.innerHTML = '<div class="v2-rec-hd"></div>'
+    + '<div class="v2-rec-top"><h2 class="heading-small">Join our team</h2><div class="v2-rec-tx"><p class="paragraph japanese">' + esc(line) + '</p></div></div>'
+    + '<div class="v2-rec-doors">' + doors.map(d => '<a class="v2-rec-door" href="' + esc(d.href) + '" target="_blank" rel="noopener">'
+      + '<span class="v2-rec-ph"><img src="' + esc(d.img) + '" alt="" loading="lazy"></span>'
+      + '<span class="v2-rec-cap"><span class="v2-rec-nm">' + esc(d.name) + '</span>' + (d.sub ? '<span class="v2-rec-sub">' + esc(d.sub) + '</span>' : '')
+      + '<span class="v2-rec-ln">' + esc(d.line) + '</span><span class="v2-rec-ar" aria-hidden="true"><i>' + SVG + '</i><i>' + SVG + '</i></span></span></a>').join('') + '</div>'
+    + '<div class="v2-rec-band">' + creds.map(c => '<div class="v2-rec-cr"><span class="v2-rec-lg"><img src="' + esc(c.logo) + '" alt="' + esc(c.alt) + '" loading="lazy"></span><p class="v2-rec-ct">' + esc(c.text) + '</p></div>').join('') + '</div>';
+  if (hd) sec.querySelector('.v2-rec-hd').appendChild(hd);
+  if (home) {
+    const top = grid.closest('.section-top'), awSec = aw.closest('section');
+    const vr = top && top.querySelector('a.project-button');
+    if (vr) sec.querySelector('.v2-rec-tx').appendChild(vr);
+    [top, awSec].forEach(e => { if (e) e.style.display = 'none'; });
+    awSec.parentNode.insertBefore(sec, awSec.nextSibling);
+    const nn = news && news.querySelector('.section-title-number'); if (nn) nn.textContent = '05';
+  } else {
+    Array.from(recSec.children).forEach(e => { e.style.display = 'none'; });
+    recSec.appendChild(sec);
+  }
+}
 function start() {
+  try { recruitBlock(); } catch (e) { if (window.console) console.error('v2: recruitment block', e); }
   const root = document.querySelector('[data-v2]');
   newsDates(); watchNews();
   heroSizes();
