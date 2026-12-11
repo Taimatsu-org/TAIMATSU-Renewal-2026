@@ -1,4 +1,4 @@
-/* TAIMATSU corporate site: the About Us and Business sections and the Home page's brand cards. Built 2026-12-11 22:45
+/* TAIMATSU corporate site: the About Us and Business sections and the Home page's brand cards. Built 2026-12-11 22:57
    from the project's preview (worklog/corporate-site-briefing/mockups-v2, build-webflow.py); change it there and rebuild,
    not here. Each page has an empty slot in Webflow (<div data-v2-slot="about">, "business" or "home"); the section goes
    there. The old blocks it stands in for stay in Webflow: on About Us our script hides them, elsewhere they carry
@@ -1826,7 +1826,7 @@ function recruitBlock() {
   let line = REC_LINE[en ? 'en' : 'ja'];
   if (recSec) { const p = Array.from(recSec.querySelectorAll('p')).find(x => !aw.contains(x) && !grid.contains(x) && x.textContent.trim().length > 20); if (p) line = p.textContent.trim(); }
   /* the label row */
-  let hd = null, news = null;
+  let hd = null, news = null, recHead = null;
   if (home) {
     page.querySelectorAll('.section-title').forEach(s => { const n = s.querySelector('.section-title-number'); if (n && n.textContent.trim() === '04') news = s; });
     /* a Japanese label takes the site's Japanese label class, as 事業内容 does */
@@ -1840,7 +1840,7 @@ function recruitBlock() {
      doesn't adhere to the design system"): the label row, then the site's 12-column heading grid with the title in its title
      column and the line under it, in the site's own classes */
   sec.innerHTML = (home ? '<div class="margin-bottom-large v2-rec-head"><div class="w-layout-grid section-header-grid"><div class="v2-rec-hc"><div class="section-header-container">'
-    + '<div class="margin-bottom-small"><h3 class="heading-small">Join our team</h3></div><p class="paragraph japanese">' + esc(line) + '</p><div class="v2-rec-link"></div></div></div></div></div>' : '')
+    + '<div class="margin-bottom-small"><h3 class="heading-small">Join our team</h3></div><p data-color-reveal="" class="paragraph japanese">' + esc(line) + '</p><div class="v2-rec-link"></div></div></div></div></div>' : '')
     + '<div class="v2-rec-doors">' + doors.map(d => '<a class="v2-rec-door" href="' + esc(d.href) + '" target="_blank" rel="noopener">'
       + '<span class="v2-rec-ph"><img src="' + esc(d.img) + '" alt="" loading="lazy"></span>'
       + '<span class="v2-rec-cap"><span class="v2-rec-nm">' + esc(d.name) + '</span>' + (d.sub ? '<span class="v2-rec-sub">' + esc(d.sub) + '</span>' : '')
@@ -1848,22 +1848,16 @@ function recruitBlock() {
     + '<div class="v2-rec-band">' + creds.map(c => '<div class="v2-rec-cr"><span class="v2-rec-lg"><img src="' + esc(c.logo) + '" alt="' + esc(c.alt) + '" loading="lazy"></span><p class="v2-rec-ct">' + esc(c.text) + '</p></div>').join('') + '</div>';
   if (home) { if (hd) { const h = sec.querySelector('.v2-rec-head'); h.insertBefore(hd, h.firstChild); } }
   else {
-    /* Recruit: the heading is a copy of the page's own section heading (Voices of Leadership: the label row, then the
-       emblem in the first column and the title with its line beside it, BJ 12 Dec "the same as other heading section in
-       the recruit page, with the emblem and layout"), carrying this section's label, title and line. Webflow's placement
-       ids come with the copy, so it sits exactly as the original at every width; its start states for the site's
-       animations are cleared so it simply shows. */
-    const icon = page.querySelector('.section--block-grid img.project-icon');
-    const from = icon && (icon.closest('.overflow-hidden') || icon.closest('.margin-bottom-medium'));
-    if (from) {
-      const c = from.cloneNode(true);
-      [c].concat(Array.from(c.querySelectorAll('*'))).forEach(e => ['style', 'data-w-id', 'data-flash-reveal', 'data-mask-wipe', 'data-color-reveal'].forEach(k => e.removeAttribute(k)));
-      const lt = c.querySelector('.section-title-text'), rl = recSec.querySelector('.section-title-text');
-      if (lt && rl) lt.textContent = rl.textContent.trim();
-      const tt = c.querySelector('.heading-small'); if (tt) tt.textContent = 'Join our team';
-      const pp = c.querySelector('.section--grid-wrapper .paragraph'); if (pp) pp.textContent = line;
-      c.classList.add('v2-rec-rhead');
-      sec.insertBefore(c, sec.firstChild);
+    /* Recruit: the page's own heading of this section stays as it is, with its own entrance (the label row rising, the
+       emblem wiping in, the title flashing in; BJ 12 Dec: "recruit page titles have an animate in ... you also missed
+       that"). Only its title words change, to the JOIN OUR TEAM he approved: a fresh title that carries the site's flash
+       reveal, which the site's own script sets up (core.js initFlashReveal). The block replaces only what was under it. */
+    recHead = Array.from(recSec.children).find(k => k.querySelector('.section-title') && !k.contains(grid) && !k.contains(aw)) || null;
+    const old = recHead && recHead.querySelector('.heading-small');
+    if (old) {
+      const t = document.createElement('h3');
+      t.className = old.className; t.setAttribute('data-flash-reveal', ''); t.textContent = 'Join our team';
+      old.parentNode.replaceChild(t, old);
     }
   }
   if (home) {
@@ -1874,9 +1868,11 @@ function recruitBlock() {
     awSec.parentNode.insertBefore(sec, awSec.nextSibling);
     const nn = news && news.querySelector('.section-title-number'); if (nn) nn.textContent = '05';
   } else {
-    Array.from(recSec.children).forEach(e => { e.style.display = 'none'; });
-    recSec.appendChild(sec);
+    Array.from(recSec.children).forEach(e => { if (e !== recHead) e.style.display = 'none'; });
+    if (recHead) recHead.parentNode.insertBefore(sec, recHead.nextSibling); else recSec.appendChild(sec);
   }
+  /* the site's own entrance animations for what is new here (they skip what is already set up) */
+  try { if (typeof window.initFlashReveal === 'function') window.initFlashReveal(); if (typeof window.initColorReveal === 'function') window.initColorReveal(); } catch (e) {}
 }
 function start() {
   try { recruitBlock(); } catch (e) { if (window.console) console.error('v2: recruitment block', e); }
