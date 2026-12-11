@@ -1248,6 +1248,19 @@ function hideHeroElements(container) {
     if (el) gsap.set(el, { opacity: 0 });
   });
 }
+// Nav order (BJ 11 Dec): a page change made from the open phone menu let Webflow's restart below put the menu back in
+// front of the logo (closeMobileMenu closes the menu with GSAP, so Webflow's own close, which returns it, never ran). On a
+// phone the folded menu hides it; once the window is wide the menu and the logo sat in the middle as one group, menu first.
+// Logo first again, and the menu back just before the menu button.
+function fixNavOrder() {
+  const inner = document.querySelector(".navigation-inner");
+  if (!inner) return;
+  const logo = inner.querySelector(":scope > .logo"),
+    btn = inner.querySelector(":scope > .menu-button"),
+    menu = inner.querySelector(":scope > .navigation-menu");
+  if (logo && inner.firstElementChild !== logo) inner.insertBefore(logo, inner.firstElementChild);
+  if (menu && btn && menu.nextElementSibling !== btn) inner.insertBefore(menu, btn);
+}
 // Reset webflow
 function resetWebflow(data) {
   let dom = $(
@@ -1262,6 +1275,7 @@ function resetWebflow(data) {
     window.Webflow.require("ix2").init();
     document.dispatchEvent(new Event("readystatechange"));
   }
+  fixNavOrder();
   $(".w--current").removeClass("w--current");
   $("a").each(function () {
     if ($(this).attr("href") === window.location.pathname)
