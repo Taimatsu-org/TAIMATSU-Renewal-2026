@@ -1,4 +1,4 @@
-/* TAIMATSU corporate site: the About Us and Business sections and the Home page's brand cards. Built 2026-12-11 13:19
+/* TAIMATSU corporate site: the About Us and Business sections and the Home page's brand cards. Built 2026-12-11 13:38
    from the project's preview (worklog/corporate-site-briefing/mockups-v2, build-webflow.py); change it there and rebuild,
    not here. Each page has an empty slot in Webflow (<div data-v2-slot="about">, "business" or "home"); the section goes
    there. The old blocks it stands in for stay in Webflow: on About Us our script hides them, elsewhere they carry
@@ -1395,6 +1395,9 @@ function setupCompany(root, off, reduce, page) {
   const make = (p, store) => {
     const c = p.card.cloneNode(true);
     c.classList.add('v2-person');
+    /* the name one heading level up (h4 to h3; it looks the same): it sits right under its part's heading */
+    const t4 = c.querySelector('h4.team-title');
+    if (t4) { const h3 = document.createElement('h3'); Array.from(t4.attributes).forEach(a => h3.setAttribute(a.name, a.value)); h3.innerHTML = t4.innerHTML; t4.parentNode.replaceChild(h3, t4); }
     const role = c.querySelector('.team-role') || c.querySelector('.team-title').nextElementSibling;
     if (store) {
       if (role) role.textContent = role.textContent.trim().replace(/\s+Store Manager$/i, '');
@@ -1447,7 +1450,10 @@ function setupCompany(root, off, reduce, page) {
   const W = en ? { lead: 'Our Executives', man: 'Who Leads Each Division', grp: 'Who Leads Each Group', sto: 'Who Runs Each Store', prof: 'Company Overview' }
                : { lead: '役員', man: '責任者', grp: 'グループ長', sto: '店長', prof: '会社概要' };
   let no = 0;
-  const cap = (label, word, cls) => '<div class="v2c-cap' + (cls ? ' ' + cls : '') + '"><span>' + esc(label) + '</span><b>' + two(++no) + '</b><span>' + esc(word) + '</span></div>';
+  /* a part without a big title of its own names itself with its caption label, as a heading: the page's headings then step
+     down in order (Lighthouse, 11 Dec: names sat under no section heading); it looks the same as the other labels */
+  const cap = (label, word, cls, heading) => '<div class="v2c-cap' + (cls ? ' ' + cls : '') + '">' + (heading ? '<h2 class="v2c-capl">' + esc(label) + '</h2>' : '<span>' + esc(label) + '</span>')
+    + '<b>' + two(++no) + '</b><span>' + esc(word) + '</span></div>';
   const ARROW = '<span class="v2c-dar" aria-hidden="true">' + IV_ARROW + IV_ARROW + '</span>';
   const chars = s => Array.from(s).map((c, i) => '<span style="--k:' + i + '">' + esc(c) + '</span>').join('');
   const exHead = e => '<div class="v2c-role"><i class="v2c-mk"></i>' + chars(e.role) + '</div><h3 class="v2c-nm">' + esc(e.name) + '</h3>'
@@ -1460,7 +1466,7 @@ function setupCompany(root, off, reduce, page) {
   box.className = 'v2-co v2c' + (en ? ' v2c-en' : '');
   let html = '';
   if (execs.length) {
-    html += '<section class="v2c-lead v2c-sec">' + cap(W.lead, 'Leadership')
+    html += '<section class="v2c-lead v2c-sec">' + cap(W.lead, 'Leadership', '', true)
       + '<div class="v2c-ind">' + execs.map((e, i) => '<button type="button" data-i="' + i + '">' + esc(e.role) + '</button>').join('') + '</div>'
       + '<div class="v2c-band">' + execs.map((e, i) => '<div class="v2c-col" data-i="' + i + '" style="--k:' + i + '" role="button" tabindex="0" aria-label="' + esc(e.role + ', ' + e.name) + '"><div class="v2c-ph">' + exImg(e) + '</div>'
         + '<div class="v2c-lb"><b>' + esc(e.role) + '</b><span>' + esc(en ? e.name : e.kanji.replace(/\s+/g, '')) + '</span></div>'
@@ -1482,7 +1488,7 @@ function setupCompany(root, off, reduce, page) {
     if (!list.length) return;
     const s = document.createElement('section');
     s.className = 'v2c-sec' + (kind === 'store' ? '' : ' v2c-div') + (kind === 'leaders' ? ' v2c-div2' : '');
-    s.innerHTML = cap(label, word, kind === 'managers' ? 'v2c-stick' : '');
+    s.innerHTML = cap(label, word, kind === 'managers' ? 'v2c-stick' : '', kind !== 'managers');
     const g = document.createElement('div');
     g.className = 'v2-co-grid' + (kind === 'store' ? ' v2-co-stores' : ' v2c-pgrid');
     list.forEach((p, i) => { const c = make(p, kind === 'store'); c.style.setProperty('--d', kind === 'store' ? (i % 7) * 50 : (i % 3) * 90); g.appendChild(c); });

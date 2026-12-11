@@ -1,4 +1,4 @@
-/* TAIMATSU corporate site: styles of the About Us and Business sections. Built 2026-12-11 13:19 (build-webflow.py). */
+/* TAIMATSU corporate site: styles of the About Us and Business sections. Built 2026-12-11 13:38 (build-webflow.py). */
 @import url("https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@900&display=swap");
 
 /* ---- v2.css ---- */
@@ -783,6 +783,7 @@ html.v2-k-co body{transition:background-color .6s cubic-bezier(.215,.61,.355,1)}
 .v2c-cap b{font-weight:700;font-variant-numeric:tabular-nums}
 .v2c-cap b::before{content:"("}.v2c-cap b::after{content:")"}
 .v2c-cap span:last-child{justify-self:end;text-align:right}
+.v2c-cap h2{margin:0;padding:0;font:inherit;letter-spacing:inherit;color:inherit;text-transform:none}
 .v2c-cap.v2c-stick{position:sticky;z-index:6;top:0}
 .v2c-cap.v2c-stick.v2c-stuck{background:var(--o)}
 .v2c-g12{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);margin:0 var(--pad)}
@@ -918,7 +919,7 @@ html.v2-k-co body{transition:background-color .6s cubic-bezier(.215,.61,.355,1)}
   .v2c-prof .v2c-tblw{margin-top:calc(var(--r) * 2.2)}
   /* English captions on a phone: the number and the word; the line in front of them does not fit beside them */
   .v2c-en .v2c-cap{grid-template-columns:auto minmax(0,1fr)}
-  .v2c-en .v2c-cap span:first-child{display:none}
+  .v2c-en .v2c-cap>:first-child{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}      /* out of sight, still read out (it can be the part's heading) */
   .v2c-side{position:static}
   .v2c .v2-co-grid{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:calc(var(--r) * .875);row-gap:calc(var(--r) * 2.2)}
   .v2c-div .v2c-pgrid{margin-top:calc(var(--r) * 2.6)}
