@@ -1,4 +1,4 @@
-/* TAIMATSU corporate site: styles of the About Us and Business sections. Built 2026-12-11 14:36 (build-webflow.py). */
+/* TAIMATSU corporate site: styles of the About Us and Business sections. Built 2026-12-11 14:45 (build-webflow.py). */
 @import url("https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@900&display=swap");
 
 /* ---- v2.css ---- */
@@ -895,7 +895,10 @@ html.v2-k-co body{transition:background-color .6s cubic-bezier(.215,.61,.355,1)}
 }
 @media (min-width:768px) and (max-width:991.98px){
   .v2c{--r:15px}
-  .v2c-band{--phw:calc(var(--r) * 14.5)}
+  /* a tablet stands tall: the line-up gets more height, a slimmer photo and a smaller role word, so the biographies stay
+     at their full size (they came down to 12px at 820; reviewer 11 Dec) */
+  .v2c-band{--phw:calc(var(--r) * 12.5);--bh:max(calc(var(--r) * 41),min(calc(100vh - calc(var(--r) * 7.4)),calc(var(--r) * 60)))}
+  .v2c-role{font-size:calc(var(--r) * 5.2)}
   .v2c-lb span{font-size:calc(var(--r) * 1.0625)}
   .v2c .v2-co-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .v2c .v2-co-grid.v2-co-stores{grid-template-columns:repeat(5,minmax(0,1fr))}

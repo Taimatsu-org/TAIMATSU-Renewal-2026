@@ -1,4 +1,4 @@
-/* TAIMATSU corporate site: the About Us and Business sections and the Home page's brand cards. Built 2026-12-11 14:36
+/* TAIMATSU corporate site: the About Us and Business sections and the Home page's brand cards. Built 2026-12-11 14:45
    from the project's preview (worklog/corporate-site-briefing/mockups-v2, build-webflow.py); change it there and rebuild,
    not here. Each page has an empty slot in Webflow (<div data-v2-slot="about">, "business" or "home"); the section goes
    there. The old blocks it stands in for stay in Webflow: on About Us our script hides them, elsewhere they carry
@@ -1534,9 +1534,11 @@ function setupCompany(root, off, reduce, page) {
        closed slice (and, on phones, in the open one too, which is narrower than the photograph); all in the row's own terms,
        so nothing is measured while it moves. A narrower window gets slimmer slices. Then, where a biography does not fit
        its column, the text steps down in size (twice at most). */
-    const fit = () => { box.classList.remove('v2c-t1', 'v2c-t2'); if (phone.matches) return;
+    const fit = () => { box.classList.remove('v2c-t1', 'v2c-t2'); band.style.removeProperty('--bh'); if (phone.matches) return;
       const over = () => cols.some(c => { const t = c.querySelector('.v2c-tx'); return t.scrollHeight > t.clientHeight + 1; });
-      if (over()) { box.classList.add('v2c-t1'); if (over()) box.classList.add('v2c-t2'); } };
+      if (over()) { box.classList.add('v2c-t1'); if (over()) box.classList.add('v2c-t2'); }
+      /* still too long for the window (a short, narrow one): the line-up grows to the longest text, never cuts it */
+      if (over()) band.style.setProperty('--bh', Math.ceil(Math.max(...cols.map(c => c.querySelector('.v2c-tx').scrollHeight)) + 2) + 'px'); };
     sizeLead = () => { const r = unit(), w = window.innerWidth, free = band.clientWidth - 2 * (n - 1);
       let closed, wide, op = w >= 1200 ? 5.7 : w >= 992 ? 6.6 : 8.2, phw;
       if (phone.matches) { closed = 3.75 * r; wide = Math.max(12 * r, band.parentNode.clientWidth - 2 * (closed + 2)); phw = Math.max(wide, 28 * r / 1.5);
