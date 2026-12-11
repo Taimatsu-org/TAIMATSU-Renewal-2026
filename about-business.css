@@ -1,4 +1,4 @@
-/* TAIMATSU corporate site: styles of the About Us and Business sections. Built 2026-12-11 17:32 (build-webflow.py). */
+/* TAIMATSU corporate site: styles of the About Us and Business sections. Built 2026-12-11 17:43 (build-webflow.py). */
 @import url("https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@900&display=swap");
 
 /* ---- v2.css ---- */
@@ -636,7 +636,9 @@
   .v2-biz>section.v2-sec~section.v2-sec .v2-sechead{display:block;margin:0;padding:1.75rem 0 0}
   .v2-biz>section.v2-sec~section.v2-sec .v2-sechead .heading-small{font-size:44px;line-height:1;margin-bottom:1rem}
   .v2-biz>section.v2-sec~section.v2-sec .v2-secline{max-width:20rem}
-  .v2-biz>section.v2-sec~section.v2-sec .v2-cardwrap{padding:1.75rem 0 0}
+  /* min-width 0: the wrapper also carries Webflow's container-fluid (min-width:100%), which Safari measures against the whole
+     section, not the card column, so the column grew to full width and the third card ran off the page (11 Dec) */
+  .v2-biz>section.v2-sec~section.v2-sec .v2-cardwrap{padding:1.75rem 0 0;min-width:0}
   /* three cards in one line, the same 2rem gap as KNIFE's cards (BJ 11 Dec); minmax(0,1fr) so Safari never wraps them */
   .v2-biz>section.v2-sec~section.v2-sec .v2-cardwrap .hover-components{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem}
   .v2-biz>section.v2-sec~section.v2-sec .v2-cardwrap .hover_video_wrapper{height:max(24rem,min(54vh,32rem))}
