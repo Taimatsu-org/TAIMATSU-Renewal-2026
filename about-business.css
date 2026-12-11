@@ -1,4 +1,4 @@
-/* TAIMATSU corporate site: styles of the About Us and Business sections. Built 2026-12-11 12:46 (build-webflow.py). */
+/* TAIMATSU corporate site: styles of the About Us and Business sections. Built 2026-12-11 13:02 (build-webflow.py). */
 @import url("https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@900&display=swap");
 
 /* ---- v2.css ---- */
@@ -800,6 +800,8 @@
   transition:flex-grow 1s var(--ease),clip-path 1.15s var(--ease) calc(var(--k,0) * 70ms)}
 .v2c-band.v2c-in .v2c-col{clip-path:inset(0 0 0 0)}
 .v2c-col.v2c-on{flex-grow:var(--open);cursor:default}
+.v2c-col:focus{outline:none}
+.v2c-col:focus-visible{outline:2px solid #000;outline-offset:-2px}
 .v2c-ph{position:absolute;left:0;top:0;bottom:0;width:var(--phw);overflow:hidden;background:var(--ink);transform:translateX(var(--shift));transition:transform 1s var(--ease)}
 .v2c-col.v2c-on .v2c-ph{transform:translateX(var(--shiftOn,0px))}
 .v2c-ph img{position:absolute;left:0;top:0;display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:var(--pos,50% 0);filter:saturate(.45) brightness(.92);transition:filter 1s var(--ease)}
@@ -866,7 +868,7 @@
    comes up from its foot and the name follows, once. */
 .v2c .v2-co-grid{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--gut);row-gap:calc(var(--r) * 3.4)}
 .v2c .v2-co-grid.v2-co-stores{grid-template-columns:repeat(7,minmax(0,1fr));column-gap:14px;row-gap:calc(var(--r) * 2.6);margin:0 var(--pad)}
-.v2c .v2-person .team-image-wrapper{clip-path:inset(100% 0 0 0);transition:clip-path 1.15s var(--ease) calc(var(--d,0) * 1ms)}
+.v2c .v2-person .team-image-wrapper{background:#8c8a88;clip-path:inset(100% 0 0 0);transition:clip-path 1.15s var(--ease) calc(var(--d,0) * 1ms)}      /* the studio backdrop's grey: a photo still on its way (slow connection) comes up as a grey panel, never as a hole */
 .v2c .v2-person .v2-nrow,.v2c .v2-person .team-title,.v2c .v2-person .team-role{opacity:0;transform:translateY(12px);transition:opacity .8s var(--ease) calc(var(--d,0) * 1ms + 260ms),transform 1s var(--ease) calc(var(--d,0) * 1ms + 260ms)}
 .v2c .v2-person .v2-nrow .team-title{opacity:1;transform:none;transition:none}
 .v2c .v2-person.v2c-in .team-image-wrapper{clip-path:inset(0 0 0 0)}

@@ -1,4 +1,4 @@
-/* TAIMATSU corporate site: the About Us and Business sections and the Home page's brand cards. Built 2026-12-11 12:46
+/* TAIMATSU corporate site: the About Us and Business sections and the Home page's brand cards. Built 2026-12-11 13:02
    from the project's preview (worklog/corporate-site-briefing/mockups-v2, build-webflow.py); change it there and rebuild,
    not here. Each page has an empty slot in Webflow (<div data-v2-slot="about">, "business" or "home"); the section goes
    there. The old blocks it stands in for stay in Webflow: on About Us our script hides them, elsewhere they carry
@@ -1462,7 +1462,7 @@ function setupCompany(root, off, reduce, page) {
   if (execs.length) {
     html += '<section class="v2c-lead v2c-sec">' + cap(W.lead, 'Leadership')
       + '<div class="v2c-ind">' + execs.map((e, i) => '<button type="button" data-i="' + i + '">' + esc(e.role) + '</button>').join('') + '</div>'
-      + '<div class="v2c-band">' + execs.map((e, i) => '<div class="v2c-col" data-i="' + i + '" style="--k:' + i + '"><div class="v2c-ph">' + exImg(e) + '</div>'
+      + '<div class="v2c-band">' + execs.map((e, i) => '<div class="v2c-col" data-i="' + i + '" style="--k:' + i + '" role="button" tabindex="0" aria-label="' + esc(e.role + ', ' + e.name) + '"><div class="v2c-ph">' + exImg(e) + '</div>'
         + '<div class="v2c-lb"><b>' + esc(e.role) + '</b><span>' + esc(en ? e.name : e.kanji.replace(/\s+/g, '')) + '</span></div>'
         + '<div class="v2c-tx">' + exHead(e) + exBio(e) + exMore(e) + '</div></div>').join('') + '</div>'
       + '<div class="v2c-mtx">' + execs.map((e, i) => '<div class="v2c-mt" data-i="' + i + '">' + exHead(e) + exBio(e) + exMore(e) + '</div>').join('') + '</div></section>';
@@ -1504,6 +1504,12 @@ function setupCompany(root, off, reduce, page) {
   /* the page's own CONTACT caption counts on from the parts above; the hero's Scroll Down lands on the block */
   const cn = Array.from(page.children).filter(s => s.matches && s.matches('.section-top.taimatsu-home')).map(s => s.querySelector('.section-title-number'))[0];
   if (cn) { const was = cn.textContent; cn.textContent = two(no + 1); off.push(() => { cn.textContent = was; }); }
+  /* The CONTACT photo (the page's own, untouched): it stands in under half the window on a computer but told the browser
+     "as wide as the window", so the 2 MB original was fetched for it (17 seconds on a busy line, 11 Dec). It now says its
+     real width and the browser takes one of the smaller copies Webflow already keeps (500, 800 and 1080 wide; the next
+     one up is the 2 MB original, so a sharp screen is told 540px and takes the 1080 copy: 110 KB). Looks the same. */
+  const cimg = page.querySelector('.section-top.taimatsu-home img.contact-image');
+  if (cimg && cimg.getAttribute('srcset')) { const was = cimg.getAttribute('sizes'); cimg.setAttribute('sizes', '(max-width: 767px) 92vw, (min-resolution: 1.5dppx) 540px, 48vw'); off.push(() => { if (was) cimg.setAttribute('sizes', was); }); }
   const anchors = Array.from(page.querySelectorAll('section#Scroll-down'));
   if (anchors.length && !root.id) { anchors.forEach(a => a.removeAttribute('id')); root.id = 'Scroll-down'; off.push(() => { root.removeAttribute('id'); anchors.forEach(a => { a.id = 'Scroll-down'; }); }); }
 
@@ -1529,9 +1535,11 @@ function setupCompany(root, off, reduce, page) {
       if (phone.matches) { closed = 3.75 * r; wide = 16.25 * r; } else { closed = free / (op + n - 1); wide = closed * op; }
       band.style.setProperty('--open', op); band.style.setProperty('--txw', Math.max(160, wide - phw) + 'px'); band.style.setProperty('--shift', ((closed - phw) / 2).toFixed(1) + 'px');
       band.style.setProperty('--shiftOn', phone.matches ? ((wide - phw) / 2).toFixed(1) + 'px' : '0px'); slide(now); fit(); };
-    showLead = i => { now = i; cols.forEach((c, k) => c.classList.toggle('v2c-on', k === i)); texts.forEach((t, k) => t.classList.toggle('v2c-on', k === i)); ind.forEach((b, k) => b.classList.toggle('v2c-on', k === i)); slide(i); };
+    showLead = i => { now = i; cols.forEach((c, k) => { c.classList.toggle('v2c-on', k === i); c.setAttribute('aria-expanded', k === i ? 'true' : 'false'); }); texts.forEach((t, k) => t.classList.toggle('v2c-on', k === i)); ind.forEach((b, k) => b.classList.toggle('v2c-on', k === i)); slide(i); };
     const press = e => { const c = e.target.closest('.v2c-col'); if (c && !c.classList.contains('v2c-on')) showLead(+c.getAttribute('data-i')); };
     band.addEventListener('click', press);
+    /* by keyboard too: Tab reaches each person, Enter or Space opens them */
+    band.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('v2c-col')) { e.preventDefault(); press(e); } });
     ind.forEach((b, k) => b.addEventListener('click', () => showLead(k)));
     showLead(0); sizeLead();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (box.parentNode) sizeLead(); });
@@ -1550,6 +1558,14 @@ function setupCompany(root, off, reduce, page) {
   window.addEventListener('resize', refit);
   off.push(() => { clearTimeout(fitT); window.removeEventListener('resize', refit); });
 
+  /* The people's photos are fetched before their part arrives, from two windows away: the site's cards ask for them only
+     when they are almost in view, and on a slow connection a card then came up empty (seen 11 Dec on a busy line). */
+  const lazy = Array.from(box.querySelectorAll('.v2-person img[loading="lazy"]'));
+  if (lazy.length && window.IntersectionObserver) {
+    const early = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.loading = 'eager'; early.unobserve(e.target); } }), { rootMargin: '200% 0px 200% 0px' });
+    lazy.forEach(i => early.observe(i));
+    off.push(() => early.disconnect());
+  }
   /* things come in once, as they reach the window */
   const seen = e => e.classList.add('v2c-in');
   const targets = Array.from(box.querySelectorAll('.v2c-rv,.v2-person,.v2c-band'));
