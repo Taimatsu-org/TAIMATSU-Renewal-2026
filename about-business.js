@@ -1,4 +1,4 @@
-/* TAIMATSU corporate site: the About Us and Business sections and the Home page's brand cards. Built 2026-12-11 16:18
+/* TAIMATSU corporate site: the About Us and Business sections and the Home page's brand cards. Built 2026-12-11 17:18
    from the project's preview (worklog/corporate-site-briefing/mockups-v2, build-webflow.py); change it there and rebuild,
    not here. Each page has an empty slot in Webflow (<div data-v2-slot="about">, "business" or "home"); the section goes
    there. The old blocks it stands in for stay in Webflow: on About Us our script hides them, elsewhere they carry
@@ -1275,6 +1275,21 @@ function setupBiz(root, off, reduce, page) {
   /* The cards are the page's own: the site's script opens them on hover and starts their videos on the desktop. */
   cardVideos(page, off, reduce);
   cardHoverVideos(root, off);
+  /* EXPERIENCE and GROUP on phones: their three cards go sideways (v2.css); a thin line under each row shows the part in view
+     (BJ 11 Dec; sideways rows always carry an indicator). On a wider screen the row does not scroll and the line is hidden. */
+  root.querySelectorAll('section.v2-sec ~ section.v2-sec .hover-components').forEach(row => {
+    const bar = document.createElement('div'), th = document.createElement('i');
+    bar.className = 'v2-ind'; bar.setAttribute('aria-hidden', 'true'); bar.appendChild(th);
+    row.parentNode.insertBefore(bar, row.nextSibling);
+    const upd = () => {
+      const max = row.scrollWidth - row.clientWidth, f = row.scrollWidth ? row.clientWidth / row.scrollWidth : 1;
+      th.style.width = (f * 100).toFixed(2) + '%';
+      th.style.transform = 'translateX(' + (max > 0 ? (row.scrollLeft / max) * (1 / f - 1) * 100 : 0).toFixed(2) + '%)';
+      bar.style.visibility = max > 2 ? '' : 'hidden';
+    };
+    row.addEventListener('scroll', upd, { passive: true }); window.addEventListener('resize', upd); upd(); const t0 = setTimeout(upd, 400);
+    off.push(() => { clearTimeout(t0); row.removeEventListener('scroll', upd); window.removeEventListener('resize', upd); bar.remove(); });
+  });
 
   /* Projects and Initiatives: each section stays at the top of the window while the next one slides over it; the covered
      one fades a little and moves back a little. A section taller than the window stays once its foot is in view. */

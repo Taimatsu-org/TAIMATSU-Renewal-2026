@@ -552,7 +552,7 @@ function initBrandsHeroReveal() {
   ScrollTrigger.create({
     trigger: ".preview-hero",
     start: "top top",
-    end: `+=${window.innerHeight * 4}px`,
+    end: `+=${window.innerHeight * 2}px`,      // BJ 11 Dec: half the scroll (was 4 screens), so the photos move faster
     pin: true,
     pinSpacing: true,
     scrub: 1,

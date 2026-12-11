@@ -1,4 +1,4 @@
-/* TAIMATSU corporate site: styles of the About Us and Business sections. Built 2026-12-11 16:18 (build-webflow.py). */
+/* TAIMATSU corporate site: styles of the About Us and Business sections. Built 2026-12-11 17:18 (build-webflow.py). */
 @import url("https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@900&display=swap");
 
 /* ---- v2.css ---- */
@@ -624,6 +624,39 @@
 /* the statement card on a desktop holds the longest English statement within the window, as it does the Japanese one (English
    runs about a fifth longer): its text a step smaller and closer, 15px at 1512 (Japanese 16px) */
 @media (min-width:992px){.v2-en.v2-b .v2-tx .rich-text-blog.japanese{font-size:calc(var(--bu) * .9375rem);line-height:1.55}}
+
+/* ---- Business, 11 Dec (BJ, after Allen asked for less scrolling; he chose from three proposals): KNIFE stays exactly as it
+   is, the most important; EXPERIENCE and GROUP each on one row: their title on the left, the three cards on the right (the
+   "B" pattern). On phones their cards go sideways, a thin line under them showing the part in view (v2.js). Their side lines
+   go (they would not line up with cards in a row); KNIFE's lines end at the next section's top rule, as before. ---- */
+.v2-biz>section.v2-sec~section.v2-sec .v2-cols{display:none}
+@media (min-width:992px){
+  .v2-biz>section.v2-sec~section.v2-sec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);column-gap:2rem;align-items:start;padding:0 var(--pad) 3.5rem}
+  .v2-biz>section.v2-sec~section.v2-sec>.v2-bizhead{grid-column:1/-1;margin:0}
+  .v2-biz>section.v2-sec~section.v2-sec .v2-sechead{display:block;margin:0;padding:1.75rem 0 0}
+  .v2-biz>section.v2-sec~section.v2-sec .v2-sechead .heading-small{font-size:44px;line-height:1;margin-bottom:1rem}
+  .v2-biz>section.v2-sec~section.v2-sec .v2-secline{max-width:20rem}
+  .v2-biz>section.v2-sec~section.v2-sec .v2-cardwrap{padding:1.75rem 0 0}
+  .v2-biz>section.v2-sec~section.v2-sec .v2-cardwrap .hover-components{gap:1rem}
+  .v2-biz>section.v2-sec~section.v2-sec .v2-cardwrap .hover_video_wrapper{height:max(24rem,min(54vh,32rem))}
+  .v2-biz>section.v2-sec~section.v2-sec .v2-cardwrap .hover_video-info{left:1.75rem;right:1.75rem;width:auto;bottom:4.5rem}
+  .v2-biz>section.v2-sec~section.v2-sec .v2-cardwrap .project--initiative-texts{font-size:14px;line-height:1.7}
+}
+@media (min-width:768px) and (max-width:991px){
+  .v2-biz>section.v2-sec~section.v2-sec .v2-cardwrap .hover_video_wrapper{height:26rem}
+  .v2-biz>section.v2-sec~section.v2-sec .v2-cardwrap .hover-components{gap:.75rem}
+}
+.v2-ind{display:none}
+@media (max-width:767px){
+  .v2-biz>section.v2-sec~section.v2-sec .v2-sechead{padding-top:1.25rem;padding-bottom:1.25rem}
+  .v2-biz>section.v2-sec~section.v2-sec .v2-cardwrap{padding:0 0 3rem}
+  .v2-biz>section.v2-sec~section.v2-sec .v2-cardwrap .hover-components{display:flex;flex-wrap:nowrap;gap:10px;overflow-x:auto;overscroll-behavior-x:contain;padding:0 var(--pad);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .v2-biz>section.v2-sec~section.v2-sec .v2-cardwrap .hover-components::-webkit-scrollbar{display:none}
+  .v2-biz>section.v2-sec~section.v2-sec .v2-cardwrap .hover-components>.vertical-cards{flex:0 0 78%;max-width:none;min-width:0}
+  .v2-biz>section.v2-sec~section.v2-sec .v2-cardwrap .hover_video_wrapper{height:29rem}
+  .v2-ind{display:block;position:relative;height:2px;margin:14px var(--pad) 0;background:#e2e2e2;overflow:hidden}
+  .v2-ind>i{position:absolute;left:0;top:0;bottom:0;background:#111;will-change:transform}
+}
 
 /* ---- hist.css ---- */
 /* The History section inside the About Us block (6 Dec 2026). Preview only.
