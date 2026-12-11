@@ -1,4 +1,4 @@
-/* TAIMATSU corporate site: styles of the About Us and Business sections. Built 2026-12-11 17:18 (build-webflow.py). */
+/* TAIMATSU corporate site: styles of the About Us and Business sections. Built 2026-12-11 17:30 (build-webflow.py). */
 @import url("https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@900&display=swap");
 
 /* ---- v2.css ---- */
@@ -74,7 +74,7 @@
 .v2-dusk>.section-top>.container-fluid>.margin-bottom-medium{margin-top:auto}      /* the caption row on the bottom edge */
 .page-wrapper.v2-dusk>section.section-top.big-margin{padding-bottom:0}      /* Webflow's .section-top.background-white.big-margin (112px) would win over the rule above */
 /* the section after the block takes the fading colour: the News, now that the block carries its own History (6 Dec) */
-.v2-dusk>.section.history,.v2-dusk>.section.history>.white-background,.v2-dusk>.section.history+.section{background-color:var(--v2-bgv,#fff)}
+.v2-dusk>.section.history,.v2-dusk>.section.history>.white-background,.v2-dusk>.section.history+.section,.v2-dusk>.v2-about+.section{background-color:var(--v2-bgv,#fff)}
 
 /* Mission to Policy reads like a page (BJ 3 Dec: option A, with the two-column text of B and C). The text scrolls on the left;
    the dot panel stays on the right and takes each statement's movement. Animations only run once the script has started
@@ -599,8 +599,8 @@
 .v2-cov.v2-short span{display:none}
 
 /* the News after the History comes up closer (BJ 10 Dec: the empty space after the History); the site's section spacing is 12.5rem */
-.v2-dusk>.section.history+.section{padding-top:6rem}
-@media (max-width:767px){.v2-dusk>.section.history+.section{padding-top:4.5rem}}
+.v2-dusk>.section.history+.section,.v2-dusk>.v2-about+.section{padding-top:6rem}
+@media (max-width:767px){.v2-dusk>.section.history+.section,.v2-dusk>.v2-about+.section{padding-top:4.5rem}}
 
 /* Company facts, the 事業内容 line (QA 10 Dec): on phones it broke inside a word (免税サービ / ス); now it breaks only after a
    comma 、, and a word longer than the line may still break so nothing runs off the edge */
@@ -637,20 +637,21 @@
   .v2-biz>section.v2-sec~section.v2-sec .v2-sechead .heading-small{font-size:44px;line-height:1;margin-bottom:1rem}
   .v2-biz>section.v2-sec~section.v2-sec .v2-secline{max-width:20rem}
   .v2-biz>section.v2-sec~section.v2-sec .v2-cardwrap{padding:1.75rem 0 0}
-  .v2-biz>section.v2-sec~section.v2-sec .v2-cardwrap .hover-components{gap:1rem}
+  /* three cards in one line, the same 2rem gap as KNIFE's cards (BJ 11 Dec); minmax(0,1fr) so Safari never wraps them */
+  .v2-biz>section.v2-sec~section.v2-sec .v2-cardwrap .hover-components{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem}
   .v2-biz>section.v2-sec~section.v2-sec .v2-cardwrap .hover_video_wrapper{height:max(24rem,min(54vh,32rem))}
   .v2-biz>section.v2-sec~section.v2-sec .v2-cardwrap .hover_video-info{left:1.75rem;right:1.75rem;width:auto;bottom:4.5rem}
   .v2-biz>section.v2-sec~section.v2-sec .v2-cardwrap .project--initiative-texts{font-size:14px;line-height:1.7}
 }
 @media (min-width:768px) and (max-width:991px){
   .v2-biz>section.v2-sec~section.v2-sec .v2-cardwrap .hover_video_wrapper{height:26rem}
-  .v2-biz>section.v2-sec~section.v2-sec .v2-cardwrap .hover-components{gap:.75rem}
+  .v2-biz>section.v2-sec~section.v2-sec .v2-cardwrap .hover-components{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem}
 }
 .v2-ind{display:none}
 @media (max-width:767px){
   .v2-biz>section.v2-sec~section.v2-sec .v2-sechead{padding-top:1.25rem;padding-bottom:1.25rem}
   .v2-biz>section.v2-sec~section.v2-sec .v2-cardwrap{padding:0 0 3rem}
-  .v2-biz>section.v2-sec~section.v2-sec .v2-cardwrap .hover-components{display:flex;flex-wrap:nowrap;gap:10px;overflow-x:auto;overscroll-behavior-x:contain;padding:0 var(--pad);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .v2-biz>section.v2-sec~section.v2-sec .v2-cardwrap .hover-components{display:flex;flex-wrap:nowrap;gap:2rem;overflow-x:auto;overscroll-behavior-x:contain;padding:0 var(--pad);scrollbar-width:none;-webkit-overflow-scrolling:touch}
   .v2-biz>section.v2-sec~section.v2-sec .v2-cardwrap .hover-components::-webkit-scrollbar{display:none}
   .v2-biz>section.v2-sec~section.v2-sec .v2-cardwrap .hover-components>.vertical-cards{flex:0 0 78%;max-width:none;min-width:0}
   .v2-biz>section.v2-sec~section.v2-sec .v2-cardwrap .hover_video_wrapper{height:29rem}
