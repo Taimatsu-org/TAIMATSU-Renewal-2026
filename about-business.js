@@ -1,4 +1,4 @@
-/* TAIMATSU corporate site: the About Us and Business sections and the Home page's brand cards. Built 2026-12-11 22:17
+/* TAIMATSU corporate site: the About Us and Business sections and the Home page's brand cards. Built 2026-12-11 22:45
    from the project's preview (worklog/corporate-site-briefing/mockups-v2, build-webflow.py); change it there and rebuild,
    not here. Each page has an empty slot in Webflow (<div data-v2-slot="about">, "business" or "home"); the section goes
    there. The old blocks it stands in for stay in Webflow: on About Us our script hides them, elsewhere they carry
@@ -1839,14 +1839,33 @@ function recruitBlock() {
   /* the heading as the site's other sections build theirs (Home: LATEST NEWS, OUR BUSINESS; BJ 12 Dec: "the section heading
      doesn't adhere to the design system"): the label row, then the site's 12-column heading grid with the title in its title
      column and the line under it, in the site's own classes */
-  sec.innerHTML = '<div class="margin-bottom-large v2-rec-head"><div class="w-layout-grid section-header-grid"><div class="v2-rec-hc"><div class="section-header-container">'
-    + '<div class="margin-bottom-small"><h3 class="heading-small">Join our team</h3></div><p class="paragraph japanese">' + esc(line) + '</p><div class="v2-rec-link"></div></div></div></div></div>'
+  sec.innerHTML = (home ? '<div class="margin-bottom-large v2-rec-head"><div class="w-layout-grid section-header-grid"><div class="v2-rec-hc"><div class="section-header-container">'
+    + '<div class="margin-bottom-small"><h3 class="heading-small">Join our team</h3></div><p class="paragraph japanese">' + esc(line) + '</p><div class="v2-rec-link"></div></div></div></div></div>' : '')
     + '<div class="v2-rec-doors">' + doors.map(d => '<a class="v2-rec-door" href="' + esc(d.href) + '" target="_blank" rel="noopener">'
       + '<span class="v2-rec-ph"><img src="' + esc(d.img) + '" alt="" loading="lazy"></span>'
       + '<span class="v2-rec-cap"><span class="v2-rec-nm">' + esc(d.name) + '</span>' + (d.sub ? '<span class="v2-rec-sub">' + esc(d.sub) + '</span>' : '')
       + '<span class="v2-rec-ln">' + esc(d.line) + '</span><span class="v2-rec-ar" aria-hidden="true"><i>' + SVG + '</i><i>' + SVG + '</i></span></span></a>').join('') + '</div>'
     + '<div class="v2-rec-band">' + creds.map(c => '<div class="v2-rec-cr"><span class="v2-rec-lg"><img src="' + esc(c.logo) + '" alt="' + esc(c.alt) + '" loading="lazy"></span><p class="v2-rec-ct">' + esc(c.text) + '</p></div>').join('') + '</div>';
-  if (hd) { const h = sec.querySelector('.v2-rec-head'); h.insertBefore(hd, h.firstChild); }
+  if (home) { if (hd) { const h = sec.querySelector('.v2-rec-head'); h.insertBefore(hd, h.firstChild); } }
+  else {
+    /* Recruit: the heading is a copy of the page's own section heading (Voices of Leadership: the label row, then the
+       emblem in the first column and the title with its line beside it, BJ 12 Dec "the same as other heading section in
+       the recruit page, with the emblem and layout"), carrying this section's label, title and line. Webflow's placement
+       ids come with the copy, so it sits exactly as the original at every width; its start states for the site's
+       animations are cleared so it simply shows. */
+    const icon = page.querySelector('.section--block-grid img.project-icon');
+    const from = icon && (icon.closest('.overflow-hidden') || icon.closest('.margin-bottom-medium'));
+    if (from) {
+      const c = from.cloneNode(true);
+      [c].concat(Array.from(c.querySelectorAll('*'))).forEach(e => ['style', 'data-w-id', 'data-flash-reveal', 'data-mask-wipe', 'data-color-reveal'].forEach(k => e.removeAttribute(k)));
+      const lt = c.querySelector('.section-title-text'), rl = recSec.querySelector('.section-title-text');
+      if (lt && rl) lt.textContent = rl.textContent.trim();
+      const tt = c.querySelector('.heading-small'); if (tt) tt.textContent = 'Join our team';
+      const pp = c.querySelector('.section--grid-wrapper .paragraph'); if (pp) pp.textContent = line;
+      c.classList.add('v2-rec-rhead');
+      sec.insertBefore(c, sec.firstChild);
+    }
+  }
   if (home) {
     const top = grid.closest('.section-top'), awSec = aw.closest('section');
     const vr = top && top.querySelector('a.project-button');
