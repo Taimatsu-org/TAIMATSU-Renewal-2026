@@ -1,4 +1,4 @@
-/* TAIMATSU corporate site: the About Us and Business sections and the Home page's brand cards. Built 2026-12-11 21:54
+/* TAIMATSU corporate site: the About Us and Business sections and the Home page's brand cards. Built 2026-12-11 22:17
    from the project's preview (worklog/corporate-site-briefing/mockups-v2, build-webflow.py); change it there and rebuild,
    not here. Each page has an empty slot in Webflow (<div data-v2-slot="about">, "business" or "home"); the section goes
    there. The old blocks it stands in for stay in Webflow: on About Us our script hides them, elsewhere they carry
@@ -1754,21 +1754,18 @@ const REC_LINE = {
 };
 /* its styles travel with it: the Recruit page does not load the package's stylesheet (loading it there woke an unrelated
    error in Safari's engine), and the site already has both fonts */
-const REC_CSS = `/* ---- Recruitment and credentials, Home and Recruit (BJ 12 Dec, "Two doors"; built by v2.js recruitBlock): the label row;
-   the title on the left, its line and the Recruit page link on the right (as the Business headings); the two recruitment
-   routes as wide photos with their words under them; the two credentials as a quiet band under a thin line, each logo in
-   the same box so both texts start level. ---- */
-.v2-rec{--pad:1.875rem;--jp:"Zen Kaku Gothic New","Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;position:relative;display:block;padding:0 0 7.5rem;color:#000}
+const REC_CSS = `/* ---- Recruitment and credentials, Home and Recruit (BJ 12 Dec, "Two doors"; built by v2.js recruitBlock): the heading in
+   the site's own classes (label row, 12-column heading grid, title in its title column, the line and the Recruit page link
+   under it); the two recruitment routes as wide photos with their words under them; the two credentials as a quiet band
+   under a thin line, each logo in the same box so both texts start level. ---- */
+.v2-rec{--pad:1.875rem;--jp:"Zen Kaku Gothic New","Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;position:relative;display:block;padding-bottom:0;color:#000}
+.v2-rec-head{margin-left:var(--pad);margin-right:var(--pad)}
+.v2-rec-head .section-title{margin-top:0}
+.v2-rec-hc{grid-column:3/13;min-width:0}
+.v2-rec-link .project-button{margin-top:2rem;max-width:20rem}
 .v2-rec *{box-sizing:border-box}
 .v2-rec a{color:inherit;text-decoration:none}
-.v2-rec-hd{margin:0 var(--pad)}
-.v2-rec-hd .section-title{margin:0}
-.v2-rec-top{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:2rem;align-items:start;margin:4rem var(--pad) 0}
-.v2-rec-top .heading-small{grid-column:1/3;margin:0}
-.v2-rec-tx{grid-column:3/4;padding-top:.5rem}
-.v2-rec-tx .paragraph{margin:0;max-width:36em;text-align:left}
-.v2-rec-tx .project-button{margin-top:2rem;max-width:20rem}
-.v2-rec-doors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:2rem;margin:3.5rem var(--pad) 0}
+.v2-rec-doors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:2rem;margin:0 var(--pad)}
 .v2-rec-door{display:block;min-width:0}
 .v2-rec-ph{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:#141414}
 .v2-rec-ph img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;transition:transform 1.4s cubic-bezier(.16,1,.3,1)}
@@ -1793,13 +1790,12 @@ const REC_CSS = `/* ---- Recruitment and credentials, Home and Recruit (BJ 12 De
 .v2-rec-en .v2-rec-ln,.v2-rec-en .v2-rec-ct{font-family:Inter,sans-serif;letter-spacing:0}
 .v2-rec-en .v2-rec-ct{font-size:14px;line-height:1.7}
 @media (max-width:991px){
-  .v2-rec-top{display:block;margin-top:3rem}
-  .v2-rec-tx{margin-top:1.5rem;padding:0}
+  .v2-rec-hc{grid-column:1/13}
   .v2-rec-band{grid-template-columns:minmax(0,1fr);row-gap:2.25rem}
 }
 @media (max-width:767px){
-  .v2-rec{--pad:1.25rem;padding-bottom:5rem}
-  .v2-rec-doors{grid-template-columns:minmax(0,1fr);row-gap:2.75rem;margin-top:2.75rem}
+  .v2-rec{--pad:1.25rem}
+  .v2-rec-doors{grid-template-columns:minmax(0,1fr);row-gap:2.75rem}
   .v2-rec-ph{aspect-ratio:4/3}
   .v2-rec-nm{font-size:22px}
   .v2-rec-band{margin-top:3.5rem}
@@ -1833,24 +1829,28 @@ function recruitBlock() {
   let hd = null, news = null;
   if (home) {
     page.querySelectorAll('.section-title').forEach(s => { const n = s.querySelector('.section-title-number'); if (n && n.textContent.trim() === '04') news = s; });
-    if (news) { hd = news.cloneNode(true); const tx = hd.querySelector('.section-title-text'); if (tx) tx.textContent = en ? 'Recruitment' : '採用情報'; }
+    /* a Japanese label takes the site's Japanese label class, as 事業内容 does */
+    if (news) { hd = news.cloneNode(true); const tx = hd.querySelector('.section-title-text'); if (tx) { tx.textContent = en ? 'Recruitment' : '採用情報'; if (!en) tx.classList.add('japanese'); } }
   } else hd = recSec.querySelector('.section-title') ? recSec.querySelector('.section-title').cloneNode(true) : null;
   if (hd) [hd].concat(Array.from(hd.querySelectorAll('*'))).forEach(e => { e.removeAttribute('style'); e.removeAttribute('data-w-id'); e.removeAttribute('id'); });
   const SVG = '<svg width="1rem" height="1rem" viewBox="0 0 137 113" fill="none" aria-hidden="true"><path d="M0 56.4444H127.604M75.4025 108.646L101.503 82.5453L127.604 56.4444L75.4025 4.24268" stroke="currentColor" stroke-width="12"/></svg>';
   const sec = document.createElement('section');
-  sec.className = 'v2-rec' + (en ? ' v2-rec-en' : '');
-  sec.innerHTML = '<div class="v2-rec-hd"></div>'
-    + '<div class="v2-rec-top"><h2 class="heading-small">Join our team</h2><div class="v2-rec-tx"><p class="paragraph japanese">' + esc(line) + '</p></div></div>'
+  sec.className = (home ? 'section ' : '') + 'v2-rec' + (en ? ' v2-rec-en' : '');      /* on Home the site's own section spacing */
+  /* the heading as the site's other sections build theirs (Home: LATEST NEWS, OUR BUSINESS; BJ 12 Dec: "the section heading
+     doesn't adhere to the design system"): the label row, then the site's 12-column heading grid with the title in its title
+     column and the line under it, in the site's own classes */
+  sec.innerHTML = '<div class="margin-bottom-large v2-rec-head"><div class="w-layout-grid section-header-grid"><div class="v2-rec-hc"><div class="section-header-container">'
+    + '<div class="margin-bottom-small"><h3 class="heading-small">Join our team</h3></div><p class="paragraph japanese">' + esc(line) + '</p><div class="v2-rec-link"></div></div></div></div></div>'
     + '<div class="v2-rec-doors">' + doors.map(d => '<a class="v2-rec-door" href="' + esc(d.href) + '" target="_blank" rel="noopener">'
       + '<span class="v2-rec-ph"><img src="' + esc(d.img) + '" alt="" loading="lazy"></span>'
       + '<span class="v2-rec-cap"><span class="v2-rec-nm">' + esc(d.name) + '</span>' + (d.sub ? '<span class="v2-rec-sub">' + esc(d.sub) + '</span>' : '')
       + '<span class="v2-rec-ln">' + esc(d.line) + '</span><span class="v2-rec-ar" aria-hidden="true"><i>' + SVG + '</i><i>' + SVG + '</i></span></span></a>').join('') + '</div>'
     + '<div class="v2-rec-band">' + creds.map(c => '<div class="v2-rec-cr"><span class="v2-rec-lg"><img src="' + esc(c.logo) + '" alt="' + esc(c.alt) + '" loading="lazy"></span><p class="v2-rec-ct">' + esc(c.text) + '</p></div>').join('') + '</div>';
-  if (hd) sec.querySelector('.v2-rec-hd').appendChild(hd);
+  if (hd) { const h = sec.querySelector('.v2-rec-head'); h.insertBefore(hd, h.firstChild); }
   if (home) {
     const top = grid.closest('.section-top'), awSec = aw.closest('section');
     const vr = top && top.querySelector('a.project-button');
-    if (vr) sec.querySelector('.v2-rec-tx').appendChild(vr);
+    if (vr) sec.querySelector('.v2-rec-link').appendChild(vr);
     [top, awSec].forEach(e => { if (e) e.style.display = 'none'; });
     awSec.parentNode.insertBefore(sec, awSec.nextSibling);
     const nn = news && news.querySelector('.section-title-number'); if (nn) nn.textContent = '05';
