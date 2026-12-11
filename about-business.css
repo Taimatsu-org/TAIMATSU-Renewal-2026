@@ -1,4 +1,4 @@
-/* TAIMATSU corporate site: styles of the About Us and Business sections. Built 2026-12-11 16:09 (build-webflow.py). */
+/* TAIMATSU corporate site: styles of the About Us and Business sections. Built 2026-12-11 16:12 (build-webflow.py). */
 @import url("https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@900&display=swap");
 
 /* ---- v2.css ---- */
@@ -69,7 +69,9 @@
    the first screen, its caption row on the bottom edge, so the dark block still arrives only as the visitor scrolls (with the
    block on the first screen the page loaded grey and the Mission card half faded) */
 .v2-dusk>.section-top{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding-bottom:0;box-sizing:border-box}
-.v2-dusk>.section-top>.container-fluid{flex:1 0 auto;display:flex;flex-direction:column;justify-content:space-between}
+.v2-dusk>.section-top>.container-fluid{flex:1 0 auto;display:flex;flex-direction:column}
+.v2-dusk>.section-top>.container-fluid::before,.v2-dusk>.section-top>.container-fluid::after{content:none}      /* Webflow's clearfix pieces would take a share of the space */
+.v2-dusk>.section-top>.container-fluid>.margin-bottom-medium{margin-top:auto}      /* the caption row on the bottom edge */
 /* the section after the block takes the fading colour: the News, now that the block carries its own History (6 Dec) */
 .v2-dusk>.section.history,.v2-dusk>.section.history>.white-background,.v2-dusk>.section.history+.section{background-color:var(--v2-bgv,#fff)}
 
