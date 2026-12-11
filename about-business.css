@@ -1,4 +1,4 @@
-/* TAIMATSU corporate site: styles of the About Us and Business sections. Built 2026-12-11 17:59 (build-webflow.py). */
+/* TAIMATSU corporate site: styles of the About Us and Business sections. Built 2026-12-11 18:37 (build-webflow.py). */
 @import url("https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@900&display=swap");
 
 /* ---- v2.css ---- */
@@ -72,7 +72,14 @@
 .v2-dusk>.section-top>.container-fluid{flex:1 0 auto;display:flex;flex-direction:column}
 .v2-dusk>.section-top>.container-fluid::before,.v2-dusk>.section-top>.container-fluid::after{content:none}      /* Webflow's clearfix pieces would take a share of the space */
 .v2-dusk>.section-top>.container-fluid>.margin-bottom-medium{margin-top:auto}      /* the caption row on the bottom edge */
-.page-wrapper.v2-dusk>section.section-top.big-margin{padding-bottom:0}      /* Webflow's .section-top.background-white.big-margin (112px) would win over the rule above */
+.page-wrapper.v2-dusk>section.section-top.big-margin{padding-bottom:0}
+/* BJ 11 Dec (live): moving to About Us from another page showed the dark Mission block as a bar at the foot of the first
+   screen for a moment: the cover above waits for the script's .v2-dusk, and the page's own head code (same rules) only
+   applies on a fresh load. Keyed to the page itself here, the cover holds from the moment About Us comes in. */
+[data-barba-namespace="about"]>section.section-top.big-margin{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding-bottom:0;box-sizing:border-box}
+[data-barba-namespace="about"]>section.section-top.big-margin>.container-fluid{flex:1 0 auto;display:flex;flex-direction:column}
+[data-barba-namespace="about"]>section.section-top.big-margin>.container-fluid::before,[data-barba-namespace="about"]>section.section-top.big-margin>.container-fluid::after{content:none}
+[data-barba-namespace="about"]>section.section-top.big-margin>.container-fluid>.margin-bottom-medium{margin-top:auto}      /* Webflow's .section-top.background-white.big-margin (112px) would win over the rule above */
 /* the section after the block takes the fading colour: the News, now that the block carries its own History (6 Dec) */
 .v2-dusk>.section.history,.v2-dusk>.section.history>.white-background,.v2-dusk>.section.history+.section,.v2-dusk>.v2-about+.section{background-color:var(--v2-bgv,#fff)}
 

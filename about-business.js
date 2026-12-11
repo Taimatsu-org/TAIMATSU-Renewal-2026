@@ -1,4 +1,4 @@
-/* TAIMATSU corporate site: the About Us and Business sections and the Home page's brand cards. Built 2026-12-11 17:59
+/* TAIMATSU corporate site: the About Us and Business sections and the Home page's brand cards. Built 2026-12-11 18:37
    from the project's preview (worklog/corporate-site-briefing/mockups-v2, build-webflow.py); change it there and rebuild,
    not here. Each page has an empty slot in Webflow (<div data-v2-slot="about">, "business" or "home"); the section goes
    there. The old blocks it stands in for stay in Webflow: on About Us our script hides them, elsewhere they carry
@@ -67,14 +67,23 @@
   /* Webflow sets up its own interactions (the cards' hover: the grey cover lifting) as its script runs, before this one
      on some pages (Business, 9 Dec: the new cards had no hover on staging). If it already has, it is set up again here so
      the new cards get it too, as core.js does after every page change. */
+  /* 11 Dec (BJ, hard refresh of Business): the sign used to be an old card that Webflow had already set up; the old cards
+     were deleted that day, so on Business the sign was gone and the new cards stayed without their hover (their texts
+     showed over the grey covers). Webflow marks the page itself (w-mod-ix on <html>) once its interactions are set up:
+     that is the sign now, and the cards are checked again once the page has loaded, in case it comes later. */
+  function armed() { return /(^|\s)w-mod-ix(\s|$)/.test(document.documentElement.className) || !!document.querySelector('.hover_video-cover[style*="opacity"]'); }
   function rebind(root) {
     var wf = window.Webflow, ix = wf && wf.require && wf.require('ix2');
-    var done = document.querySelector('.hover_video-cover[style*="opacity"]'), mine = root.querySelector('.hover_video-cover');
-    if (!ix || !ix.init || !done || !mine || /opacity/.test(mine.getAttribute('style') || '')) return;
+    var mine = root.querySelector('.hover_video-cover');
+    if (!ix || !ix.init || !armed() || !mine || !root.isConnected || /opacity/.test(mine.getAttribute('style') || '')) return;
     try { if (ix.destroy) ix.destroy(); ix.init(); } catch (e) {}
   }
   var first = fill(document);
-  if (first) { rebind(first); opening(first); }
+  if (first) {
+    rebind(first); opening(first);
+    var again = function () { setTimeout(function () { rebind(first); }, 300); };
+    if (document.readyState === 'complete') again(); else window.addEventListener('load', again);
+  }
   if (window.barba && window.barba.hooks) window.barba.hooks.beforeEnter(function (data) {
     var next = data && data.next;
     fill(next && next.container, next && next.url && next.url.path);
