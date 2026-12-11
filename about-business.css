@@ -1,4 +1,4 @@
-/* TAIMATSU corporate site: styles of the About Us and Business sections. Built 2026-12-11 17:43 (build-webflow.py). */
+/* TAIMATSU corporate site: styles of the About Us and Business sections. Built 2026-12-11 17:59 (build-webflow.py). */
 @import url("https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@900&display=swap");
 
 /* ---- v2.css ---- */
@@ -587,12 +587,12 @@
 .v2-bprog button{letter-spacing:.03em}
 
 /* QA 10 Dec. The History's caption row fades with the rock as the page turns light after it (it stayed white on the light
-   grey). The Home brand cards line up with the recruitment cards below them (1350px, as the old cards did). A leader's
+   grey). A leader's
    text over the photo: every division they lead with its own line; where a photo is too short for it, the lines get
    smaller, then only the division names stay (v2.js fit), so nothing is ever cut. */
 .v2-hist>.v2-rowhead{opacity:clamp(0,calc(var(--v2-night,1) * 2 - 1),1)}
-.v2-home .v2-cardwrap>.hover-components{max-width:1350px;margin-left:auto;margin-right:auto}
-@media (max-width:767px){.v2-home .v2-cardwrap{padding-left:.9375rem;padding-right:.9375rem}}      /* the site's 15px phone margin, as the recruitment cards */      /* the wrapper itself is held full width by the site's container-fluid */
+/* BJ 11 Dec: the Home brand cards use the full width and the structure of the Business page's KNIFE section (the page's
+   side margin, the same three columns, gap and faint column lines), no longer the 1350px of the recruitment cards. */
 .v2-cov b+span+b{margin-top:.7rem}
 .v2-cov.v2-tight span{margin-top:.45rem;font-size:clamp(10.5px,5.9cqw,12.5px);line-height:1.5}
 .v2-cov.v2-tight b+span+b{margin-top:.5rem}
