@@ -1,4 +1,4 @@
-/* TAIMATSU corporate site: the About Us and Business sections and the Home page's brand cards. Built 2026-12-11 13:38
+/* TAIMATSU corporate site: the About Us and Business sections and the Home page's brand cards. Built 2026-12-11 14:36
    from the project's preview (worklog/corporate-site-briefing/mockups-v2, build-webflow.py); change it there and rebuild,
    not here. Each page has an empty slot in Webflow (<div data-v2-slot="about">, "business" or "home"); the section goes
    there. The old blocks it stands in for stay in Webflow: on About Us our script hides them, elsewhere they carry
@@ -1459,7 +1459,12 @@ function setupCompany(root, off, reduce, page) {
   const exHead = e => '<div class="v2c-role"><i class="v2c-mk"></i>' + chars(e.role) + '</div><h3 class="v2c-nm">' + esc(e.name) + '</h3>'
     + (e.label && e.label !== e.role ? '<div class="v2c-jp">' + esc(e.label) + '\u3000' + esc(e.kanji) + '</div>' : '');
   const exBio = e => '<div class="v2c-bio">' + e.bio.map(p => '<p>' + esc(p) + '</p>').join('') + '</div>';
-  const exMore = e => (e.more ? '<a class="v2c-tl" href="' + esc(e.more.href) + '">' + esc(e.more.text) + ARROW + '</a>' : '');
+  /* an executive's article: the page links the live domain's Japanese article even on the English page; English pages now
+     open the English article (it exists at /en/blog-posts/...; reviewer 11 Dec), and a link to this site stays on the site
+     the visitor is on (staging stays on staging) */
+  const artHref = h => { let u = h; try { const x = new URL(h, location.href); if (/(^|\.)tai-matsu\.jp$/.test(x.hostname) || x.hostname === location.hostname) u = x.pathname + x.search + x.hash; } catch (err) {}
+    return en && /^\/blog-posts\//.test(u) ? '/en' + u : u; };
+  const exMore = e => (e.more ? '<a class="v2c-tl" href="' + esc(artHref(e.more.href)) + '">' + esc(e.more.text) + ARROW + '</a>' : '');
   const exImg = e => { const id = (e.src.match(/\/([0-9a-f]{24})_/) || [])[1];
     return '<img alt="' + esc(e.name + ', ' + e.role) + '" src="' + esc(e.src) + '"' + (e.srcset ? ' srcset="' + esc(e.srcset) + '" sizes="(max-width: 767px) 300px, 360px"' : '') + ' decoding="async" style="--pos:' + (EXEC_FACE[id] || '50% 0') + '">'; };
   const box = document.createElement('div');
@@ -1467,7 +1472,7 @@ function setupCompany(root, off, reduce, page) {
   let html = '';
   if (execs.length) {
     html += '<section class="v2c-lead v2c-sec">' + cap(W.lead, 'Leadership', '', true)
-      + '<div class="v2c-ind">' + execs.map((e, i) => '<button type="button" data-i="' + i + '">' + esc(e.role) + '</button>').join('') + '</div>'
+      + '<div class="v2c-ind">' + execs.map((e, i) => '<button type="button" data-i="' + i + '" aria-label="' + esc(e.role + ', ' + e.name) + '"><span>' + esc(e.role) + '</span></button>').join('') + '</div>'
       + '<div class="v2c-band">' + execs.map((e, i) => '<div class="v2c-col" data-i="' + i + '" style="--k:' + i + '" role="button" tabindex="0" aria-label="' + esc(e.role + ', ' + e.name) + '"><div class="v2c-ph">' + exImg(e) + '</div>'
         + '<div class="v2c-lb"><b>' + esc(e.role) + '</b><span>' + esc(en ? e.name : e.kanji.replace(/\s+/g, '')) + '</span></div>'
         + '<div class="v2c-tx">' + exHead(e) + exBio(e) + exMore(e) + '</div></div>').join('') + '</div>'
@@ -1510,12 +1515,6 @@ function setupCompany(root, off, reduce, page) {
   /* the page's own CONTACT caption counts on from the parts above; the hero's Scroll Down lands on the block */
   const cn = Array.from(page.children).filter(s => s.matches && s.matches('.section-top.taimatsu-home')).map(s => s.querySelector('.section-title-number'))[0];
   if (cn) { const was = cn.textContent; cn.textContent = two(no + 1); off.push(() => { cn.textContent = was; }); }
-  /* The CONTACT photo (the page's own, untouched): it stands in under half the window on a computer but told the browser
-     "as wide as the window", so the 2 MB original was fetched for it (17 seconds on a busy line, 11 Dec). It now says its
-     real width and the browser takes one of the smaller copies Webflow already keeps (500, 800 and 1080 wide; the next
-     one up is the 2 MB original, so a sharp screen is told 540px and takes the 1080 copy: 110 KB). Looks the same. */
-  const cimg = page.querySelector('.section-top.taimatsu-home img.contact-image');
-  if (cimg && cimg.getAttribute('srcset')) { const was = cimg.getAttribute('sizes'); cimg.setAttribute('sizes', '(max-width: 767px) 92vw, (min-resolution: 1.5dppx) 540px, 48vw'); off.push(() => { if (was) cimg.setAttribute('sizes', was); }); }
   const anchors = Array.from(page.querySelectorAll('section#Scroll-down'));
   if (anchors.length && !root.id) { anchors.forEach(a => a.removeAttribute('id')); root.id = 'Scroll-down'; off.push(() => { root.removeAttribute('id'); anchors.forEach(a => { a.id = 'Scroll-down'; }); }); }
 
@@ -1526,9 +1525,11 @@ function setupCompany(root, off, reduce, page) {
     const cols = Array.from(band.querySelectorAll('.v2c-col')), n = cols.length, texts = Array.from(box.querySelectorAll('.v2c-mt')), ind = Array.from(box.querySelectorAll('.v2c-ind button'));
     const unit = () => (phone.matches ? 16 : Math.max(12.8, Math.min(18.88, window.innerWidth * .010582, window.innerHeight * .017778)));
     let now = 0;
-    /* phones: the row slides so the chosen one sits in the middle of the screen, or at the row's end for the first and the last */
-    const slide = i => { if (!phone.matches) { band.style.transform = ''; return; } const r = unit(), cw = 3.75 * r, ow = 16.25 * r, row = ow + (n - 1) * cw + 2 * (n - 1), vw = band.parentNode.clientWidth;
-      band.style.transform = 'translateX(' + (-Math.max(0, Math.min(row - vw, i * (cw + 2) - (vw - ow) / 2))).toFixed(1) + 'px)'; };
+    /* phones: three people in view, each whole: the chosen one between its two neighbours (the first and the last at the
+       row's ends). The chosen one takes the width the two neighbours leave, so nothing is cut at the screen's edges (a
+       sliver of a photo read as a stray line, and at 360 a third slice was cut in half; reviewer 11 Dec) */
+    const slide = i => { if (!phone.matches) { band.style.transform = ''; return; } const cw = 3.75 * unit(), k = Math.max(0, Math.min(n - 3, i - 1));
+      band.style.transform = 'translateX(' + (-k * (cw + 2)).toFixed(1) + 'px)'; };
     /* The open column's text gets the width it will have, and the photograph the step it needs to sit centred behind a
        closed slice (and, on phones, in the open one too, which is narrower than the photograph); all in the row's own terms,
        so nothing is measured while it moves. A narrower window gets slimmer slices. Then, where a biography does not fit
@@ -1536,12 +1537,16 @@ function setupCompany(root, off, reduce, page) {
     const fit = () => { box.classList.remove('v2c-t1', 'v2c-t2'); if (phone.matches) return;
       const over = () => cols.some(c => { const t = c.querySelector('.v2c-tx'); return t.scrollHeight > t.clientHeight + 1; });
       if (over()) { box.classList.add('v2c-t1'); if (over()) box.classList.add('v2c-t2'); } };
-    sizeLead = () => { const r = unit(), w = window.innerWidth, phw = cols[0].querySelector('.v2c-ph').offsetWidth, free = band.clientWidth - 2 * (n - 1);
-      let closed, wide, op = w >= 1200 ? 5.7 : w >= 992 ? 6.6 : 8.2;
-      if (phone.matches) { closed = 3.75 * r; wide = 16.25 * r; } else { closed = free / (op + n - 1); wide = closed * op; }
+    sizeLead = () => { const r = unit(), w = window.innerWidth, free = band.clientWidth - 2 * (n - 1);
+      let closed, wide, op = w >= 1200 ? 5.7 : w >= 992 ? 6.6 : 8.2, phw;
+      if (phone.matches) { closed = 3.75 * r; wide = Math.max(12 * r, band.parentNode.clientWidth - 2 * (closed + 2)); phw = Math.max(wide, 28 * r / 1.5);
+        band.style.setProperty('--ow', wide.toFixed(1) + 'px'); band.style.setProperty('--phw', phw.toFixed(1) + 'px'); }
+      else { band.style.removeProperty('--ow'); band.style.removeProperty('--phw'); phw = cols[0].querySelector('.v2c-ph').offsetWidth; closed = free / (op + n - 1); wide = closed * op; }
       band.style.setProperty('--open', op); band.style.setProperty('--txw', Math.max(160, wide - phw) + 'px'); band.style.setProperty('--shift', ((closed - phw) / 2).toFixed(1) + 'px');
       band.style.setProperty('--shiftOn', phone.matches ? ((wide - phw) / 2).toFixed(1) + 'px' : '0px'); slide(now); fit(); };
-    showLead = i => { now = i; cols.forEach((c, k) => { c.classList.toggle('v2c-on', k === i); c.setAttribute('aria-expanded', k === i ? 'true' : 'false'); }); texts.forEach((t, k) => t.classList.toggle('v2c-on', k === i)); ind.forEach((b, k) => b.classList.toggle('v2c-on', k === i)); slide(i); };
+    showLead = i => { now = i;
+      cols.forEach((c, k) => { c.classList.toggle('v2c-on', k === i); c.setAttribute('aria-expanded', k === i ? 'true' : 'false'); c.scrollLeft = 0; const tx = c.querySelector('.v2c-tx'); if (tx) tx.inert = k !== i; });
+      texts.forEach((t, k) => { t.classList.toggle('v2c-on', k === i); t.inert = k !== i; }); ind.forEach((b, k) => b.classList.toggle('v2c-on', k === i)); slide(i); };
     const press = e => { const c = e.target.closest('.v2c-col'); if (c && !c.classList.contains('v2c-on')) showLead(+c.getAttribute('data-i')); };
     band.addEventListener('click', press);
     /* by keyboard too: Tab reaches each person, Enter or Space opens them */
@@ -1602,7 +1607,8 @@ function setupCompany(root, off, reduce, page) {
   rootEl.classList.add('v2-k-co');
   off.push(() => { page.classList.remove('v2-k-orange'); rootEl.classList.remove('v2-k-orange', 'v2-k-co'); });
   const tick = t => { const dt = Math.min(.1, (t - last) / 1000); last = t;
-    const o = !!layer && layer.style.display !== 'none' && parseFloat(layer.style.opacity || '0') > .5;
+    const os = page.querySelector('.orange-section'), q = os ? os.getBoundingClientRect() : null, vh = window.innerHeight;
+    const o = (!!layer && layer.style.display !== 'none' && parseFloat(layer.style.opacity || '0') > .5) || (!!q && q.top < vh * .67 && q.bottom > vh * .3);
     if (o !== orange) { orange = o; page.classList.toggle('v2-k-orange', o); rootEl.classList.toggle('v2-k-orange', o); }
     sticky.forEach(c => { const r = c.getBoundingClientRect(), s = c.parentNode.getBoundingClientRect(); c.classList.toggle('v2c-stuck', r.top <= .5 && s.top < -1); });
     if (draw) draw(dt);
