@@ -1,4 +1,4 @@
-/* TAIMATSU corporate site: the About Us and Business sections and the Home page's brand cards. Built 2026-12-11 12:00
+/* TAIMATSU corporate site: the About Us and Business sections and the Home page's brand cards. Built 2026-12-11 12:16
    from the project's preview (worklog/corporate-site-briefing/mockups-v2, build-webflow.py); change it there and rebuild,
    not here. Each page has an empty slot in Webflow (<div data-v2-slot="about">, "business" or "home"); the section goes
    there. The old blocks it stands in for stay in Webflow: on About Us our script hides them, elsewhere they carry
@@ -25,7 +25,7 @@
   function back(root) {
     var page = root.closest('[data-barba="container"]');
     if (root.parentNode) root.parentNode.removeChild(root);
-    if (page) page.classList.remove('v2-live');
+    if (page) page.classList.remove('v2-live', 'v2-k-company');
   }
   /* the section goes into its page's slot; it stays hidden until its styles are in, and the old blocks go at once */
   function fill(scope, path) {
@@ -39,11 +39,14 @@
     if (kind === 'about' && !document.getElementById('Scroll-down')) root.id = 'Scroll-down';      /* the hero's scroll-down link */
     if (!document.getElementById('v2-early')) {
       var st = document.createElement('style'); st.id = 'v2-early';
-      st.textContent = '.v2-live [data-v2-old]{display:none!important}';
+      /* the old blocks go at once: those marked in Webflow, and on the Company page the five executives, the profile
+         and the OUR DIVISIONS heading, which its new block stands in for (11 Dec) */
+      st.textContent = '.v2-live [data-v2-old]{display:none!important}'
+        + '.v2-k-company>section.section,.v2-k-company .orange-section>section.section.orange.no-padding.top-padding{display:none!important}';
       document.head.appendChild(st);
     }
     var page = root.closest('[data-barba="container"]');
-    if (page) page.classList.add('v2-live');
+    if (page) { page.classList.add('v2-live'); if (kind === 'company') page.classList.add('v2-k-company'); }
     roots.push(root);
     if (!ready) { root.style.visibility = 'hidden'; css(function () { root.style.visibility = ''; }); }
     return root;
@@ -1297,13 +1300,17 @@ function setupBiz(root, off, reduce, page) {
   });
 }
 
-/* Company page, OUR DIVISIONS (BJ 9 Dec, option A): only the C-class (the profiles at the top, untouched), the managers and
-   the leaders. Built from the page's own division sections, which stay in Webflow (marked data-v2-old, hidden): every
-   person whose role says Manager or Leader, each once (a person who leads two divisions shows both), in the site's own
-   member cards: the division managers first, the group leaders in their own section after them (BJ 10 Dec), then the
-   Store Managers one size down. Pointing at a manager or leader (a tap on a phone) shows their
-   division and the first sentence of its text over the photo. The grids sit inside the page's orange section, so the
-   orange background comes in as before. CMS changes flow through: a new manager in a division appears here. */
+/* Company page (BJ's chosen design, 11 Dec 2026; prototype o1210-company-page.html, styles company.css). The whole block
+   stands inside the page's own orange section, so the orange comes and goes as it always did:
+     01 the executives as a line-up (five portrait slices, the pressed one opens; phones: the row slides, his pick A2)
+     02 the company profile, 03 the division managers, 04 the group leaders (title on the left, rows or cards on the right)
+     05 the store managers, seven across
+   Nothing is written here twice: the executives, the profile rows, the OUR DIVISIONS text and every person come from the
+   page's own sections, which stay in Webflow and are hidden (company.css), in both languages. So a change made in Webflow
+   (a biography, a number, a new manager in a division) shows here by itself.
+   People: every person whose role says Manager or Leader, each once (a person who leads two divisions shows both), in the
+   site's own member cards. Pointing at a manager or leader (a tap on a phone) shows their division and the first sentence
+   of its text over the photo. */
 /* The managers and leaders with a published interview (Staff Voices, the CMS collection Interviews; each interview names its
    person in Members through Member Info), keyed by the file id of that person's Members photo, as of 10 Dec: Mayu, Takeru,
    BJ, Moe, Akama, Sabrina. A new interview for a manager or leader means one more line here (read Interviews.member-info). */
@@ -1312,28 +1319,51 @@ const INTERVIEWS = {
   '69b8fad52d333520774e0633': 'moe-matsuda', '69b8f96d3e2231827acd00c4': 'yunosuke-darrell-akama', '69ba835f230330b4f5523a70': 'sabrina-nojiri',
 };
 const IV_ARROW = '<svg width="1rem" height="1rem" viewBox="0 0 137 113" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 56.4444H127.604M75.4025 108.646L101.503 82.5453L127.604 56.4444L75.4025 4.24268" stroke="currentColor" stroke-width="12"/></svg>';
+/* where the face is in a portrait that is wider than the others, so a narrow slice still shows it (keyed by the file id) */
+const EXEC_FACE = { '693f690e3f63d50135252532': '53% 0' };
 function setupCompany(root, off, reduce, page) {
-  /* The executives at the top of the page (their own Webflow blocks, untouched): on phones each photo stood after its own
-     bio, right above the next person's name, so faces read as the wrong people (UX review, 10 Dec). Their rows are marked
-     here and v2.css puts the photo first on phones only; desktop keeps photo and text side by side. */
-  page.querySelectorAll('.grid-12-columns').forEach(row => {
-    const kids = Array.from(row.children), text = kids.find(k => k.classList.contains('section-content'));
-    const photo = kids.find(k => k !== text && k.querySelector('img'));
-    if (text && photo && /(CEO|CPO|CMO|CCO|CFO|COO)\s*[\uFF5C|]/.test(text.textContent)) { row.classList.add('v2-exec'); photo.classList.add('v2-exec-photo'); }
+  const en = /^\/en(\/|$)/.test(window.location.pathname);
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const txt = e => (e ? e.textContent : '').replace(/[\u200B\u200C\u200D\uFEFF]/g, '').replace(/\u00A0/g, ' ').replace(/\s+/g, ' ').trim();
+  const two = n => String(n).padStart(2, '0');
+  const title = t => (/[a-z]/.test(t) ? t : t.toLowerCase().replace(/(^|[\s(])([a-z])/g, (m, a, b) => a + b.toUpperCase()));      /* "COMPANY NAME" as "Company Name" */
+  const phone = window.matchMedia('(max-width:767px)');
+  page.classList.add('v2-k-company');
+  off.push(() => page.classList.remove('v2-k-company'));
+
+  /* ---- what the page itself says ---- */
+  const tops = Array.from(page.children).filter(s => s.matches && s.matches('section.section'));
+  const execs = [];
+  let profile = null;
+  tops.forEach(s => {
+    const row = s.querySelector('.grid-12-columns'), text = row && row.querySelector('.section-content'), h3 = text && text.querySelector('h3');
+    if (h3 && /[｜|]/.test(h3.textContent)) {
+      const parts = txt(h3).split(/\s*[｜|]\s*/), tt = text.querySelectorAll('.section-title .section-title-text');
+      const a = Array.from(text.querySelectorAll('.section-bottom a[href]')).find(x => !x.closest('.hidden') && !x.closest('.w-condition-invisible'));
+      const im = row.querySelector('img.about-image') || row.querySelector('img');
+      execs.push({ role: parts[0], name: parts.slice(1).join(' '), label: txt(tt[0]), kanji: txt(tt[1]),
+        bio: Array.from(text.querySelectorAll('.section-bottom p')).map(txt).filter(Boolean),
+        more: a ? { href: a.getAttribute('href'), text: txt(a.querySelector('.button-text-front')) || (en ? 'View article' : '記事をみる') } : null,
+        src: im ? im.getAttribute('src') : '', srcset: im ? im.getAttribute('srcset') || '' : '' });
+    } else if (s.querySelector('.service-item')) {
+      profile = { label: txt(s.querySelector('.section-title-text')), rows: Array.from(s.querySelectorAll('.service-item')).map(r => {
+        const t = txt(r.querySelector('.service-title')).split(/\s*[｜|]\s*/);
+        return { a: t[0], b: t[1] || '', v: txt(r.querySelector('.service-text')) }; }).filter(r => r.a && r.v) };
+    }
   });
+  const head = page.querySelector('.orange-section>section.section.orange.no-padding.top-padding');
+  const intro = head ? txt(head.querySelector('p')) : '';
   const secs = Array.from(page.querySelectorAll('section[data-v2-old]')).filter(s => s.querySelector('.team-title'));
-  if (!secs.length) return;
-  const lead = /\b(manager|leader)\b/i, en = /^\/en(\/|$)/.test(window.location.pathname);
+  if (!execs.length && !secs.length) return;
+  const lead = /\b(manager|leader)\b/i;
   const first = t => { t = (t || '').replace(/\s+/g, ' ').trim(); const m = t.match(en ? /^.*?[.!?](\s|$)/ : /^.*?。/); return (m ? m[0] : t).trim(); };
   const people = [], stores = [];
-  let sample = null;
   secs.forEach(s => {
-    const title = s.querySelector('.section-title-text'), name = title ? title.textContent.trim() : '';
+    const name = txt(s.querySelector('.section-title-text'));
     const para = Array.from(s.querySelectorAll('p')).find(p => p.textContent.trim().length > 40);
     const div = { name, line: para ? first(para.textContent) : '' };
     s.querySelectorAll('.team-title').forEach(h => {
       const card = h.closest('.member-card') || h.parentElement;
-      if (!sample) sample = s.querySelector('.section-title');
       const roleEl = card.querySelector('.team-role') || h.nextElementSibling, role = roleEl ? roleEl.textContent.trim() : '';
       const img = card.querySelector('img'), key = (img && img.getAttribute('src')) || h.textContent.trim();
       if (s.id === 'Store-Managers') { stores.push({ card, roleEl, role, divs: [div] }); return; }
@@ -1359,7 +1389,6 @@ function setupCompany(root, off, reduce, page) {
     const tail = ' Division Manager';
     return roles.every(r => r.endsWith(tail)) ? roles.map(r => r.slice(0, -tail.length)).join(' & ') + tail : roles.join(' / ');
   };
-  const esc = t => t.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   /* store = a store manager's card (BJ 10 Dec, option A): one size down from the leaders, no text over the photo, and the
      store alone under the name ("Kyoto Sanjo", not "Kyoto Sanjo Store Manager"; the title above already says it). The
      Members CMS keeps the full title from the company org chart. */
@@ -1378,12 +1407,12 @@ function setupCompany(root, off, reduce, page) {
       wrap.appendChild(cov);
     }
     c.querySelectorAll('[id]').forEach(e => e.removeAttribute('id'));
-    /* the photo's real width in this grid (performance check, 10 Dec): the cards come from the old full-width layout and told
-       the browser 940px, so phones fetched the full-size originals (500 to 750 KB each) for a 173px picture. Leaders: 4 across
-       (2 on phones, 3 on tablets); store managers: 7 across (3 on phones, 5 on tablets). On phones the leaders say 160px, a
-       little under their 173px: a sharp iPhone screen then takes Webflow's 500px copy (about 50 KB) instead of the original. */
+    /* the photo's real width in its grid (performance check, 10 Dec; new widths 11 Dec): the cards come from the old
+       full-width layout and told the browser 940px, so phones fetched the full-size originals for a small picture.
+       Managers and leaders: three across in two thirds of the page (two on tablets and phones); store managers: seven
+       across (five on tablets, three on phones). */
     const im = c.querySelector('img');
-    if (im && im.getAttribute('srcset')) im.setAttribute('sizes', store ? '(max-width: 767px) 30vw, (max-width: 991px) 19vw, 13vw' : '(max-width: 767px) 160px, (max-width: 991px) 31vw, 23vw');
+    if (im && im.getAttribute('srcset')) im.setAttribute('sizes', store ? '(max-width: 767px) 30vw, (max-width: 991px) 19vw, 13vw' : '(max-width: 767px) 160px, (max-width: 991px) 30vw, 21vw');
     // a photo with no description gets the person's name and title (screen readers and search; content check 10 Dec)
     if (im && !(im.getAttribute('alt') || '').trim()) {
       const nm = (c.querySelector('.team-title') || {}).textContent || '', rl = role ? role.textContent.trim() : '';
@@ -1411,47 +1440,148 @@ function setupCompany(root, off, reduce, page) {
     }
     return a;
   };
-  const cap = (text, no) => {
-    const c = sample ? sample.cloneNode(true) : document.createElement('div');
-    c.classList.add('v2-cocap');
-    const t = c.querySelector('.section-title-text'), n = c.querySelector('.section-title-number');
-    if (t) t.textContent = text; if (n) n.textContent = no;
-    return c;
-  };
-  /* BJ 10 Dec: managers and leaders each in their own section, managers first, same cards; then the store managers.
-     The captions count on from the Company Overview (01); the page's own CONTACT caption after them reads 05. */
+
+  /* ---- the block ---- */
+  /* what each part is called: the Japanese label, the number, the English word (English pages: a short line in place of the
+     Japanese label, as on About Us). The profile's label is the page's own. */
+  const W = en ? { lead: 'Our Executives', man: 'Who Leads Each Division', grp: 'Who Leads Each Group', sto: 'Who Runs Each Store', prof: 'Company Overview' }
+               : { lead: '役員', man: '責任者', grp: 'グループ長', sto: '店長', prof: '会社概要' };
+  let no = 0;
+  const cap = (label, word, cls) => '<div class="v2c-cap' + (cls ? ' ' + cls : '') + '"><span>' + esc(label) + '</span><b>' + two(++no) + '</b><span>' + esc(word) + '</span></div>';
+  const ARROW = '<span class="v2c-dar" aria-hidden="true">' + IV_ARROW + IV_ARROW + '</span>';
+  const chars = s => Array.from(s).map((c, i) => '<span style="--k:' + i + '">' + esc(c) + '</span>').join('');
+  const exHead = e => '<div class="v2c-role"><i class="v2c-mk"></i>' + chars(e.role) + '</div><h3 class="v2c-nm">' + esc(e.name) + '</h3>'
+    + (e.label && e.label !== e.role ? '<div class="v2c-jp">' + esc(e.label) + '\u3000' + esc(e.kanji) + '</div>' : '');
+  const exBio = e => '<div class="v2c-bio">' + e.bio.map(p => '<p>' + esc(p) + '</p>').join('') + '</div>';
+  const exMore = e => (e.more ? '<a class="v2c-tl" href="' + esc(e.more.href) + '">' + esc(e.more.text) + ARROW + '</a>' : '');
+  const exImg = e => { const id = (e.src.match(/\/([0-9a-f]{24})_/) || [])[1];
+    return '<img alt="' + esc(e.name + ', ' + e.role) + '" src="' + esc(e.src) + '"' + (e.srcset ? ' srcset="' + esc(e.srcset) + '" sizes="(max-width: 767px) 300px, 360px"' : '') + ' decoding="async" style="--pos:' + (EXEC_FACE[id] || '50% 0') + '">'; };
+  const box = document.createElement('div');
+  box.className = 'v2-co v2c' + (en ? ' v2c-en' : '');
+  let html = '';
+  if (execs.length) {
+    html += '<section class="v2c-lead v2c-sec">' + cap(W.lead, 'Leadership')
+      + '<div class="v2c-ind">' + execs.map((e, i) => '<button type="button" data-i="' + i + '">' + esc(e.role) + '</button>').join('') + '</div>'
+      + '<div class="v2c-band">' + execs.map((e, i) => '<div class="v2c-col" data-i="' + i + '" style="--k:' + i + '"><div class="v2c-ph">' + exImg(e) + '</div>'
+        + '<div class="v2c-lb"><b>' + esc(e.role) + '</b><span>' + esc(en ? e.name : e.kanji.replace(/\s+/g, '')) + '</span></div>'
+        + '<div class="v2c-tx">' + exHead(e) + exBio(e) + exMore(e) + '</div></div>').join('') + '</div>'
+      + '<div class="v2c-mtx">' + execs.map((e, i) => '<div class="v2c-mt" data-i="' + i + '">' + exHead(e) + exBio(e) + exMore(e) + '</div>').join('') + '</div></section>';
+  }
+  if (profile && profile.rows.length) {
+    const label = profile.label && !/^company\b/i.test(profile.label) ? profile.label : W.prof;
+    /* the address: its building on a line of its own (Japanese) */
+    const val = v => esc(v).replace(' 晴海トリトン', '<br>晴海トリトン').replace(' オフィスタワー', ' <br class="v2c-pbr">オフィスタワー');
+    html += '<section class="v2c-prof v2c-sec">' + cap(label, 'Profile') + '<div class="v2c-g12"><h2 class="v2c-big v2c-rv">Company<br>Profile</h2><div class="v2c-tblw v2c-rv" style="--d:120"><dl class="v2c-tbl">'
+      + profile.rows.map(r => '<div><dt>' + (r.b ? esc(r.a) + '<i>' + esc(title(r.b)) + '</i>' : esc(title(r.a))) + '</dt><dd>' + val(r.v) + '</dd></div>').join('') + '</dl></div></div></section>';
+  }
+  box.innerHTML = html;
+  /* BJ 10 Dec: managers and leaders each in their own part, managers first, same cards; then the store managers */
   const managers = people.filter(p => p.roles.some(r => /\bmanager\b/i.test(r)));
   const leaders = people.filter(p => managers.indexOf(p) < 0);
-  const box = document.createElement('div'); box.className = 'container-fluid v2-co';
-  let no = 2;
-  const section = (list, text, store) => {
+  const part = (list, label, word, kind) => {
     if (!list.length) return;
-    const holder = box.children.length ? document.createElement('div') : box;
-    if (holder !== box) holder.className = 'v2-co-sub';
-    const g = document.createElement('div'); g.className = 'v2-co-grid' + (store ? ' v2-co-stores' : '');
-    list.forEach(p => g.appendChild(make(p, store)));
-    holder.appendChild(cap(text, String(no++).padStart(2, '0'))); holder.appendChild(g);
-    if (holder !== box) box.appendChild(holder);
+    const s = document.createElement('section');
+    s.className = 'v2c-sec' + (kind === 'store' ? '' : ' v2c-div') + (kind === 'leaders' ? ' v2c-div2' : '');
+    s.innerHTML = cap(label, word, kind === 'managers' ? 'v2c-stick' : '');
+    const g = document.createElement('div');
+    g.className = 'v2-co-grid' + (kind === 'store' ? ' v2-co-stores' : ' v2c-pgrid');
+    list.forEach((p, i) => { const c = make(p, kind === 'store'); c.style.setProperty('--d', kind === 'store' ? (i % 7) * 50 : (i % 3) * 90); g.appendChild(c); });
+    if (kind === 'store') s.appendChild(g);
+    else {
+      const w = document.createElement('div'); w.className = 'v2c-g12';
+      if (kind === 'managers') w.innerHTML = '<div class="v2c-side v2c-rv"><h2 class="v2c-big">Our<br>Divisions</h2>' + (intro ? '<p class="v2c-leadp">' + esc(intro) + '</p>' : '') + '</div>';
+      w.appendChild(g); s.appendChild(w);
+    }
+    box.appendChild(s);
   };
-  section(managers, 'Division Managers');
-  section(leaders, 'Group Leaders');
-  section(stores, 'Store Managers', true);
+  part(managers, W.man, 'Division Managers', 'managers');
+  part(leaders, W.grp, 'Group Leaders', 'leaders');
+  part(stores, W.sto, 'Store Managers', 'store');
+  const firstSec = box.querySelector('.v2c-sec'); if (firstSec) firstSec.classList.add('v2c-first');
   root.appendChild(box);
   off.push(() => { if (box.parentNode) box.parentNode.removeChild(box); });
-  /* the text over a photo must never be cut: smaller lines where it does not fit, then the division names alone */
-  const fit = () => box.querySelectorAll('.v2-cov').forEach(c => {
+
+  /* the page's own CONTACT caption counts on from the parts above; the hero's Scroll Down lands on the block */
+  const cn = Array.from(page.children).filter(s => s.matches && s.matches('.section-top.taimatsu-home')).map(s => s.querySelector('.section-title-number'))[0];
+  if (cn) { const was = cn.textContent; cn.textContent = two(no + 1); off.push(() => { cn.textContent = was; }); }
+  const anchors = Array.from(page.querySelectorAll('section#Scroll-down'));
+  if (anchors.length && !root.id) { anchors.forEach(a => a.removeAttribute('id')); root.id = 'Scroll-down'; off.push(() => { root.removeAttribute('id'); anchors.forEach(a => { a.id = 'Scroll-down'; }); }); }
+
+  /* ---- the line-up ---- */
+  const band = box.querySelector('.v2c-band');
+  let showLead = () => {}, sizeLead = () => {};
+  if (band) {
+    const cols = Array.from(band.querySelectorAll('.v2c-col')), n = cols.length, texts = Array.from(box.querySelectorAll('.v2c-mt')), ind = Array.from(box.querySelectorAll('.v2c-ind button'));
+    const unit = () => (phone.matches ? 16 : Math.max(12.8, Math.min(18.88, window.innerWidth * .010582, window.innerHeight * .017778)));
+    let now = 0;
+    /* phones: the row slides so the chosen one sits in the middle of the screen, or at the row's end for the first and the last */
+    const slide = i => { if (!phone.matches) { band.style.transform = ''; return; } const r = unit(), cw = 3.75 * r, ow = 16.25 * r, row = ow + (n - 1) * cw + 2 * (n - 1), vw = band.parentNode.clientWidth;
+      band.style.transform = 'translateX(' + (-Math.max(0, Math.min(row - vw, i * (cw + 2) - (vw - ow) / 2))).toFixed(1) + 'px)'; };
+    /* The open column's text gets the width it will have, and the photograph the step it needs to sit centred behind a
+       closed slice (and, on phones, in the open one too, which is narrower than the photograph); all in the row's own terms,
+       so nothing is measured while it moves. A narrower window gets slimmer slices. Then, where a biography does not fit
+       its column, the text steps down in size (twice at most). */
+    const fit = () => { box.classList.remove('v2c-t1', 'v2c-t2'); if (phone.matches) return;
+      const over = () => cols.some(c => { const t = c.querySelector('.v2c-tx'); return t.scrollHeight > t.clientHeight + 1; });
+      if (over()) { box.classList.add('v2c-t1'); if (over()) box.classList.add('v2c-t2'); } };
+    sizeLead = () => { const r = unit(), w = window.innerWidth, phw = cols[0].querySelector('.v2c-ph').offsetWidth, free = band.clientWidth - 2 * (n - 1);
+      let closed, wide, op = w >= 1200 ? 5.7 : w >= 992 ? 6.6 : 8.2;
+      if (phone.matches) { closed = 3.75 * r; wide = 16.25 * r; } else { closed = free / (op + n - 1); wide = closed * op; }
+      band.style.setProperty('--open', op); band.style.setProperty('--txw', Math.max(160, wide - phw) + 'px'); band.style.setProperty('--shift', ((closed - phw) / 2).toFixed(1) + 'px');
+      band.style.setProperty('--shiftOn', phone.matches ? ((wide - phw) / 2).toFixed(1) + 'px' : '0px'); slide(now); fit(); };
+    showLead = i => { now = i; cols.forEach((c, k) => c.classList.toggle('v2c-on', k === i)); texts.forEach((t, k) => t.classList.toggle('v2c-on', k === i)); ind.forEach((b, k) => b.classList.toggle('v2c-on', k === i)); slide(i); };
+    const press = e => { const c = e.target.closest('.v2c-col'); if (c && !c.classList.contains('v2c-on')) showLead(+c.getAttribute('data-i')); };
+    band.addEventListener('click', press);
+    ind.forEach((b, k) => b.addEventListener('click', () => showLead(k)));
+    showLead(0); sizeLead();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (box.parentNode) sizeLead(); });
+  }
+
+  /* the text over a person's photo must never be cut: smaller lines where it does not fit, then the division names alone */
+  const fitCov = () => box.querySelectorAll('.v2-cov').forEach(c => {
     c.classList.remove('v2-tight', 'v2-short');
     if (c.scrollHeight > c.clientHeight + 1) c.classList.add('v2-tight');
     if (c.scrollHeight > c.clientHeight + 1) c.classList.add('v2-short');
   });
   let fitT = 0;
-  const refit = () => { clearTimeout(fitT); fitT = setTimeout(fit, 120); };
-  fit();
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  const refit = () => { clearTimeout(fitT); fitT = setTimeout(() => { sizeLead(); fitCov(); }, 120); };
+  fitCov();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitCov);
   window.addEventListener('resize', refit);
   off.push(() => { clearTimeout(fitT); window.removeEventListener('resize', refit); });
-  /* phones and tablets: a tap shows the text, a second tap or a tap elsewhere hides it. On a card that opens an interview,
-     only the photo does that; its name and role open the interview. */
+
+  /* things come in once, as they reach the window */
+  const seen = e => e.classList.add('v2c-in');
+  const targets = Array.from(box.querySelectorAll('.v2c-rv,.v2-person,.v2c-band'));
+  if (reduce || !window.IntersectionObserver) targets.forEach(seen);
+  else {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { seen(e.target); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+    targets.forEach(e => io.observe(e));
+    off.push(() => io.disconnect());
+  }
+
+  /* the orange layer of the page (Webflow shows and hides it): a barely visible dark blur that moves slowly, and the grain */
+  const layer = page.querySelector('.orange-section .background-color');
+  let draw = null;
+  if (layer) {
+    const amb = document.createElement('canvas'); amb.className = 'v2c-amb'; amb.setAttribute('aria-hidden', 'true');
+    const grain = document.createElement('div'); grain.className = 'v2c-grain'; grain.setAttribute('aria-hidden', 'true');
+    layer.appendChild(amb); layer.appendChild(grain);
+    off.push(() => { [amb, grain].forEach(e => { if (e.parentNode) e.parentNode.removeChild(e); }); });
+    if (!reduce) draw = companyBlur(amb, () => !phone.matches && layer.style.display !== 'none' && layer.style.opacity !== '0' && !!layer.style.display);
+  }
+  /* the caption row that stays at the top paints its ground only while it is there */
+  const sticky = Array.from(box.querySelectorAll('.v2c-cap.v2c-stick'));
+  let raf = 0, last = performance.now();
+  const tick = t => { const dt = Math.min(.1, (t - last) / 1000); last = t;
+    sticky.forEach(c => { const r = c.getBoundingClientRect(), s = c.parentNode.getBoundingClientRect(); c.classList.toggle('v2c-stuck', r.top <= .5 && s.top < -1); });
+    if (draw) draw(dt);
+    raf = requestAnimationFrame(tick); };
+  raf = requestAnimationFrame(tick);
+  off.push(() => cancelAnimationFrame(raf));
+
+  /* phones and tablets: a tap shows the text over a photo, a second tap or a tap elsewhere hides it. On a card that opens an
+     interview, only the photo does that; its name and role open the interview. */
   const tap = e => {
     if (window.matchMedia('(hover: hover)').matches) return;
     const card = e.target.closest && e.target.closest('.v2-person'), mine = card && root.contains(card);
@@ -1466,6 +1596,44 @@ function setupCompany(root, off, reduce, page) {
   };
   document.addEventListener('click', tap, true);
   off.push(() => document.removeEventListener('click', tap, true));
+}
+/* The dark blur behind the Company block: the About Us background lights' drawing, in black and at about a third of their
+   strength (BJ 11 Dec: "lighten it substantially so it's barely visible. I do like the dynamic movement"). Drawn small and
+   stretched, every other frame, and only while the orange layer shows. */
+function companyBlur(cv, showing) {
+  let gl = null, uT, uR, t = 0, n = 0;
+  const FS = [
+    '#ifdef GL_FRAGMENT_PRECISION_HIGH', 'precision highp float;', '#else', 'precision mediump float;', '#endif',
+    'uniform float uT; uniform vec2 uR;',
+    'float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }',
+    'float noise(vec2 p){ vec2 i = floor(p), f = fract(p), u = f * f * (3. - 2. * f); return mix(mix(hash(i), hash(i + vec2(1., 0.)), u.x), mix(hash(i + vec2(0., 1.)), hash(i + vec2(1., 1.)), u.x), u.y); }',
+    'float fbm(vec2 p){ float a = .5, s = 0.; for (int i = 0; i < 3; i++) { s += a * noise(p); p = p * 2.03 + vec2(17.3, 9.1); a *= .5; } return s / .875; }',
+    'void main(){',
+    '  vec2 uv = gl_FragCoord.xy / uR; float asp = uR.x / uR.y; vec2 p = vec2(uv.x * asp, uv.y); float t = uT;',
+    '  vec2 w = vec2(fbm(p * 1.25 + vec2(t * .045, -t * .03)), fbm(p * 1.25 + vec2(-t * .035, t * .04) + 5.2)) - .5;',
+    '  vec2 q = p + w * .62;',
+    '  vec2 c1 = vec2((.84 + .035 * sin(t * .11)) * asp, .53 + .085 * sin(t * .16 + 1.));',
+    '  vec2 c2 = vec2((.07 + .045 * sin(t * .09 + 2.)) * asp, .28 + .075 * sin(t * .13));',
+    '  float m1 = smoothstep(1., 0., length((q - c1) / vec2(.47 * asp, .46))); m1 *= m1 * (.6 + .8 * fbm(q * 2.1 + vec2(0., t * .03)));',
+    '  float m2 = smoothstep(1., 0., length((q - c2) / vec2(.40 * asp, .37))); m2 *= m2 * (.6 + .8 * fbm(q * 2.4 + vec2(t * .025, 3.)));',
+    '  float I = .075 * m1 + .06 * m2;',
+    '  I *= 1. - smoothstep(.80, .92, uv.y);',
+    '  I += (hash(gl_FragCoord.xy + fract(t) * 61.) - .5) / 255.;',
+    '  I = max(I, 0.);',
+    '  gl_FragColor = vec4(0., 0., 0., I);',
+    '}'].join('\n');
+  try {
+    const g = cv.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false, powerPreference: 'low-power' });
+    const sh = (type, src) => { const o = g.createShader(type); g.shaderSource(o, src); g.compileShader(o); return o; };
+    const pr = g.createProgram(); g.attachShader(pr, sh(g.VERTEX_SHADER, 'attribute vec2 a; void main(){ gl_Position = vec4(a, 0., 1.); }')); g.attachShader(pr, sh(g.FRAGMENT_SHADER, FS)); g.linkProgram(pr);
+    g.useProgram(pr); const buf = g.createBuffer(); g.bindBuffer(g.ARRAY_BUFFER, buf); g.bufferData(g.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), g.STATIC_DRAW);
+    const loc = g.getAttribLocation(pr, 'a'); g.enableVertexAttribArray(loc); g.vertexAttribPointer(loc, 2, g.FLOAT, false, 0, 0);
+    uT = g.getUniformLocation(pr, 'uT'); uR = g.getUniformLocation(pr, 'uR'); gl = g;
+  } catch (e) { return null; }
+  return dt => { if (!gl || !showing()) return; t += dt; if (n++ & 1) return;
+    const w = Math.max(2, Math.round(cv.clientWidth / 6)), h = Math.max(2, Math.round(cv.clientHeight / 6));
+    if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; gl.viewport(0, 0, w, h); }
+    gl.uniform1f(uT, t + 40); gl.uniform2f(uR, w, h); gl.drawArrays(gl.TRIANGLES, 0, 3); };
 }
 
 /* =====================================================================

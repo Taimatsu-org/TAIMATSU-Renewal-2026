@@ -1,4 +1,4 @@
-/* TAIMATSU corporate site: styles of the About Us and Business sections. Built 2026-12-11 12:00 (build-webflow.py). */
+/* TAIMATSU corporate site: styles of the About Us and Business sections. Built 2026-12-11 12:16 (build-webflow.py). */
 @import url("https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@900&display=swap");
 
 /* ---- v2.css ---- */
@@ -746,4 +746,196 @@
 @media (max-width:991.98px){
 .hs-back .hs-stage canvas{display:block;position:sticky;top:0;z-index:0;width:calc(100% + 2 * var(--pad));height:100vh;margin:0 calc(-1 * var(--pad)) -100vh;opacity:calc(var(--v2-night,1) * .3);pointer-events:none}
 .hs-back .hs-rows{position:relative;z-index:1}
+}
+
+/* ---- company.css ---- */
+/* ---- Company page: the chosen design (BJ 11 Dec 2026). Executives as a line-up, then profile, division managers, group
+   leaders and store managers with the title on the left and the rows or cards on the right; all of it on the page's own
+   orange. v2.js (setupCompany) builds it from the page's own sections, which stay in Webflow and are hidden here.
+   Written in make-company-css.py: change it there. ---- */
+/* the page's wrapper cut its overflow with "hidden", which also stops anything inside from staying in view while one
+   scrolls; "clip" cuts the same and lets the pinned caption row and side title work (older browsers keep "hidden") */
+.page-wrapper.v2-k-company{overflow:hidden;overflow:clip}
+/* the blocks this design stands in for: the five executives, the company profile, the OUR DIVISIONS heading */
+.v2-k-company>section.section,.v2-k-company .orange-section>section.section.orange.no-padding.top-padding{display:none!important}
+/* the contact section follows the store managers at the page's own step (BJ: "the space between contact and store manager
+   needs to be minimalized"); it was 200px + 32px */
+.v2-k-company>.section-top.taimatsu-home{padding-top:calc(8.5rem - 32px)}
+/* a barely visible dark blur that moves slowly, and a fine grain only in its two soft areas (BJ 11 Dec: "lighten it
+   substantially so it's barely visible. I do like the dynamic movement"; "radial grain ... way too strong"). Both sit
+   inside the page's own orange layer, so they come and go with it. */
+.v2c-amb{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.v2c-grain{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;opacity:.3;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.3' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2.2 0 0 0 -1.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/200px 200px,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.3' numOctaves='2' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 2.2 0 0 0 -1.22'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/200px 200px;-webkit-mask-image:radial-gradient(ellipse 50% 48% at 84% 46%,#000 0,rgba(0,0,0,.5) 45%,transparent 100%),radial-gradient(ellipse 44% 40% at 6% 72%,#000 0,rgba(0,0,0,.5) 45%,transparent 100%);mask-image:radial-gradient(ellipse 50% 48% at 84% 46%,#000 0,rgba(0,0,0,.5) 45%,transparent 100%),radial-gradient(ellipse 44% 40% at 6% 72%,#000 0,rgba(0,0,0,.5) 45%,transparent 100%)}
+
+.v2c{--r:clamp(12.8px,min(1.0582vw,1.7778vh),18.88px);--pad:30px;--gut:1.875vw;--o:#e8741f;--ink:#0b0b0c;--ease:cubic-bezier(.16,1,.3,1);
+  --line:rgba(0,0,0,.3);--body:rgba(0,0,0,.88);--soft:rgba(0,0,0,.82);position:relative;padding-bottom:0;color:#000}
+.v2c *,.v2c *::before,.v2c *::after{box-sizing:border-box}
+.v2c-sec{position:relative;padding-top:calc(var(--r) * 8.5)}
+.v2c-sec.v2c-first{padding-top:calc(var(--r) * 6.5)}      /* the hero above ends right at its slider buttons: the air the design has there */
+/* a part's caption row: label, number in brackets, English word; no lines */
+.v2c-cap{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;height:calc(var(--r) * 3.8);padding:0 var(--pad);margin:0 0 calc(var(--r) * 2.5);
+  font:700 calc(var(--r) * 1.25)/1.2 "Zen Kaku Gothic New",sans-serif;letter-spacing:.02em;text-transform:none;color:#000}
+.v2c-cap b{font-weight:700;font-variant-numeric:tabular-nums}
+.v2c-cap b::before{content:"("}.v2c-cap b::after{content:")"}
+.v2c-cap span:last-child{justify-self:end;text-align:right}
+.v2c-cap.v2c-stick{position:sticky;z-index:6;top:0}
+.v2c-cap.v2c-stick.v2c-stuck{background:var(--o)}
+.v2c-g12{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);margin:0 var(--pad)}
+.v2c-big{margin:0;font:600 calc(var(--r) * 5)/1 Monasans,Arial,sans-serif;font-size:min(calc(var(--r) * 5),calc(6vw - 5px));text-transform:uppercase;letter-spacing:0;color:#000}
+.v2c-leadp{margin:0;font:500 calc(var(--r) * 1.0625)/1.85 "Zen Kaku Gothic New",sans-serif;letter-spacing:.02em;color:var(--body);line-break:strict;word-break:auto-phrase;text-wrap:pretty}
+.v2c-mk{display:block;height:calc(var(--r) * 1);aspect-ratio:.774;background:#000;clip-path:polygon(0 100%,48.2% 100%,100% 32.3%,76.6% 0,23.5% 69.3%)}
+/* things that come in when they reach the window (once, to the end) */
+.v2c-rv{opacity:0;transform:translateY(22px);transition:opacity .9s var(--ease),transform 1.1s var(--ease);transition-delay:calc(var(--d,0) * 1ms)}
+.v2c-rv.v2c-in{opacity:1;transform:none}
+
+/* -- 01, the executives: the line-up. Everyone stands side by side; the pressed column opens wide. Closed: a slice of
+   the portrait with very little colour (never black and white: "looks like dead people") and the name upright in
+   white. Open: the portrait in full colour and, straight on the orange, black text; the role as a hollow word, 2px, under
+   the black mark. The photograph never changes size: it sits centred behind a closed slice and slides into place while
+   the column uncovers it (measured frame by frame, 11 Dec: nothing grows past its size and comes back). -- */
+.v2c-lead .v2c-cap{margin-bottom:0}
+.v2c-band{display:flex;gap:2px;height:var(--bh);margin:0 var(--pad);--phw:calc(var(--r) * 21.875);--shift:0px;--bh:max(calc(var(--r) * 35),min(calc(100vh - calc(var(--r) * 7.4)),calc(var(--r) * 50)))}
+.v2c-col{position:relative;flex:1 1 0;min-width:0;overflow:hidden;color:#000;cursor:pointer;clip-path:inset(100% 0 0 0);-webkit-tap-highlight-color:transparent;
+  transition:flex-grow 1s var(--ease),clip-path 1.15s var(--ease) calc(var(--k,0) * 70ms)}
+.v2c-band.v2c-in .v2c-col{clip-path:inset(0 0 0 0)}
+.v2c-col.v2c-on{flex-grow:var(--open);cursor:default}
+.v2c-ph{position:absolute;left:0;top:0;bottom:0;width:var(--phw);overflow:hidden;background:var(--ink);transform:translateX(var(--shift));transition:transform 1s var(--ease)}
+.v2c-col.v2c-on .v2c-ph{transform:translateX(var(--shiftOn,0px))}
+.v2c-ph img{position:absolute;left:0;top:0;display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:var(--pos,50% 0);filter:saturate(.45) brightness(.92);transition:filter 1s var(--ease)}
+@media (hover:hover){.v2c-col:not(.v2c-on):hover .v2c-ph img{filter:saturate(.78) brightness(.97)}}
+.v2c-col.v2c-on .v2c-ph img{filter:none}
+.v2c-ph::after{content:"";position:absolute;left:0;right:0;bottom:0;height:40%;background:linear-gradient(to top,rgba(12,10,9,.82),rgba(12,10,9,.5) 38%,rgba(12,10,9,0));transition:opacity .7s var(--ease)}
+.v2c-col.v2c-on .v2c-ph::after{opacity:0}
+.v2c-lb{position:absolute;z-index:1;left:0;right:0;top:calc(100% - calc(var(--r) * 9.4));display:flex;flex-direction:column;align-items:center;gap:calc(var(--r) * .9);color:#fff;transition:opacity .35s;pointer-events:none}
+.v2c-lb b{font:800 calc(var(--r) * .6875)/1 Monasans,Arial,sans-serif;letter-spacing:.08em}
+.v2c-lb span{writing-mode:vertical-rl;font:900 calc(var(--r) * 1.25)/1 "Zen Kaku Gothic New",sans-serif;letter-spacing:.14em;white-space:nowrap}
+/* English: the name lies on its side like a book's spine and is longer than a Japanese name, so the label starts higher */
+.v2c-en .v2c-lb{top:calc(100% - calc(var(--r) * 13.2))}
+.v2c-en .v2c-lb span{font:600 calc(var(--r) * .875)/1 Monasans,Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.v2c-col.v2c-on .v2c-lb{opacity:0}
+.v2c-tx{position:absolute;top:0;bottom:0;left:var(--phw);width:var(--txw);display:flex;flex-direction:column;padding:calc(var(--r) * 2.5) calc(var(--r) * 2.75) calc(var(--r) * 2.2);opacity:0;transform:translateY(14px);transition:opacity .22s,transform .22s;pointer-events:none}
+.v2c-band.v2c-in .v2c-col.v2c-on .v2c-tx{opacity:1;transform:none;pointer-events:auto;transition:opacity .8s var(--ease) .5s,transform 1s var(--ease) .5s}
+.v2c-role{position:relative;align-self:flex-start;margin:calc(var(--r) * 1.9) 0 0;font:800 calc(var(--r) * 7)/.86 Monasans,Arial,sans-serif;letter-spacing:-.01em;color:transparent;white-space:nowrap}
+.v2c-role span{-webkit-text-stroke:2px rgb(0 0 0/.16)}
+.v2c-band.v2c-in .v2c-col.v2c-on .v2c-role span{animation:v2c-settle .6s linear both;animation-delay:calc(.55s + var(--k) * .06s)}
+@keyframes v2c-settle{to{-webkit-text-stroke-color:rgb(0 0 0/.92)}}
+.v2c-role .v2c-mk{position:absolute;left:calc(var(--r) * .2);bottom:100%;margin-bottom:calc(var(--r) * .8)}
+.v2c-nm{margin:calc(var(--r) * 1.5) 0 0;padding:0;font:600 calc(var(--r) * 1.875)/1.1 Monasans,Arial,sans-serif;letter-spacing:0;text-transform:uppercase;color:#000}
+.v2c-jp{margin-top:calc(var(--r) * .55);font:700 calc(var(--r) * .9375)/1.4 "Zen Kaku Gothic New",sans-serif;letter-spacing:.04em;color:rgba(0,0,0,.8)}
+.v2c-bio{margin-top:auto;padding-top:calc(var(--r) * 1.2);font:500 calc(var(--r) * 1)/1.8 "Zen Kaku Gothic New",sans-serif;letter-spacing:.02em;color:rgba(0,0,0,.88);line-break:strict}
+.v2c-en .v2c-bio{font:400 calc(var(--r) * 1)/1.62 Inter,sans-serif;letter-spacing:-.005em}
+.v2c-en .v2c-bio p{text-wrap:wrap}      /* "pretty" shortened the last four lines of an English paragraph */
+.v2c-bio p{margin:0 0 .9em;padding:0;font:inherit;letter-spacing:inherit;color:inherit;text-wrap:pretty}
+.v2c-bio p:last-child{margin-bottom:0}
+.v2c-tl{display:inline-flex;align-items:center;gap:.6em;margin-top:calc(var(--r) * 1.3);align-self:flex-start;font:700 calc(var(--r) * .9375)/1.2 "Zen Kaku Gothic New",sans-serif;letter-spacing:.04em;color:#000;text-decoration:none}
+.v2c-dar{position:relative;display:inline-block;flex:none;width:calc(var(--r) * 1);height:calc(var(--r) * 1);overflow:hidden;transform:rotate(-45deg)}
+.v2c-dar svg{position:absolute;left:0;top:0;width:calc(var(--r) * 1);height:calc(var(--r) * 1);transition:transform .8s cubic-bezier(.86,0,.07,1)}
+.v2c-dar svg+svg{transform:translateX(-110%)}
+@media (hover:hover){.v2c-tl:hover .v2c-dar svg{transform:translateX(110%)}.v2c-tl:hover .v2c-dar svg+svg{transform:translateX(0)}}
+/* where a biography does not fit its column (a narrow window, a long text), the text steps down in size, twice at most (v2.js) */
+.v2c-t1 .v2c-tx{padding:calc(var(--r) * 2) calc(var(--r) * 2.2) calc(var(--r) * 1.9)}
+.v2c-t1 .v2c-role{margin-top:calc(var(--r) * 1.6);font-size:calc(var(--r) * 5.6)}
+.v2c-t1 .v2c-nm{margin-top:calc(var(--r) * 1.2);font-size:calc(var(--r) * 1.625)}
+.v2c-t1 .v2c-bio{font-size:calc(var(--r) * .9375);line-height:1.7}
+.v2c-t2 .v2c-tx{padding:calc(var(--r) * 1.6) calc(var(--r) * 1.8) calc(var(--r) * 1.5)}
+.v2c-t2 .v2c-role{margin-top:calc(var(--r) * 1.4);font-size:calc(var(--r) * 4.4)}
+.v2c-t2 .v2c-nm{margin-top:calc(var(--r) * 1);font-size:calc(var(--r) * 1.4)}
+.v2c-t2 .v2c-bio{font-size:calc(var(--r) * .875);line-height:1.6}
+.v2c-en.v2c-t1 .v2c-bio{line-height:1.55}
+.v2c-en.v2c-t2 .v2c-bio{line-height:1.5}
+.v2c-ind,.v2c-mtx{display:none}
+
+/* -- 02 to 05: what a part is called on the left, what it holds on the right (4 / 8); the store managers run the full
+   width. A table has one hairline above each row and nothing closing it. -- */
+.v2c-prof .v2c-big,.v2c-side{grid-column:1/5}
+.v2c-prof .v2c-tblw{grid-column:5/13}
+.v2c-tbl{margin:0;padding:0}
+.v2c-tbl>div{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));column-gap:var(--gut);align-items:baseline;padding:calc(var(--r) * 1.3) 0 calc(var(--r) * 1.45);border-top:1px solid var(--line)}
+.v2c-tbl dt{grid-column:span 3;display:flex;align-items:baseline;flex-wrap:wrap;column-gap:.9em;margin:0;font:700 calc(var(--r) * 1)/1.5 "Zen Kaku Gothic New",sans-serif;letter-spacing:.06em;color:#000}
+.v2c-tbl dt i{font:400 calc(var(--r) * .8125)/1.5 Inter,sans-serif;font-style:normal;letter-spacing:0;color:var(--soft)}
+.v2c-en .v2c-tbl dt{font:600 calc(var(--r) * .9375)/1.5 Inter,sans-serif;letter-spacing:0}
+.v2c-pbr{display:none}
+.v2c-tbl dd{grid-column:span 5;margin:0;font:500 calc(var(--r) * 1.0625)/1.75 "Zen Kaku Gothic New",sans-serif;letter-spacing:.02em;color:var(--body);word-break:normal;overflow-wrap:anywhere}
+.v2c-en .v2c-tbl dd{font:400 calc(var(--r) * 1.0625)/1.6 Inter,sans-serif;letter-spacing:-.005em}
+.v2c-side{position:sticky;top:calc(var(--r) * 6.3);align-self:start}
+.v2c-side .v2c-leadp{max-width:21em;margin-top:calc(var(--r) * 1.6)}
+.v2c-en .v2c-leadp{font:400 calc(var(--r) * 1.0625)/1.6 Inter,sans-serif;letter-spacing:-.005em;word-break:normal}
+.v2c-div .v2c-pgrid{grid-column:5/13}
+/* the people: the site's own member cards (v2-co-grid and v2-person, above); here only how many stand in a row. The photo
+   comes up from its foot and the name follows, once. */
+.v2c .v2-co-grid{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--gut);row-gap:calc(var(--r) * 3.4)}
+.v2c .v2-co-grid.v2-co-stores{grid-template-columns:repeat(7,minmax(0,1fr));column-gap:14px;row-gap:calc(var(--r) * 2.6);margin:0 var(--pad)}
+.v2c .v2-person .team-image-wrapper{clip-path:inset(100% 0 0 0);transition:clip-path 1.15s var(--ease) calc(var(--d,0) * 1ms)}
+.v2c .v2-person .v2-nrow,.v2c .v2-person .team-title,.v2c .v2-person .team-role{opacity:0;transform:translateY(12px);transition:opacity .8s var(--ease) calc(var(--d,0) * 1ms + 260ms),transform 1s var(--ease) calc(var(--d,0) * 1ms + 260ms)}
+.v2c .v2-person .v2-nrow .team-title{opacity:1;transform:none;transition:none}
+.v2c .v2-person.v2c-in .team-image-wrapper{clip-path:inset(0 0 0 0)}
+.v2c .v2-person.v2c-in .v2-nrow,.v2c .v2-person.v2c-in .team-title,.v2c .v2-person.v2c-in .team-role{opacity:1;transform:none}
+.v2c .v2-person .team-role{color:var(--soft)}
+
+@media (prefers-reduced-motion:reduce){
+  .v2c-rv,.v2c .v2-person .v2-nrow,.v2c .v2-person .team-title,.v2c .v2-person .team-role{opacity:1;transform:none;transition:none}
+  .v2c .v2-person .team-image-wrapper,.v2c-col{clip-path:none;transition:none}
+  .v2c-role span{-webkit-text-stroke-color:rgb(0 0 0/.92);animation:none!important}
+}
+
+/* -- narrower windows and tablets: the same line-up with a slimmer portrait and slimmer slices; two people to a row -- */
+@media (min-width:768px) and (max-width:1199.98px){
+  .v2c-band{--phw:calc(var(--r) * 17)}
+}
+@media (min-width:768px) and (max-width:991.98px){
+  .v2c-band{--phw:calc(var(--r) * 14.5)}
+  .v2c-lb span{font-size:calc(var(--r) * 1.0625)}
+  .v2c .v2-co-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .v2c .v2-co-grid.v2-co-stores{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .v2c-tbl dt{grid-column:span 8}
+  .v2c-tbl dd{grid-column:span 8}
+}
+
+/* -- phones: one column, the same parts, more air between them. The executives stay a line-up (BJ 11 Dec chose A2 of
+   three): the row runs edge to edge and is wider than the screen; the chosen one takes two thirds of the screen, the
+   others stand at its sides wide enough to press; the row slides to whoever is chosen and the titles above say where
+   one is. What is said about them sits under the row, all five texts in one place so the part keeps one height. -- */
+@media (max-width:767px){
+  .v2c{--r:16px;--pad:15px}
+  .v2c-sec{padding-top:calc(var(--r) * 6.5)}
+  .v2c-sec.v2c-first{padding-top:calc(var(--r) * 3.5)}
+  .v2c-cap{height:calc(var(--r) * 3);margin-bottom:calc(var(--r) * 1.6);font-size:calc(var(--r) * .9375)}
+  .v2c-cap.v2c-stick{position:static}
+  .v2c-big{font-size:calc(var(--r) * 3)}
+  .v2c-g12{display:block}
+  .v2c-leadp{font-size:calc(var(--r) * .9375)}
+  .v2c-tbl>div{display:block;padding:calc(var(--r) * 1.05) 0 calc(var(--r) * 1.15)}
+  .v2c-tbl dt{margin-bottom:calc(var(--r) * .25);font-size:calc(var(--r) * .9375)}
+  .v2c-tbl dd{font-size:calc(var(--r) * 1)}
+  .v2c-pbr{display:inline}
+  .v2c-prof .v2c-tblw{margin-top:calc(var(--r) * 2.2)}
+  /* English captions on a phone: the number and the word; the line in front of them does not fit beside them */
+  .v2c-en .v2c-cap{grid-template-columns:auto minmax(0,1fr)}
+  .v2c-en .v2c-cap span:first-child{display:none}
+  .v2c-side{position:static}
+  .v2c .v2-co-grid{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:calc(var(--r) * .875);row-gap:calc(var(--r) * 2.2)}
+  .v2c-div .v2c-pgrid{margin-top:calc(var(--r) * 2.6)}
+  .v2c-div.v2c-div2 .v2c-pgrid{margin-top:0}
+  .v2c .v2-co-grid.v2-co-stores{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:10px;row-gap:calc(var(--r) * 2)}
+  .v2c-lead{overflow:hidden}
+  .v2c-ind{display:flex;gap:calc(var(--r) * 1.4);margin:calc(var(--r) * .1) var(--pad) calc(var(--r) * .9);font:800 calc(var(--r) * .8125)/1 Monasans,Arial,sans-serif;letter-spacing:.06em}
+  .v2c-ind button{all:unset;box-sizing:border-box;cursor:pointer;padding:calc(var(--r) * .5) 0 calc(var(--r) * .6);color:rgba(0,0,0,.42);border-bottom:2px solid transparent;transition:color .4s,border-color .4s;-webkit-tap-highlight-color:transparent}
+  .v2c-ind button.v2c-on{color:#000;border-color:#000}
+  .v2c-band{height:calc(var(--r) * 28);--phw:calc(var(--r) * 18.67);margin:0;width:max-content;will-change:transform;transition:transform 1s var(--ease)}
+  .v2c-col,.v2c-col.v2c-on{flex:none;width:calc(var(--r) * 3.75);transition:width 1s var(--ease),clip-path 1.15s var(--ease) calc(var(--k,0) * 70ms)}
+  .v2c-col.v2c-on{width:calc(var(--r) * 16.25)}
+  .v2c-lb{top:calc(100% - calc(var(--r) * 5.7));gap:calc(var(--r) * .55)}
+  .v2c-lb b{font-size:calc(var(--r) * .5625)}
+  .v2c-lb span{font-size:calc(var(--r) * .8125);letter-spacing:.1em}
+  .v2c-en .v2c-lb{top:calc(100% - calc(var(--r) * 9.2))}
+  .v2c-en .v2c-lb span{font-size:calc(var(--r) * .6875)}
+  .v2c-tx{display:none}
+  .v2c-mtx{display:grid;margin:0 var(--pad);padding-top:calc(var(--r) * 1.4)}
+  .v2c-mt{grid-area:1/1;display:flex;flex-direction:column;min-width:0;opacity:0;transform:translateY(10px);transition:opacity .2s,transform .2s;pointer-events:none}
+  .v2c-mt.v2c-on{opacity:1;transform:none;pointer-events:auto;transition:opacity .7s var(--ease) .2s,transform .9s var(--ease) .2s}
+  .v2c-mt.v2c-on .v2c-role span{animation:v2c-settle .6s linear both;animation-delay:calc(.3s + var(--k) * .06s)}
+  .v2c-role{margin-top:calc(var(--r) * 1.6);font-size:calc(var(--r) * 5)}
+  .v2c-bio{margin-top:calc(var(--r) * 1.9);padding-top:0;font-size:calc(var(--r) * .9375)}
+  .v2c-amb{background:radial-gradient(90vw 34vh at 88% 40%,rgba(0,0,0,.06),transparent 70%),radial-gradient(80vw 28vh at 6% 76%,rgba(0,0,0,.05),transparent 72%)}
+  .v2-k-company>.section-top.taimatsu-home{padding-top:calc(6.5rem - 32px)}
 }
