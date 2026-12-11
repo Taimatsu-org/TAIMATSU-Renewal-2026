@@ -1,4 +1,4 @@
-/* TAIMATSU corporate site: the About Us and Business sections and the Home page's brand cards. Built 2026-12-11 19:11
+/* TAIMATSU corporate site: the About Us and Business sections and the Home page's brand cards. Built 2026-12-11 20:46
    from the project's preview (worklog/corporate-site-briefing/mockups-v2, build-webflow.py); change it there and rebuild,
    not here. Each page has an empty slot in Webflow (<div data-v2-slot="about">, "business" or "home"); the section goes
    there. The old blocks it stands in for stay in Webflow: on About Us our script hides them, elsewhere they carry
@@ -1281,12 +1281,37 @@ function cardHoverVideos(root, off) {
     off.push(() => { w.removeEventListener('mouseover', over); w.removeEventListener('mouseout', out); });
   });
 }
+/* A card's words fit inside the card at every width, window height and language (BJ 11 Dec: on a narrow desktop window the
+   TAIMATSU STUDIO card's text ran out of its top; at tablet widths and in English several did). The text sits on the card's
+   foot and the card had a fixed height. Each row of cards now gets --v2-need: the height its longest text needs (the text
+   block, its distance from the foot, and a top margin as wide as the side one). v2.css makes that the cards' least height,
+   so a row only grows when it must, and the cards in it stay equal. */
+function cardTextFit(root, off) {
+  const rows = Array.from(root.querySelectorAll('.v2-cardwrap .hover-components'));
+  if (!rows.length) return;
+  const measure = () => rows.forEach(row => {
+    let need = 0;
+    row.querySelectorAll(':scope > .vertical-cards > .hover_video_wrapper > .hover_video-info').forEach(info => {
+      const cs = getComputedStyle(info);
+      need = Math.max(need, Math.ceil(info.offsetHeight + (parseFloat(cs.bottom) || 0) + Math.max(20, parseFloat(cs.left) || 0)));
+    });
+    if (need && Math.abs((parseFloat(row.style.getPropertyValue('--v2-need')) || 0) - need) > 1) row.style.setProperty('--v2-need', need + 'px');
+  });
+  let q = 0;
+  const later = () => { if (!q) q = requestAnimationFrame(() => { q = 0; measure(); }); };
+  measure();
+  window.addEventListener('resize', later);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(later);
+  const t = setTimeout(measure, 700);
+  off.push(() => { clearTimeout(t); if (q) cancelAnimationFrame(q); window.removeEventListener('resize', later); rows.forEach(r => r.style.removeProperty('--v2-need')); });
+}
 function setupBiz(root, off, reduce, page) {
   const { frame, when } = clock(off);
   rolls(root, when, reduce);
   /* The cards are the page's own: the site's script opens them on hover and starts their videos on the desktop. */
   cardVideos(page, off, reduce);
   cardHoverVideos(root, off);
+  cardTextFit(root, off);
   /* EXPERIENCE and GROUP on phones: their three cards go sideways (v2.css); a thin line under each row shows the part in view
      (BJ 11 Dec; sideways rows always carry an indicator). On a wider screen the row does not scroll and the line is hidden. */
   root.querySelectorAll('section.v2-sec ~ section.v2-sec .hover-components').forEach(row => {

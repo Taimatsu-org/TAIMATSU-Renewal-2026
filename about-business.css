@@ -1,4 +1,4 @@
-/* TAIMATSU corporate site: styles of the About Us and Business sections. Built 2026-12-11 19:11 (build-webflow.py). */
+/* TAIMATSU corporate site: styles of the About Us and Business sections. Built 2026-12-11 20:46 (build-webflow.py). */
 @import url("https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@900&display=swap");
 
 /* ---- v2.css ---- */
@@ -468,6 +468,8 @@
 .v2-cardwrap .brand--logo-thumbnail[data-tmb-logo="st"]{width:44%}
 /* desktop: with the label row at the top of the window, the three cards fit the window under it */
 @media (min-width:992px){.v2-cardwrap .hover_video_wrapper{height:max(30rem,min(90vh,calc(100vh - 3.875rem - 3rem)))}}
+/* the card is never shorter than its words need (--v2-need, set per row by v2.js cardTextFit; BJ 11 Dec) */
+.v2-cardwrap .hover-components .hover_video_wrapper{min-height:var(--v2-need,0px)}
 @media (max-width:767px){
 .v2-cardwrap .brand--logo-thumbnail-mob.blend-normal{filter:brightness(0) invert(1)}
 .v2-bl{color:#fff}
