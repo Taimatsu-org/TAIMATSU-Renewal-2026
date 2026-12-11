@@ -1,4 +1,4 @@
-/* TAIMATSU corporate site: styles of the About Us and Business sections. Built 2026-12-11 22:57 (build-webflow.py). */
+/* TAIMATSU corporate site: styles of the About Us and Business sections. Built 2026-12-11 23:30 (build-webflow.py). */
 @import url("https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@900&display=swap");
 
 /* ---- v2.css ---- */
@@ -643,7 +643,7 @@
   .v2-biz>section.v2-sec~section.v2-sec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);column-gap:2rem;align-items:start;padding:0 var(--pad) 3.5rem}
   .v2-biz>section.v2-sec~section.v2-sec>.v2-bizhead{grid-column:1/-1;margin:0}
   .v2-biz>section.v2-sec~section.v2-sec .v2-sechead{display:block;margin:0;padding:1.75rem 0 0}
-  .v2-biz>section.v2-sec~section.v2-sec .v2-sechead .heading-small{font-size:44px;line-height:1;margin-bottom:1rem}
+  .v2-biz>section.v2-sec~section.v2-sec .v2-sechead .heading-small{font-size:45px;line-height:1;margin-bottom:1rem}      /* 45: the site's HISTORY OF size (type consolidation, 12 Dec) */
   .v2-biz>section.v2-sec~section.v2-sec .v2-secline{max-width:20rem}
   /* min-width 0: the wrapper also carries Webflow's container-fluid (min-width:100%), which Safari measures against the whole
      section, not the card column, so the column grew to full width and the third card ran off the page (11 Dec) */

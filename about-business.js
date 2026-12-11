@@ -1,4 +1,4 @@
-/* TAIMATSU corporate site: the About Us and Business sections and the Home page's brand cards. Built 2026-12-11 22:57
+/* TAIMATSU corporate site: the About Us and Business sections and the Home page's brand cards. Built 2026-12-11 23:30
    from the project's preview (worklog/corporate-site-briefing/mockups-v2, build-webflow.py); change it there and rebuild,
    not here. Each page has an empty slot in Webflow (<div data-v2-slot="about">, "business" or "home"); the section goes
    there. The old blocks it stands in for stay in Webflow: on About Us our script hides them, elsewhere they carry
@@ -1771,9 +1771,12 @@ const REC_CSS = `/* ---- Recruitment and credentials, Home and Recruit (BJ 12 De
 .v2-rec-ph img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;transition:transform 1.4s cubic-bezier(.16,1,.3,1)}
 .v2-rec-door:hover .v2-rec-ph img{transform:scale(1.03)}
 .v2-rec-cap{display:grid;grid-template-columns:minmax(0,1fr) 1rem;column-gap:1rem;padding-top:1.3rem}
-.v2-rec-nm{grid-column:1;font:700 24px/1.2 var(--jp);letter-spacing:.03em}
-.v2-rec-sub{grid-column:1;margin-top:.45rem;font:700 13px/1.2 Inter,sans-serif;letter-spacing:-.2px;color:#767676}
-.v2-rec-ln{grid-column:1;margin-top:.75rem;font:400 14px/1.8 var(--jp);letter-spacing:.04em}
+/* type: the site's own styles (BJ 12 Dec consolidation): names as the news card titles (blog-item-title), the English under a
+   Japanese name as the card label (project--initiative-subtitle), lines and credentials as the card texts
+   (project--initiative-texts) */
+.v2-rec-nm{grid-column:1;font:500 26px/36px Inter,sans-serif;letter-spacing:-1.09px}
+.v2-rec-sub{grid-column:1;margin-top:.45rem;font:700 14px/14px Inter,sans-serif;letter-spacing:-.63px;color:#767676}
+.v2-rec-ln{grid-column:1;margin-top:.75rem;font:300 14px/30.8px Inter,sans-serif;letter-spacing:-.63px}
 .v2-rec-ar{grid-column:2;grid-row:1;align-self:center;position:relative;display:block;width:1rem;height:1rem;overflow:hidden;transform:rotate(-45deg)}
 .v2-rec-ar i{position:absolute;inset:0;display:flex;align-items:center;will-change:transform;backface-visibility:hidden}
 .v2-rec-ar svg{display:block;width:1rem;height:1rem}
@@ -1785,10 +1788,7 @@ const REC_CSS = `/* ---- Recruitment and credentials, Home and Recruit (BJ 12 De
 .v2-rec-cr{display:grid;grid-template-columns:5.5rem minmax(0,1fr);column-gap:1.75rem;align-items:start;align-content:start}
 .v2-rec-lg{display:flex;align-items:flex-start;height:5.5rem}
 .v2-rec-lg img{display:block;width:auto;height:auto;max-width:5.5rem;max-height:100%;object-fit:contain}
-.v2-rec-ct{margin:0;max-width:32em;font:400 13px/1.9 var(--jp);letter-spacing:.03em;color:#1c1c1c;line-break:strict;word-break:auto-phrase;text-wrap:pretty}
-.v2-rec-en .v2-rec-nm{font-family:Inter,sans-serif;letter-spacing:-.02em}
-.v2-rec-en .v2-rec-ln,.v2-rec-en .v2-rec-ct{font-family:Inter,sans-serif;letter-spacing:0}
-.v2-rec-en .v2-rec-ct{font-size:14px;line-height:1.7}
+.v2-rec-ct{margin:0;max-width:32em;font:300 14px/30.8px Inter,sans-serif;letter-spacing:-.63px;color:#1c1c1c;line-break:strict;word-break:auto-phrase;text-wrap:pretty}
 @media (max-width:991px){
   .v2-rec-hc{grid-column:1/13}
   .v2-rec-band{grid-template-columns:minmax(0,1fr);row-gap:2.25rem}
@@ -1797,14 +1797,13 @@ const REC_CSS = `/* ---- Recruitment and credentials, Home and Recruit (BJ 12 De
   .v2-rec{--pad:1.25rem}
   .v2-rec-doors{grid-template-columns:minmax(0,1fr);row-gap:2.75rem}
   .v2-rec-ph{aspect-ratio:4/3}
-  .v2-rec-nm{font-size:22px}
   .v2-rec-band{margin-top:3.5rem}
   /* the logo above its words, which get the full width */
   .v2-rec-cr{grid-template-columns:minmax(0,1fr)}
   .v2-rec-lg{height:4rem;margin-bottom:1rem}
   .v2-rec-lg img{max-width:4.5rem}
 }
-@media (max-width:479px){.v2-rec{--pad:.9375rem}}`;
+@media (max-width:479px){.v2-rec{--pad:.9375rem}.v2-rec-nm{font-size:21.6px;line-height:29.9px;letter-spacing:-.91px}}`;
 function recruitBlock() {
   const pages = document.querySelectorAll('[data-barba="container"]');
   const page = pages.length ? pages[pages.length - 1] : document.body;
