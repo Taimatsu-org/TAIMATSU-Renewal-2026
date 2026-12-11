@@ -1,4 +1,4 @@
-/* TAIMATSU corporate site: the About Us and Business sections and the Home page's brand cards. Built 2026-12-11 17:30
+/* TAIMATSU corporate site: the About Us and Business sections and the Home page's brand cards. Built 2026-12-11 17:32
    from the project's preview (worklog/corporate-site-briefing/mockups-v2, build-webflow.py); change it there and rebuild,
    not here. Each page has an empty slot in Webflow (<div data-v2-slot="about">, "business" or "home"); the section goes
    there. The old blocks it stands in for stay in Webflow: on About Us our script hides them, elsewhere they carry
@@ -1698,6 +1698,7 @@ function skinFor(kind) { const q = /[?&]skin=(white|dark)/.exec(window.location.
 
 function start() {
   const root = document.querySelector('[data-v2]');
+  heroSizes();
   if (!root) { videosOnly(); return; }
   if (root._v2 || !window.gsap) return;
   root._v2 = true;
@@ -1727,6 +1728,25 @@ function start() {
 }
 /* A page without the new sections (the English pages, until their text is written) can still hold the site's own card
    videos with the lighter tags set in Webflow (nothing fetched at first, no autoplay): they load and play the same way. */
+/* Article pages (blog-cms): the hero photo stands in a tall frame (1452 x 1170 on a laptop, 360 x 1097 on a phone) but
+   Webflow tells the browser it is at most 939 px wide, so a 939 px copy (390 px on phones) was stretched over the frame and
+   looked soft (BJ 11 Dec, the Forbes article). The browser is told the width the photo really covers, so it takes a copy big
+   enough. */
+function heroSizes() {
+  const page = document.querySelector('[data-barba-namespace="blog-cms"]');
+  if (!page) return;
+  page.querySelectorAll('img.image-parallax[srcset]').forEach(img => {
+    const fit = () => {
+      const r = img.getBoundingClientRect(); if (!r.width || !r.height) return;
+      const ar = img.naturalWidth && img.naturalHeight ? img.naturalWidth / img.naturalHeight : 1.5;
+      const need = Math.ceil(Math.max(r.width, r.height * ar));
+      if (img._v2need !== need) { img._v2need = need; img.sizes = need + 'px'; }
+    };
+    fit();
+    if (!(img.complete && img.naturalWidth)) img.addEventListener('load', fit, { once: true });
+    if (!img._v2rs) { img._v2rs = true; window.addEventListener('resize', fit); }
+  });
+}
 function videosOnly() {
   const page = document.querySelector('[data-barba="container"]') || document.body;
   if (live || page._v2v || !page.querySelector('video[data-v2-play]')) return;
