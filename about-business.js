@@ -1,4 +1,4 @@
-/* TAIMATSU corporate site: the About Us and Business sections and the Home page's brand cards. Built 2026-12-11 20:46
+/* TAIMATSU corporate site: the About Us and Business sections and the Home page's brand cards. Built 2026-12-11 20:54
    from the project's preview (worklog/corporate-site-briefing/mockups-v2, build-webflow.py); change it there and rebuild,
    not here. Each page has an empty slot in Webflow (<div data-v2-slot="about">, "business" or "home"); the section goes
    there. The old blocks it stands in for stay in Webflow: on About Us our script hides them, elsewhere they carry
@@ -1289,21 +1289,29 @@ function cardHoverVideos(root, off) {
 function cardTextFit(root, off) {
   const rows = Array.from(root.querySelectorAll('.v2-cardwrap .hover-components'));
   if (!rows.length) return;
-  const measure = () => rows.forEach(row => {
-    let need = 0;
-    row.querySelectorAll(':scope > .vertical-cards > .hover_video_wrapper > .hover_video-info').forEach(info => {
-      const cs = getComputedStyle(info);
-      need = Math.max(need, Math.ceil(info.offsetHeight + (parseFloat(cs.bottom) || 0) + Math.max(20, parseFloat(cs.left) || 0)));
+  /* A row that grows after the page has set up (the fonts arrive late) moves everything below it, so the scroll-timed
+     parts further down (the Projects titles, the Home store map) are measured again; on a resize the site does that itself. */
+  let rt = 0, dead = false;
+  const measure = refresh => {
+    if (dead) return;
+    let moved = false;
+    rows.forEach(row => {
+      let need = 0;
+      row.querySelectorAll(':scope > .vertical-cards > .hover_video_wrapper > .hover_video-info').forEach(info => {
+        const cs = getComputedStyle(info);
+        need = Math.max(need, Math.ceil(info.offsetHeight + (parseFloat(cs.bottom) || 0) + Math.max(20, parseFloat(cs.left) || 0)));
+      });
+      if (need && Math.abs((parseFloat(row.style.getPropertyValue('--v2-need')) || 0) - need) > 1) { row.style.setProperty('--v2-need', need + 'px'); moved = true; }
     });
-    if (need && Math.abs((parseFloat(row.style.getPropertyValue('--v2-need')) || 0) - need) > 1) row.style.setProperty('--v2-need', need + 'px');
-  });
+    if (moved && refresh && !rt) rt = setTimeout(() => { rt = 0; if (window.ScrollTrigger) window.ScrollTrigger.refresh(); if (window.lenis && window.lenis.resize) window.lenis.resize(); }, 150);
+  };
   let q = 0;
-  const later = () => { if (!q) q = requestAnimationFrame(() => { q = 0; measure(); }); };
-  measure();
-  window.addEventListener('resize', later);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(later);
-  const t = setTimeout(measure, 700);
-  off.push(() => { clearTimeout(t); if (q) cancelAnimationFrame(q); window.removeEventListener('resize', later); rows.forEach(r => r.style.removeProperty('--v2-need')); });
+  const onResize = () => { if (!q) q = requestAnimationFrame(() => { q = 0; measure(false); }); };
+  measure(false);
+  window.addEventListener('resize', onResize);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => measure(true));
+  const t = setTimeout(() => measure(true), 700);
+  off.push(() => { dead = true; clearTimeout(t); clearTimeout(rt); if (q) cancelAnimationFrame(q); window.removeEventListener('resize', onResize); rows.forEach(r => r.style.removeProperty('--v2-need')); });
 }
 function setupBiz(root, off, reduce, page) {
   const { frame, when } = clock(off);
