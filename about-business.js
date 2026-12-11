@@ -1,4 +1,4 @@
-/* TAIMATSU corporate site: the About Us and Business sections and the Home page's brand cards. Built 2026-12-11 12:16
+/* TAIMATSU corporate site: the About Us and Business sections and the Home page's brand cards. Built 2026-12-11 12:46
    from the project's preview (worklog/corporate-site-briefing/mockups-v2, build-webflow.py); change it there and rebuild,
    not here. Each page has an empty slot in Webflow (<div data-v2-slot="about">, "business" or "home"); the section goes
    there. The old blocks it stands in for stay in Webflow: on About Us our script hides them, elsewhere they carry
@@ -1570,10 +1570,14 @@ function setupCompany(root, off, reduce, page) {
     off.push(() => { [amb, grain].forEach(e => { if (e.parentNode) e.parentNode.removeChild(e); }); });
     if (!reduce) draw = companyBlur(amb, () => !phone.matches && layer.style.display !== 'none' && layer.style.opacity !== '0' && !!layer.style.display);
   }
-  /* the caption row that stays at the top paints its ground only while it is there */
+  /* the caption row that stays at the top paints its ground only while it is there; and the page is marked while it is
+     orange (v2-k-orange), for the things outside the block that were made for a white page (the hero's slider buttons) */
   const sticky = Array.from(box.querySelectorAll('.v2c-cap.v2c-stick'));
-  let raf = 0, last = performance.now();
+  let raf = 0, last = performance.now(), orange = null;
+  off.push(() => page.classList.remove('v2-k-orange'));
   const tick = t => { const dt = Math.min(.1, (t - last) / 1000); last = t;
+    const o = !!layer && layer.style.display !== 'none' && parseFloat(layer.style.opacity || '0') > .5;
+    if (o !== orange) { orange = o; page.classList.toggle('v2-k-orange', o); }
     sticky.forEach(c => { const r = c.getBoundingClientRect(), s = c.parentNode.getBoundingClientRect(); c.classList.toggle('v2c-stuck', r.top <= .5 && s.top < -1); });
     if (draw) draw(dt);
     raf = requestAnimationFrame(tick); };
