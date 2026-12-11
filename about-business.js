@@ -1,4 +1,4 @@
-/* TAIMATSU corporate site: the About Us and Business sections and the Home page's brand cards. Built 2026-12-11 13:02
+/* TAIMATSU corporate site: the About Us and Business sections and the Home page's brand cards. Built 2026-12-11 13:19
    from the project's preview (worklog/corporate-site-briefing/mockups-v2, build-webflow.py); change it there and rebuild,
    not here. Each page has an empty slot in Webflow (<div data-v2-slot="about">, "business" or "home"); the section goes
    there. The old blocks it stands in for stay in Webflow: on About Us our script hides them, elsewhere they carry
@@ -1590,10 +1590,14 @@ function setupCompany(root, off, reduce, page) {
      orange (v2-k-orange), for the things outside the block that were made for a white page (the hero's slider buttons) */
   const sticky = Array.from(box.querySelectorAll('.v2c-cap.v2c-stick'));
   let raf = 0, last = performance.now(), orange = null;
-  off.push(() => page.classList.remove('v2-k-orange'));
+  /* the root is marked too: on an iPhone the page runs on under Safari's status bar and bottom toolbar, where the page's
+     fixed orange layer does not reach, so those strips stayed white while the page was orange (BJ's iPhone, 11 Dec) */
+  const rootEl = document.documentElement;
+  rootEl.classList.add('v2-k-co');
+  off.push(() => { page.classList.remove('v2-k-orange'); rootEl.classList.remove('v2-k-orange', 'v2-k-co'); });
   const tick = t => { const dt = Math.min(.1, (t - last) / 1000); last = t;
     const o = !!layer && layer.style.display !== 'none' && parseFloat(layer.style.opacity || '0') > .5;
-    if (o !== orange) { orange = o; page.classList.toggle('v2-k-orange', o); }
+    if (o !== orange) { orange = o; page.classList.toggle('v2-k-orange', o); rootEl.classList.toggle('v2-k-orange', o); }
     sticky.forEach(c => { const r = c.getBoundingClientRect(), s = c.parentNode.getBoundingClientRect(); c.classList.toggle('v2c-stuck', r.top <= .5 && s.top < -1); });
     if (draw) draw(dt);
     raf = requestAnimationFrame(tick); };

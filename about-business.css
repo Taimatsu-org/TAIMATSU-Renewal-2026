@@ -1,4 +1,4 @@
-/* TAIMATSU corporate site: styles of the About Us and Business sections. Built 2026-12-11 13:02 (build-webflow.py). */
+/* TAIMATSU corporate site: styles of the About Us and Business sections. Built 2026-12-11 13:19 (build-webflow.py). */
 @import url("https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@900&display=swap");
 
 /* ---- v2.css ---- */
@@ -759,6 +759,10 @@
    pass"). On this page the ground shows through them, white while the page is white and orange with the orange, and
    their arrow turns black while the page is orange (v2.js sets v2-k-orange with the page's orange layer). */
 .v2-k-company .swiper-button-prev,.v2-k-company .swiper-button-next{background-color:transparent}
+/* the page's own ground follows the orange, for the strips under the iPhone's status bar and toolbar that the orange layer
+   does not cover (seen on BJ's iPhone, 11 Dec; the live page has the same white strips) */
+html.v2-k-orange,html.v2-k-orange body{background-color:#e8741f}
+html.v2-k-co body{transition:background-color .6s cubic-bezier(.215,.61,.355,1)}      /* only on the Company page */
 .v2-k-company .swiper-button-prev img,.v2-k-company .swiper-button-next img{transition:filter .6s cubic-bezier(.215,.61,.355,1)}
 .v2-k-company.v2-k-orange .swiper-button-prev img,.v2-k-company.v2-k-orange .swiper-button-next img{filter:brightness(0)}
 /* a barely visible dark blur that moves slowly, and a fine grain only in its two soft areas (BJ 11 Dec: "lighten it
