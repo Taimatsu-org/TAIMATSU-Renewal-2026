@@ -1,4 +1,4 @@
-/* TAIMATSU corporate site: styles of the About Us and Business sections. Built 2026-12-12 18:15 (build-webflow.py). */
+/* TAIMATSU corporate site: styles of the About Us and Business sections. Built 2026-12-12 18:33 (build-webflow.py). */
 @import url("https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@900&display=swap");
 
 /* ---- v2.css ---- */
@@ -680,6 +680,11 @@
 .v2-about .v2-rowhead .hero-caption,.v2-b .v2-btop .hero-caption{font:500 15px/1.25 "Zen Kaku Gothic New",sans-serif!important;letter-spacing:.08em!important;text-transform:uppercase}
 .v2-about .v2-rl b.hero-caption,.v2-b .v2-btop .v2-bno b.hero-caption,html[lang^="en"] .v2-about .v2-rowhead .hero-caption,html[lang^="en"] .v2-b .v2-btop .hero-caption{font:400 15px/1.25 Inter,sans-serif!important;letter-spacing:0!important}
 .v2-btop{grid-template-columns:minmax(0,1fr) auto!important;padding-top:20px;border-top:1px solid rgba(255,255,255,.2)}
+/* About Us: the hero's caption row (Mission and Vision, (©2026), Scroll Down) turns white with the page as it goes dark, so it
+   never sits black on black while still on screen (it did on live; seen 12 Dec during the lines and corners work) */
+.v2-live .hero-caption-grid{color:rgb(calc(255 * var(--v2-night,0)),calc(255 * var(--v2-night,0)),calc(255 * var(--v2-night,0)))}
+.v2-live .hero-caption-grid .hero-caption{color:inherit}
+.v2-live .hero-caption-grid img{filter:invert(var(--v2-night,0))}
 
 /* ---- hist.css ---- */
 /* The History section inside the About Us block (6 Dec 2026). Preview only.
@@ -1036,3 +1041,4 @@ html.v2-k-co body{transition:background-color .6s cubic-bezier(.215,.61,.355,1)}
 .v2c-en .v2c-cap{font:400 15px/1.25 Inter,sans-serif!important;letter-spacing:0!important}
 .v2c-en .v2c-cap>:first-child{position:static!important;width:auto!important;height:auto!important;overflow:visible!important;clip:auto!important;clip-path:none!important;white-space:normal!important}
 .v2c-tbl>div{border-top-color:rgba(0,0,0,.14)!important}
+.v2c-cap h2{text-transform:uppercase!important}      /* English labels in capitals like every site label row */
