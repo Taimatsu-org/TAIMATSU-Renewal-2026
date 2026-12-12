@@ -148,21 +148,56 @@ function initSplitLines() {
   };
   window.addEventListener("resize", splitLinesResizeHandler);
 }
-// Scroll top
+// Scroll buttons (BJ 12 Dec 2026: the footer's up arrow and Scroll Down were janky on phones). One glide for the up arrow,
+// Scroll Down and every in-page link, with the site's own curve (the one the wheel uses: fast start, long soft landing).
+// Desktop: through Lenis, so the wheel and the glide never fight. Touch screens: a light glide of the window itself, with
+// no lock (the old one held the page for 2.5 s and fought any touch). A long trip starts close to its end, so the page
+// never races through every section on the way (each one fires its animations, which is what made phones stutter).
+// A touch, the wheel or a key stops it.
+const scrollEase = (t) => (t === 1 ? 1 : 1 - Math.pow(2, -10 * t));
+let glideRaf = 0;
+const stopGlide = () => {
+  if (glideRaf) cancelAnimationFrame(glideRaf);
+  glideRaf = 0;
+};
+["touchstart", "wheel", "keydown"].forEach((ev) => window.addEventListener(ev, stopGlide, { passive: true }));
+function glideTo(y) {
+  const max = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+  y = Math.max(0, Math.min(max, Math.round(y)));
+  const touch = window.matchMedia("(hover: none), (pointer: coarse)").matches;
+  if (window.lenis && !touch) {
+    const dist = Math.abs(y - window.scrollY);
+    window.lenis.scrollTo(y, { duration: Math.min(2, 0.9 + dist / 6000), easing: scrollEase, force: true });
+    return;
+  }
+  stopGlide();
+  let from = window.scrollY;
+  const reach = 2.5 * window.innerHeight;
+  if (Math.abs(y - from) > reach) {
+    from = y + Math.sign(from - y) * reach;
+    window.scrollTo(0, from);
+  }
+  const dist = y - from;
+  if (Math.abs(dist) < 2) return;
+  const t0 = performance.now();
+  const dur = 900;
+  const step = (now) => {
+    const k = Math.min(1, (now - t0) / dur);
+    window.scrollTo(0, from + dist * scrollEase(k));
+    glideRaf = k < 1 ? requestAnimationFrame(step) : 0;
+  };
+  glideRaf = requestAnimationFrame(step);
+}
+let scrollTopBound = false;
 function initScrollTop() {
-  const btn = document.querySelector(".scroll-top");
-  if (btn)
-    btn.onclick = () => {
-      if (window.lenis) {
-        window.lenis.scrollTo(0, { duration: 2.5, lock: true });
-      } else {
-        gsap.to(window, {
-          scrollTo: { y: 0, autoKill: false },
-          duration: 2.5,
-          ease: "quart.inOut",
-        });
-      }
-    };
+  if (scrollTopBound) return;
+  scrollTopBound = true;
+  document.addEventListener("click", (e) => {
+    const btn = e.target.closest && e.target.closest(".scroll-top");
+    if (!btn) return;
+    e.preventDefault();
+    glideTo(0);
+  });
 }
 // URL cleanup
 let urlCleanupInitialized = false;
@@ -179,13 +214,7 @@ function initWebflowURLCleanup() {
         if (target) {
           e.preventDefault();
           e.stopPropagation();
-          if (window.lenis) window.lenis.scrollTo(target);
-          else
-            gsap.to(window, {
-              scrollTo: { y: target, autoKill: true },
-              duration: 1,
-              ease: "power2.inOut",
-            });
+          glideTo(target.getBoundingClientRect().top + window.scrollY);
           setTimeout(() => {
             if (window.location.hash)
               history.replaceState(null, null, window.location.pathname);
