@@ -1,4 +1,4 @@
-/* TAIMATSU corporate site: the About Us and Business sections and the Home page's brand cards. Built 2026-12-12 02:31
+/* TAIMATSU corporate site: the About Us and Business sections and the Home page's brand cards. Built 2026-12-12 18:15
    from the project's preview (worklog/corporate-site-briefing/mockups-v2, build-webflow.py); change it there and rebuild,
    not here. Each page has an empty slot in Webflow (<div data-v2-slot="about">, "business" or "home"); the section goes
    there. The old blocks it stands in for stay in Webflow: on About Us our script hides them, elsewhere they carry
@@ -1790,7 +1790,7 @@ const REC_CSS = `/* ---- Recruitment and credentials, Home and Recruit (BJ 12 De
 .v2-rec-door:hover .v2-rec-ar i:first-child{transform:translateX(100%);transition:transform 1s cubic-bezier(.645,.045,.355,1)}
 .v2-rec-door:hover .v2-rec-ar i+i{transform:translateX(0);transition:transform 1s cubic-bezier(.645,.045,.355,1)}
 .v2-rec-door:focus-visible{outline:2px solid #e8741f;outline-offset:4px}
-.v2-rec-band{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:2rem;margin:4.5rem var(--pad) 0;padding-top:2.25rem;border-top:1px solid #d9d9d9}
+.v2-rec-band{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:2rem;margin:4.5rem var(--pad) 0;padding-top:2.25rem;border-top:1px solid rgba(0,0,0,.14)}
 .v2-rec-cr{display:grid;grid-template-columns:5.5rem minmax(0,1fr);column-gap:1.75rem;align-items:start;align-content:start}
 .v2-rec-lg{display:flex;align-items:flex-start;height:5.5rem}
 .v2-rec-lg img{display:block;width:auto;height:auto;max-width:5.5rem;max-height:100%;object-fit:contain}
@@ -1895,8 +1895,22 @@ function formIntroBreak() {
   }
 }
 
+/* Recruit form: its lone number becomes a full label row like every other section (BJ 12 Dec 2026, lines and corners):
+   the site's own section-title classes, label お問い合わせ / Contact on the left, the number on the right, the line on top. */
+function formLabelRow() {
+  var nums = document.querySelectorAll('.margin-bottom-small > .section-title-number:only-child');
+  for (var i = 0; i < nums.length; i++) {
+    var row = nums[i].parentElement;
+    if (!row.closest('section') || !row.closest('section').querySelector('.heading-medium')) continue;
+    var en = /^\/en(\/|$)/.test(location.pathname), h = document.createElement('h2');
+    h.className = 'section-title-text' + (en ? '' : ' japanese'); h.textContent = en ? 'Contact' : 'お問い合わせ';
+    row.classList.add('section-title'); row.insertBefore(h, nums[i]);
+  }
+}
+
 function start() {
   try { recruitBlock(); } catch (e) { if (window.console) console.error('v2: recruitment block', e); }
+  try { formLabelRow(); } catch (e) { if (window.console) console.error('v2: form label row', e); }
   try { formIntroBreak(); } catch (e) { if (window.console) console.error('v2: form intro', e); }
   const root = document.querySelector('[data-v2]');
   newsDates(); watchNews();

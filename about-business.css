@@ -1,13 +1,13 @@
-/* TAIMATSU corporate site: styles of the About Us and Business sections. Built 2026-12-12 02:31 (build-webflow.py). */
+/* TAIMATSU corporate site: styles of the About Us and Business sections. Built 2026-12-12 18:15 (build-webflow.py). */
 @import url("https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@900&display=swap");
 
 /* ---- v2.css ---- */
 /* v2 mockups, 2 and 3 Dec 2026. About Us: Mission to Policy as a page with a dot panel beside it, the eight Values. Business: three numbered sections. Two looks: data-skin="dark" for About Us (BJ chose it on 2 Dec)
    and data-skin="white", the site's own colours, for Business. Numbered labels and thin lines are the structure of both pages. */
 /* oranges around the brand orange (BJ 4 Dec: "more gradienty with different tones of orange"): deep, brand, light */
-.v2{--o-deep:#b5390e;--o:#e8741f;--o-light:#ffb45e;--pad:1.875rem;--gap:1.25rem;--bg:#fff;--ink:#000;--soft:#767676;--body:#1c1c1c;--line:#d9d9d9;--card:#f4f4f4;--panel:#fff;--pline:#d4d4d4;--col:rgba(0,0,0,.04);
+.v2{--o-deep:#b5390e;--o:#e8741f;--o-light:#ffb45e;--pad:1.875rem;--gap:1.25rem;--bg:#fff;--ink:#000;--soft:#767676;--body:#1c1c1c;--line:rgba(0,0,0,.14);--card:#f4f4f4;--panel:#fff;--pline:rgba(0,0,0,.14);--col:transparent;
   position:relative;background:var(--bg);color:var(--ink);font-family:Inter,sans-serif;font-size:1rem;line-height:1.5;letter-spacing:0;text-align:left;-webkit-font-smoothing:antialiased;overflow-anchor:none}
-.v2[data-skin=dark]{--dim:rgba(255,255,255,.2);--bg:#0b0b0c;--ink:#fff;--soft:rgba(255,255,255,.58);--body:rgba(255,255,255,.84);--line:rgba(255,255,255,.2);--card:#1d1d20;--panel:#000;--pline:rgba(255,255,255,.3);--col:rgba(255,255,255,.055)}
+.v2[data-skin=dark]{--dim:rgba(255,255,255,.2);--bg:#0b0b0c;--ink:#fff;--soft:rgba(255,255,255,.58);--body:rgba(255,255,255,.84);--line:rgba(255,255,255,.2);--card:#1d1d20;--panel:#000;--pline:rgba(255,255,255,.3);--col:transparent}
 .v2,.v2 :where(*){box-sizing:border-box}
 /* the page's own cards inside the block keep the site's styles: the resets below leave them alone */
 .v2 :where(h2,h3,p,ol,li,section,header,article,a):where(:not(.v2-cardwrap *,.v2-co *,.heading-small,.section-title-text,.paragraph,.paragraph-large,.service-title,.hero-caption,.rich-text-blog)){margin:0;padding:0;font:inherit;letter-spacing:inherit;color:inherit;text-transform:none;list-style:none;text-decoration:none}
@@ -346,7 +346,7 @@
                    (how far its number is filled).
    The versions he passed on are in archive/values-options-2026-12-03 and archive/values-options-2026-12-04. */
 /* --num: the height of a card's number in this state */
-.v2-values{--bg:var(--v2-bgv,#0b0b0c);--ink:#fff;--soft:rgba(255,255,255,.58);--body:rgba(255,255,255,.82);--line:rgba(255,255,255,.22);--num:min(7.2vw,13vh);background:var(--bg);color:#fff}
+.v2-values{--bg:var(--v2-bgv,#0b0b0c);--ink:#fff;--soft:rgba(255,255,255,.58);--body:rgba(255,255,255,.82);--line:rgba(255,255,255,.2);--num:min(7.2vw,13vh);background:var(--bg);color:#fff}
 /* a card's number: a hollow white outline, no fill and no glow (BJ chose it on 6 Dec from three styles not in orange; the
    others are in archive/number-options-2026-12-06). BRAND VALUES stays orange. */
 /* The Values' numbers: words, ONE to EIGHT, hollow, in the site's Latin display face (BJ, 6 Dec: not the caption rows' 01, 02,
@@ -669,6 +669,17 @@
   .v2-ind{display:block;position:relative;height:2px;margin:14px var(--pad) 0;background:#e2e2e2;overflow:hidden}
   .v2-ind>i{position:absolute;left:0;top:0;bottom:0;background:#111;will-change:transform}
 }
+/* ---- Lines and label rows (BJ 12 Dec 2026, from the lines and corners board): on About Us the section rows and the
+   statement card's top row take the site's label row: a line on top, the label on the left, the number on the right, no
+   English twin and no brackets; the card keeps its arrows. Lines: 1 px, soft inside sections (--line), white 20% on dark. */
+.v2-about .v2-rowhead,.v2-b .v2-st .v2-rowhead{grid-template-columns:minmax(0,1fr) auto!important;align-items:center!important;align-content:center!important;height:auto!important;min-height:0!important;padding:20px 0!important;border-top:1px solid var(--line)!important;border-bottom:0!important}
+.v2-about .v2-re,.v2-btop .v2-ben{display:none!important}
+.v2-about .v2-rl .v2-jp{grid-column:1!important;grid-row:1!important}
+.v2-about .v2-rl b{grid-column:2!important;grid-row:1!important;justify-self:end!important}
+.v2-about .v2-rl b::before,.v2-about .v2-rl b::after,.v2-btop .v2-bno b::before,.v2-btop .v2-bno b::after{content:none!important}
+.v2-about .v2-rowhead .hero-caption,.v2-b .v2-btop .hero-caption{font:500 15px/1.25 "Zen Kaku Gothic New",sans-serif!important;letter-spacing:.08em!important;text-transform:uppercase}
+.v2-about .v2-rl b.hero-caption,.v2-b .v2-btop .v2-bno b.hero-caption,html[lang^="en"] .v2-about .v2-rowhead .hero-caption,html[lang^="en"] .v2-b .v2-btop .hero-caption{font:400 15px/1.25 Inter,sans-serif!important;letter-spacing:0!important}
+.v2-btop{grid-template-columns:minmax(0,1fr) auto!important;padding-top:20px;border-top:1px solid rgba(255,255,255,.2)}
 
 /* ---- hist.css ---- */
 /* The History section inside the About Us block (6 Dec 2026). Preview only.
@@ -1013,3 +1024,15 @@ html.v2-k-co body{transition:background-color .6s cubic-bezier(.215,.61,.355,1)}
   .v2c-amb{background:radial-gradient(90vw 34vh at 88% 40%,rgba(0,0,0,.06),transparent 70%),radial-gradient(80vw 28vh at 6% 76%,rgba(0,0,0,.05),transparent 72%)}
   .v2-k-company>.section-top.taimatsu-home{padding-top:104px}
 }
+/* ---- Caption rows as the site's label rows (BJ 12 Dec 2026, lines and corners): a solid line on top inside the page
+   margins, the label on the left (15 px; Japanese medium, English regular capitals), the number on the right without
+   brackets, no English twin; the rows still stay on screen while scrolling. Table lines soft (black 14%). */
+.v2c-cap{position:relative;grid-template-columns:minmax(0,1fr) auto!important;font:500 15px/1.25 "Zen Kaku Gothic New",sans-serif!important;letter-spacing:.08em!important;text-transform:uppercase!important}
+.v2c-cap::before{content:"";position:absolute;left:var(--pad);right:var(--pad);top:0;height:1px;background:#000}
+.v2c-cap.v2c-stick{position:sticky}
+.v2c-cap b{font:400 15px/1.25 Inter,sans-serif!important;letter-spacing:0!important}
+.v2c-cap b::before,.v2c-cap b::after{content:none!important}
+.v2c-cap>span:last-child{display:none!important}
+.v2c-en .v2c-cap{font:400 15px/1.25 Inter,sans-serif!important;letter-spacing:0!important}
+.v2c-en .v2c-cap>:first-child{position:static!important;width:auto!important;height:auto!important;overflow:visible!important;clip:auto!important;clip-path:none!important;white-space:normal!important}
+.v2c-tbl>div{border-top-color:rgba(0,0,0,.14)!important}
