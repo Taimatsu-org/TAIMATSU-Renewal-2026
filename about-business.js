@@ -1,4 +1,4 @@
-/* TAIMATSU corporate site: the About Us and Business sections and the Home page's brand cards. Built 2026-12-12 18:33
+/* TAIMATSU corporate site: the About Us and Business sections and the Home page's brand cards. Built 2026-12-13 12:12
    from the project's preview (worklog/corporate-site-briefing/mockups-v2, build-webflow.py); change it there and rebuild,
    not here. Each page has an empty slot in Webflow (<div data-v2-slot="about">, "business" or "home"); the section goes
    there. The old blocks it stands in for stay in Webflow: on About Us our script hides them, elsewhere they carry
@@ -1909,6 +1909,7 @@ function formLabelRow() {
 }
 
 function start() {
+  document.documentElement.classList.toggle('v2-en', /^\/en(\/|$)/.test(location.pathname));   /* 13 Dec: English labels by address, not by lang (Barba keeps the first page's) */
   try { recruitBlock(); } catch (e) { if (window.console) console.error('v2: recruitment block', e); }
   try { formLabelRow(); } catch (e) { if (window.console) console.error('v2: form label row', e); }
   try { formIntroBreak(); } catch (e) { if (window.console) console.error('v2: form intro', e); }

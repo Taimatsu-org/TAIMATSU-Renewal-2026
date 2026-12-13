@@ -1,4 +1,4 @@
-/* TAIMATSU corporate site: styles of the About Us and Business sections. Built 2026-12-12 18:33 (build-webflow.py). */
+/* TAIMATSU corporate site: styles of the About Us and Business sections. Built 2026-12-13 12:12 (build-webflow.py). */
 @import url("https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@900&display=swap");
 
 /* ---- v2.css ---- */
@@ -7,7 +7,7 @@
 /* oranges around the brand orange (BJ 4 Dec: "more gradienty with different tones of orange"): deep, brand, light */
 .v2{--o-deep:#b5390e;--o:#e8741f;--o-light:#ffb45e;--pad:1.875rem;--gap:1.25rem;--bg:#fff;--ink:#000;--soft:#767676;--body:#1c1c1c;--line:rgba(0,0,0,.14);--card:#f4f4f4;--panel:#fff;--pline:rgba(0,0,0,.14);--col:transparent;
   position:relative;background:var(--bg);color:var(--ink);font-family:Inter,sans-serif;font-size:1rem;line-height:1.5;letter-spacing:0;text-align:left;-webkit-font-smoothing:antialiased;overflow-anchor:none}
-.v2[data-skin=dark]{--dim:rgba(255,255,255,.2);--bg:#0b0b0c;--ink:#fff;--soft:rgba(255,255,255,.58);--body:rgba(255,255,255,.84);--line:rgba(255,255,255,.2);--card:#1d1d20;--panel:#000;--pline:rgba(255,255,255,.3);--col:transparent}
+.v2[data-skin=dark]{--dim:rgba(255,255,255,.2);--bg:#0b0b0c;--ink:#fff;--soft:rgba(255,255,255,.58);--body:rgba(255,255,255,.84);--line:rgba(255,255,255,.2);--card:#1d1d20;--panel:#000;--pline:rgba(255,255,255,.2);--col:transparent}
 .v2,.v2 :where(*){box-sizing:border-box}
 /* the page's own cards inside the block keep the site's styles: the resets below leave them alone */
 .v2 :where(h2,h3,p,ol,li,section,header,article,a):where(:not(.v2-cardwrap *,.v2-co *,.heading-small,.section-title-text,.paragraph,.paragraph-large,.service-title,.hero-caption,.rich-text-blog)){margin:0;padding:0;font:inherit;letter-spacing:inherit;color:inherit;text-transform:none;list-style:none;text-decoration:none}
@@ -178,7 +178,7 @@
    background of the dot animation"; then a pane of frosted glass was tried and dropped ("let's get rid of the glass or kind
    of background blur ... I don't like it. Let's just keep it a background colors. But I do like the gray that it is
    currently showing up as. It's a little bit darker than the one before"). */
-.v2-b .v2-pn{border:1px solid rgb(255 255 255/.15);background:linear-gradient(rgb(255 255 255/.02),rgb(255 255 255/.02)),var(--bg)}
+.v2-b .v2-pn{border:1px solid rgb(255 255 255/.2);background:linear-gradient(rgb(255 255 255/.02),rgb(255 255 255/.02)),var(--bg)}
 .v2-b .v2-a{--bu:1;position:relative;min-height:100vh;padding:16px var(--pad);column-gap:20px;grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
 /* The soft grey lights behind the card, the Values and the History (BJ: the gradient behind the card "which I totally love"
    had to blend into the sections around it, and was tried behind the other two "so that the background is not just fully
@@ -302,7 +302,7 @@
 .v2-b .v2-btop,.v2-b .v2-bprog{display:none}
 .v2-b .v2-st{display:block;visibility:visible;padding:18px 20px 30px;background:linear-gradient(160deg,#2a2a2e,#18181a 60%)}
 .v2-b .v2-st .v2-rowhead{display:grid;position:static;height:auto;margin:0;padding:0 0 18px;background:none}
-.v2-b .v2-stpn{display:block;position:relative;width:100%;aspect-ratio:6/7;max-height:30rem;margin:0 0 26px;border:1px solid rgb(255 255 255/.15);background:linear-gradient(rgb(255 255 255/.02),rgb(255 255 255/.02)),var(--bg)}
+.v2-b .v2-stpn{display:block;position:relative;width:100%;aspect-ratio:6/7;max-height:30rem;margin:0 0 26px;border:1px solid rgb(255 255 255/.2);background:linear-gradient(rgb(255 255 255/.02),rgb(255 255 255/.02)),var(--bg)}
 .v2-b .v2-stpn canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .v2-b .v2-st-body{display:block}
 .v2-b .v2-tx{margin-top:20px;padding-top:0}
@@ -452,9 +452,9 @@
 .v2-ar svg{display:block;width:1rem;height:1rem}
 .v2-ar i{display:flex;align-items:center}
 .v2-c2{transform:translateX(-100%)}
-.v2-two:hover .v2-bar{border-top-color:rgba(255,255,255,.3)}
+.v2-two:hover .v2-bar{border-top-color:rgba(255,255,255,.2)}
 .v2-two:hover .v2-bl{color:#fff}
-.v2-two:hover .v2-bl+.v2-bl{border-left-color:rgba(255,255,255,.3)}
+.v2-two:hover .v2-bl+.v2-bl{border-left-color:rgba(255,255,255,.2)}
 /* each arrow moves only while its own button is pointed at (BJ 9 Dec), with the site's movement: out along the diagonal and a copy in, 1 s */
 .v2-two .v2-bl:hover .v2-c1{transform:translateX(100%);transition:transform 1s cubic-bezier(.645,.045,.355,1)}
 .v2-two .v2-bl:hover .v2-c2{transform:translateX(0);transition:transform 1s cubic-bezier(.645,.045,.355,1)}
@@ -473,8 +473,8 @@
 @media (max-width:767px){
 .v2-cardwrap .brand--logo-thumbnail-mob.blend-normal{filter:brightness(0) invert(1)}
 .v2-bl{color:#fff}
-.v2-bar{border-top-color:rgba(255,255,255,.3)}
-.v2-bl+.v2-bl{border-left-color:rgba(255,255,255,.3)}
+.v2-bar{border-top-color:rgba(255,255,255,.2)}
+.v2-bl+.v2-bl{border-left-color:rgba(255,255,255,.2)}
 .v2-cardwrap .v2-two .hover_video-info{bottom:calc(64px + 6%)}
 .v2-cardwrap .brand--logo-thumbnail-mob[data-tmb-logo="fe"]{width:17%}
 .v2-cardwrap .brand--logo-thumbnail-mob[data-tmb-logo="exp"]{width:21%}
@@ -619,7 +619,7 @@
    the left, its text on the right, a thin line between rows; no numbers (the captions already count 01 to 06). Phones: title over text. */
 .v2-about .v2-pr b{display:block;color:#fff;font-weight:700}
 .v2-b .v2-tx.v2-tx-rows{columns:1;padding-top:calc(var(--bu) * 14px)}
-.v2-tx-rows .v2-pr{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr);column-gap:calc(var(--bu) * 24px);padding-top:calc(var(--bu) * 6px);border-top:1px solid rgb(255 255 255/.16);margin-bottom:calc(var(--bu) * 5px)!important;line-height:1.6}
+.v2-tx-rows .v2-pr{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr);column-gap:calc(var(--bu) * 24px);padding-top:calc(var(--bu) * 6px);border-top:1px solid rgb(255 255 255/.2);margin-bottom:calc(var(--bu) * 5px)!important;line-height:1.6}
 /* phones breathe more (BJ 10 Dec: "Mobile view of this should breathe a little more") */
 @media (max-width:991.98px){.v2-tx-rows .v2-pr{grid-template-columns:minmax(0,1fr);padding-top:18px;margin-bottom:26px!important;line-height:1.85}.v2-tx-rows .v2-pr:last-child{margin-bottom:0!important}.v2-tx-rows .v2-pr b{margin-bottom:.6em}}
 
@@ -678,13 +678,18 @@
 .v2-about .v2-rl b{grid-column:2!important;grid-row:1!important;justify-self:end!important}
 .v2-about .v2-rl b::before,.v2-about .v2-rl b::after,.v2-btop .v2-bno b::before,.v2-btop .v2-bno b::after{content:none!important}
 .v2-about .v2-rowhead .hero-caption,.v2-b .v2-btop .hero-caption{font:500 15px/1.25 "Zen Kaku Gothic New",sans-serif!important;letter-spacing:.08em!important;text-transform:uppercase}
-.v2-about .v2-rl b.hero-caption,.v2-b .v2-btop .v2-bno b.hero-caption,html[lang^="en"] .v2-about .v2-rowhead .hero-caption,html[lang^="en"] .v2-b .v2-btop .hero-caption{font:400 15px/1.25 Inter,sans-serif!important;letter-spacing:0!important}
+.v2-about .v2-rl b.hero-caption,.v2-b .v2-btop .v2-bno b.hero-caption,.v2-en .v2-about .v2-rowhead .hero-caption,.v2-en .v2-b .v2-btop .hero-caption{font:400 15px/1.25 Inter,sans-serif!important;letter-spacing:0!important}
 .v2-btop{grid-template-columns:minmax(0,1fr) auto!important;padding-top:20px;border-top:1px solid rgba(255,255,255,.2)}
 /* About Us: the hero's caption row (Mission and Vision, (©2026), Scroll Down) turns white with the page as it goes dark, so it
    never sits black on black while still on screen (it did on live; seen 12 Dec during the lines and corners work) */
 .v2-live .hero-caption-grid{color:rgb(calc(255 * var(--v2-night,0)),calc(255 * var(--v2-night,0)),calc(255 * var(--v2-night,0)))}
 .v2-live .hero-caption-grid .hero-caption{color:inherit}
 .v2-live .hero-caption-grid img{filter:invert(var(--v2-night,0))}
+
+/* 13 Dec, the second review: Scroll Down turns white with the dark page like the rest of its row; the numbers of the
+   About Us label rows sit 12 px in from the line end, as in the site's own rows (.section-title-number) */
+.v2-live .hero-caption-grid .scroll-down{color:inherit!important}
+.v2-about .v2-rl b{padding-right:12px!important}
 
 /* ---- hist.css ---- */
 /* The History section inside the About Us block (6 Dec 2026). Preview only.
@@ -701,7 +706,7 @@
      3D             the rock at the left; each year's text hangs, slanted, from its level's right corner.
      .hs-flat       List: the rock is gone and the same years stand straight across the page, each at the height its level
                     has in 3D, so the two views are the same length and the page stays where it is when the reader changes. */
-.v2-hist{--bg:var(--v2-bgv,#0b0b0c);--ink:#fff;--body:rgba(255,255,255,.84);--line:rgba(255,255,255,.4);--u:1;background:var(--bg);color:#fff}
+.v2-hist{--bg:var(--v2-bgv,#0b0b0c);--ink:#fff;--body:rgba(255,255,255,.84);--line:rgba(255,255,255,.2);--u:1;background:var(--bg);color:#fff}
 /* the site's own stylesheet sets every list as a flex column with gaps and a left padding, and styles every button: both undone here */
 .v2-hist ul{display:block;margin:0;padding:0;gap:0;list-style:none}
 .v2-hist :where(button){all:unset;box-sizing:border-box;cursor:pointer}
@@ -1042,3 +1047,6 @@ html.v2-k-co body{transition:background-color .6s cubic-bezier(.215,.61,.355,1)}
 .v2c-en .v2c-cap>:first-child{position:static!important;width:auto!important;height:auto!important;overflow:visible!important;clip:auto!important;clip-path:none!important;white-space:normal!important}
 .v2c-tbl>div{border-top-color:rgba(0,0,0,.14)!important}
 .v2c-cap h2{text-transform:uppercase!important}      /* English labels in capitals like every site label row */
+
+/* 13 Dec: the caption number 12 px in from the line end, as in the site's own label rows */
+.v2c-cap b{padding-right:12px!important}
