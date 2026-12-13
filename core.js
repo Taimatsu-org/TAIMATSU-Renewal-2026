@@ -194,9 +194,24 @@ function initScrollTop() {
   scrollTopBound = true;
   document.addEventListener("click", (e) => {
     const btn = e.target.closest && e.target.closest(".scroll-top");
-    if (!btn) return;
+    if (btn) {
+      e.preventDefault();
+      glideTo(0);
+      return;
+    }
+    // Scroll Down with no target (About Us and Staff voices link to "#", BJ 13 Dec: "the scroll down button doesn't
+    // work"): glide to the end of the section it sits in, or one screen down. Links with a target are handled by the
+    // in-page link code below, which stops the click before it gets here.
+    const down = e.target.closest && e.target.closest(".scroll-down");
+    if (!down) return;
     e.preventDefault();
-    glideTo(0);
+    // the end of a hero-sized section; where the section holds more than the hero (Staff voices), just past the caption row
+    const sec = down.closest("section") || down.closest('[class*="section"]');
+    const row = down.closest('[class*="hero-caption-grid"], .w-layout-grid') || down.parentElement;
+    const box = sec && sec.getBoundingClientRect().height <= 1.5 * window.innerHeight ? sec : row;
+    let y = box.getBoundingClientRect().bottom + window.scrollY;
+    if (y <= window.scrollY + 10) y = window.scrollY + window.innerHeight;
+    glideTo(y);
   });
 }
 // URL cleanup
