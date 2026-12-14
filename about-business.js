@@ -1,4 +1,4 @@
-/* TAIMATSU corporate site: the About Us and Business sections and the Home page's brand cards. Built 2026-12-13 12:26
+/* TAIMATSU corporate site: the About Us and Business sections and the Home page's brand cards. Built 2026-12-14 14:08
    from the project's preview (worklog/corporate-site-briefing/mockups-v2, build-webflow.py); change it there and rebuild,
    not here. Each page has an empty slot in Webflow (<div data-v2-slot="about">, "business" or "home"); the section goes
    there. The old blocks it stands in for stay in Webflow: on About Us our script hides them, elsewhere they carry
@@ -1914,7 +1914,7 @@ function start() {
      label style (some English labels carry .japanese), and the Home ABOUT TAIMATSU card's outline in the 20% dark tone */
   document.documentElement.classList.toggle('v2-page-en', /^\/en(\/|$)/.test(location.pathname));
   if (!document.getElementById('v2-page-css')) { const st = document.createElement('style'); st.id = 'v2-page-css';
-    st.textContent = '.v2-page-en .section-title-text.japanese{font-family:Inter,sans-serif!important;font-weight:400!important;letter-spacing:normal!important}html .border-glow-card.w-inline-block{border-color:rgba(255,255,255,.2)}';
+    st.textContent = '.v2-page-en .section-title-text.japanese{font-family:Inter,sans-serif!important;font-weight:400!important;letter-spacing:normal!important}html .border-glow-card.w-inline-block{border-color:rgba(255,255,255,.2)}a.footer-link[target="_blank"]{text-transform:uppercase}';
     document.head.appendChild(st); }
   try { recruitBlock(); } catch (e) { if (window.console) console.error('v2: recruitment block', e); }
   try { formLabelRow(); } catch (e) { if (window.console) console.error('v2: form label row', e); }
